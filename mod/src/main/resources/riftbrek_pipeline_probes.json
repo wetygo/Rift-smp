@@ -1,30 +1,30 @@
 [
  {
   "label": "north gate outer checkpoint",
-  "x": 2818,
+  "x": 3642,
   "y": 35,
   "z": 3,
   "block": "minecraft:repeating_command_block"
  },
  {
   "label": "south gate outer checkpoint",
-  "x": 2818,
+  "x": 3642,
   "y": 35,
-  "z": 1804,
+  "z": 4732,
   "block": "minecraft:repeating_command_block"
  },
  {
   "label": "west gate outer checkpoint",
   "x": 3,
   "y": 35,
-  "z": 898,
+  "z": 2362,
   "block": "minecraft:repeating_command_block"
  },
  {
   "label": "east gate outer checkpoint",
-  "x": 5644,
+  "x": 7292,
   "y": 35,
-  "z": 898,
+  "z": 2362,
   "block": "minecraft:repeating_command_block"
  },
  {
