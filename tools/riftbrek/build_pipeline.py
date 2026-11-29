@@ -1,6 +1,6 @@
 """THE PIPELINE - one continuous barrier wall around everything (the RIFTBREK HQ base and Ithaca City).
 
-Local frame: local (0,0) = world (PX, PZ) = (6784, 6784); y as in every other build (world y = local y - 64).
+Local frame: local (0,0) = world (PX, PZ) = (-2736, -624); y as in every other build (world y = local y - 64).
 The ring is LX x LZ blocks (outer faces), 16 thick, 71 high above the ground line, with
   * a walkway on top with a powered-rail minecart line running all the way round ("the Pipeline" itself)
   * a pipe-shaped band along the outer face (polished basalt with glowing flanges and lamps)
@@ -16,8 +16,8 @@ from . import build_common as C
 from .world import World
 from .build_ithaca import tower_round, gate_x, mixed
 
-PX = PZ = 6784
-LX, LZ, T = 7296, 4736, 16
+PX, PZ = -2736, -624
+LX, LZ, T = 16816, 12144, 16
 SY = 384
 TOP = GY + 71                      # top of the solid wall / deck level
 PBAS = "minecraft:polished_basalt[axis=y]"
@@ -276,7 +276,7 @@ def save(R, path):
         regions["Pipeline " + {"N": "North", "S": "South", "W": "West", "E": "East"}[k]] = annex.pack_region(prep, position=(px, 0, pz))
         total += int(np.count_nonzero(W.a))
     annex.write_litematic(path, regions, "The Pipeline", "RIFTBREK Design",
-                          "7296x4736 ring wall (16 thick, 71 high) around the whole spawn kingdom (HQ, ward, Pandora, Redstone City, Ithaca, Frostholm, Sandspire, Emberforge) with a 1,000-block buffer, with a minecart rail line on top, 4 gatehouses and 78 towers. Origin: world X 6784, Z 6784.",
+                          "16816x12144 ring wall (16 thick, 71 high) around the whole spawn kingdom (HQ, ward, Pandora, Redstone City, Ithaca, Frostholm, Sandspire, Emberforge) (and your main base) with a 1,000-block buffer, with a minecart rail line on top, 4 gatehouses and 78 towers. Origin: world X -2736, Z -624.",
                           total=total, enclosing=(LX, SY, LZ))
     return total
 
