@@ -41,6 +41,10 @@ def build_world_array(master):
             remap[i] = gidx[k]
         px, py, pz = r["Position"]["x"], r["Position"]["y"] + YD, r["Position"]["z"]
         sy, sz, sx = a.shape
+        if py + sy > world.shape[0]:                                   # lifted build: the (empty) top is cut off
+            cut = world.shape[0] - py
+            assert not a[cut:].any(), 'content above the build limit'
+            a = a[:cut]; sy = cut
         world[py:py + sy, pz:pz + sz, px:px + sx] = remap[a]
         for t in r["TileEntities"]:
             t = dict(t); t["x"] += px + OX; t["y"] += py + WORLD_Y0; t["z"] += pz + OZ

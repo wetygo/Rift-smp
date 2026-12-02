@@ -426,3 +426,27 @@ def city(W, name):
         return n
     print("  WARNING: no free spot for the boat dock in", name)
     return n
+
+
+ORIGIN = (6400, 6992)          # world X, Z of the gap-strip litematic's local (0, 0)
+
+
+def main(out_dir):
+    import os, sys, json
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+    import annex
+    strips = gap_strips()
+    regions, total = {}, 0
+    info = []
+    for nm, (px, pz, W) in strips.items():
+        prep = dict(arr=W.a, pal=W.palette, size=(W.sx, W.sy, W.sz), tiles=W.tiles, ents=[])
+        regions["Highway " + nm] = annex.pack_region(prep, position=(px - ORIGIN[0], 0, pz - ORIGIN[1]))
+        total += int(np.count_nonzero(W.a))
+        info.append(dict(name=nm, x=px, z=pz, sx=W.sx, sz=W.sz))
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "RIFTBREK_ICE_BOAT_HIGHWAYS.litematic")
+    annex.write_litematic(path, regions, "Ice Boat Highways", "RIFTBREK Design",
+                          "U1 highway tunnels between the cities (32-wide strips). Origin: world X %d, Z %d." % ORIGIN, total=total, enclosing=(11000, 384, 4000))
+    json.dump(info, open(os.path.join(out_dir, "highway_info.json"), "w"), indent=1)
+    print("saved", path, "strips", len(strips), "blocks", total)
+    return path, info
