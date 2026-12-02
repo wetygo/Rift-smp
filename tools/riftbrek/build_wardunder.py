@@ -17,7 +17,7 @@ def hatch(W, x, z, y0):
     W.fill(x, y0 + 1, z, x, GROUND_TOP, z, AIR)
     for y in range(y0 + 1, GROUND_TOP):
         W.set(x, y, z, "minecraft:ladder[facing=south,waterlogged=false]")
-    W.set(x, GROUND_TOP, z, "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=false,waterlogged=false]")
+    W.set(x, GROUND_TOP, z, "minecraft:spruce_trapdoor[facing=north,half=bottom,open=false,powered=false,waterlogged=false]")
 
 
 def sgn(W, x, z, lines):

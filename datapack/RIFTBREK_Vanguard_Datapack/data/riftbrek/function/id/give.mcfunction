@@ -1,0 +1,2 @@
+$give @s minecraft:written_book[minecraft:written_book_content={title:"RIFT ID $(id)",author:"RIFTBREK Security",pages:[{text:"RIFTBREK ID BOOK\n\nRIFT ID: $(id)\nMinecraft: $(mc)\nDiscord: $(discord)\nRank: $(rank)\n\nTied to this username for good. Hold it in your hand at an ID checker."}]},minecraft:custom_data={rift:{id:$(id),mc:"$(mc)",rank:"$(rank)"}},minecraft:custom_name={text:"RIFT ID $(id)",color:"light_purple",italic:false}]
+$tellraw @s {"text":"RIFT ID made: $(id)  ($(mc) / $(discord) / $(rank)). Hand the book to the player.","color":"green"}

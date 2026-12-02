@@ -82,6 +82,9 @@ def core_tower(W):
     for f in range(0, 120, 12):
         disk(W, cx, cz, 9 - f // 24, GY + f, GY + f, "minecraft:polished_blackstone")
         W.set(cx - 7, GY + f, cz, "minecraft:ladder[facing=east,waterlogged=false]")
+    for y in range(GY, GY + 119):                                                 # the ladder hangs on a copper mast
+        if W.a[y, cz, cx - 8] == 0:
+            W.set(cx - 8, y, cz, "minecraft:cut_copper")
     W.fill(cx - 2, GY + 120, cz - 2, cx + 2, GY + 124, cz + 2, "minecraft:redstone_block")
     spire(W, cx, cz, 4, GY + 125, 20, body="minecraft:red_concrete", edge=GLOW, tip=SEA)
     for k in range(4):
@@ -113,7 +116,7 @@ def express_line(W):
 def build_world(seed=11):
     rng = np.random.default_rng(seed)
     W = World(SX, SY, SZ)
-    C.SHELLS.clear(); C.GATES.clear(); BW.WARD_TESTS.clear(); BM.MEGA_TESTS.clear()
+    C.SHELLS.clear(); C.FREE_XZ.clear(); C.STAIRS.clear(); C.GATES.clear(); BW.WARD_TESTS.clear(); BM.MEGA_TESTS.clear()
     ground(W)
     log = lambda m: print("  %s" % m, flush=True)
     for i in range(6):
@@ -152,6 +155,9 @@ def build_world(seed=11):
     n, big = CU.connectivity(W)
     UNDER["components"], UNDER["largest"] = n, big
     log("underground: components %d largest %d" % (n, big))
+    log("walkable shells: doors %d stairwells %d" % C.walkable_shells(W))
+    from . import build_highway as HW
+    log("ice boat highway: %d tunnel blocks + boat dock" % HW.city(W, "rcity"))
     shells = [s for s in C.SHELLS if not any(abs(s["x0"] - cell(i, 0)[0]) < 12 and abs(s["z0"] - cell(i, 0)[1]) < 12 for i in (0, 1))]
     keep = C.SHELLS[:]; C.SHELLS[:] = shells
     F2.furnish_shells(W, [])

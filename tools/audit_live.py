@@ -1,6 +1,9 @@
 """Live audit of every redstone device instance in the HQ on a real server: lamp-line circuits (every one), the 4 wind launchers, both sorter halls,
 the mega-building halls (sample units) and the minecart bolt line start.  usage: audit_live.py <server_dir> ; world = merged HQ files, origin 8192/8192 (ward 7808/7808)."""
 import json, os, re, subprocess, sys, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from riftbrek import layout as L
+YG = L.GY - 64                  # world y of the ground-floor standing level (77)
 srv = sys.argv[1]
 info = json.load(open(os.path.join(os.path.dirname(__file__), "..", "docs", "ward_info.json")))
 mega = json.load(open(os.path.join(os.path.dirname(__file__), "..", "docs", "mega_info.json")))
@@ -34,9 +37,9 @@ for (strip, bname), ts in groups.items():
 for k in range(4):
     cx, cz = 8192 + 580 + 26 * k, 8192 + 100
     fl_add(cx - 12, cz - 8, cx + 8, cz + 8)
-    pb = (cx - 5, 33, cz)
+    pb = (cx - 5, YG + 1, cz)
     C("kill @e[type=!player]", 0.2)
-    C(f"summon minecraft:zombie {cx}.5 32 {cz}.5 " + '{Tags:["az"],PersistenceRequired:1b,Silent:1b,attributes:[{id:"minecraft:movement_speed",base:0}]}', 1.0)
+    C(f"summon minecraft:zombie {cx}.5 {YG} {cz}.5 " + '{Tags:["az"],PersistenceRequired:1b,Silent:1b,attributes:[{id:"minecraft:movement_speed",base:0}]}', 1.0)
     C(f"setblock {pb[0]} {pb[1]} {pb[2]} minecraft:air", 1.0)
     C(f"setblock {pb[0]} {pb[1]} {pb[2]} minecraft:redstone_block", 0.0)
     for i in range(14):
@@ -46,7 +49,7 @@ for k in range(4):
     fl_rm(cx - 12, cz - 8, cx + 8, cz + 8)
 
 # 3. sorters
-for name, ox, oy, oz, items in (("A", 8192 + 560, -4, 8192 + 472, [("minecraft:oak_log", 0, 0), ("minecraft:cobblestone", 2, 1), ("minecraft:coal", 6, 2)]),):
+for name, ox, oy, oz, items in (("A", 8192 + 560, L.level_floor(5) + 4 - 64, 8192 + 472, [("minecraft:oak_log", 0, 0), ("minecraft:cobblestone", 2, 1), ("minecraft:coal", 6, 2)]),):
     fl_add(ox - 4, oz - 4, ox + 40, oz + 24)
     for (it, cat, slot) in items:
         C(f"item replace block {ox} {oy} {oz + 1} container.{slot} with {it} 4", 0.0)

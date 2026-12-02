@@ -31,7 +31,7 @@ THEMES = {
                     glow="minecraft:shroomlight", glass="minecraft:purple_stained_glass", top="minecraft:mycelium[snowy=false]", sub="minecraft:dirt", road="minecraft:packed_mud", accent="minecraft:red_mushroom_block", house="dome"),
     "endreach": dict(title="ENDREACH", wall="minecraft:purpur_block", wall2="minecraft:end_stone_bricks", floor="minecraft:purpur_pillar[axis=y]", roof="minecraft:purpur_block", trim="minecraft:purpur_pillar[axis=y]",
                      glow="minecraft:sea_lantern", glass="minecraft:magenta_stained_glass", top="minecraft:end_stone", sub="minecraft:end_stone", road="minecraft:obsidian", accent="minecraft:crying_obsidian", house="flat"),
-    "jade": dict(title="JADE DYNASTY", wall="minecraft:red_concrete", wall2="minecraft:stripped_cherry_log[axis=y]", floor="minecraft:cherry_planks", roof="minecraft:dark_prismarine", trim="minecraft:stripped_crimson_stem[axis=y]",
+    "jade": dict(canal=True, title="JADE DYNASTY", wall="minecraft:red_concrete", wall2="minecraft:stripped_cherry_log[axis=y]", floor="minecraft:cherry_planks", roof="minecraft:dark_prismarine", trim="minecraft:stripped_crimson_stem[axis=y]",
                  glow="minecraft:lantern[hanging=false]", glass="minecraft:red_stained_glass", top="minecraft:grass_block[snowy=false]", sub="minecraft:dirt", road="minecraft:stone_bricks", accent="minecraft:gold_block", house="pagoda"),
 }
 
@@ -48,9 +48,9 @@ def terrain(W, T, rng, ground=GROUND_TOP):
     z, x = np.mgrid[0:SZ, 0:SX].astype(np.float32)
     r = np.hypot(x - CX, z - CZ)
     H = (3 * np.sin(x / 31.0) * np.sin(z / 27.0) + 2 * np.sin(x / 13.0 + z / 17.0)) * np.clip((r - 330) / 40.0, 0, 1)
-    H = np.round(H).astype(int)
+    H = np.clip(np.round(H).astype(int), 0, 1)                      # at most 1 block high drifts (every step stays walkable)
     top = W.B(T["top"])
-    for dy in (1, 2, 3, 4, 5):
+    for dy in (1,):
         m = H >= dy
         W.a[ground + dy][m] = top
     return
@@ -121,21 +121,37 @@ def house(W, T, x0, z0, w, d, floors, rng, facing="south"):
 
 
 def tower(W, T, cx, cz, r, h, cap="cone"):
+    """round tower: floors every 12, a door arch on the south side, a ladder with a hatch through every floor, windows, a lantern per floor, furniture"""
+    disk(W, cx, cz, r - 1, GY, GY + h - 1, AIR)                                  # hollow it (the city wall may have been filled through it)
     for y in range(GY, GY + h):
         disk(W, cx, cz, r, y, y, T["wall2"] if (y - GY) % 10 else T["wall"], hollow=True)
         if (y - GY) % 9 == 4:
             for k in range(8):
                 a = k * np.pi / 4
                 W.set(int(cx + (r - 1) * np.cos(a)), y, int(cz + (r - 1) * np.sin(a)), T["glow"])
-    for y in range(GY, GY + h):
-        W.set(cx - r + 1, y, cz, "minecraft:ladder[facing=east,waterlogged=false]")
-    for f in range(0, h, 12):
-        disk(W, cx, cz, r - 1, GY + f, GY + f, T["floor"])
+    for f in range(12, h, 12):
+        disk(W, cx, cz, r - 1, GY + f - 1, GY + f - 1, T["floor"])
+    for y in range(GY, GY + h):                                                 # ladder up the west side; it pierces every floor
+        W.set(cx - r + 1, y, cz, f"minecraft:ladder[facing=east,waterlogged=false]")
+    W.fill(cx - 1, GY, cz + r - 1, cx + 1, GY + 3, cz + r, AIR)                  # door arch (south)
+    W.fill(cx - 2, GY + 4, cz + r - 1, cx + 2, GY + 4, cz + r, T["wall"])
+    for f in range(0, h - 6, 12):
+        W.set(cx, GY + f + 8, cz, "minecraft:lantern[hanging=true]") if W.a[GY + f + 9, cz, cx] != 0 else None
+        if r >= 5:
+            W.set(cx + 2, GY + f, cz - 2, "minecraft:red_bed[facing=south,occupied=false,part=head]"); W.set(cx + 2, GY + f, cz - 1, "minecraft:red_bed[facing=south,occupied=false,part=foot]")
+            W.set(cx - 2, GY + f, cz + 2, "minecraft:chest[facing=north,type=single,waterlogged=false]")
+            W.set(cx + 1, GY + f, cz + 2, "minecraft:crafting_table")
+        for k in range(4):                                                      # arrow slits / windows
+            a = k * np.pi / 2 + np.pi / 4
+            wx, wz = int(cx + r * np.cos(a)), int(cz + r * np.sin(a))
+            W.fill(wx, GY + f + 5, wz, wx, GY + f + 6, wz, T["glass"])
     if cap == "cone":
         for k in range(r + 1):
             disk(W, cx, cz, r - k, GY + h + k, GY + h + k, T["roof"])
+        W.fill(cx - r + 1, GY + h, cz, cx - r + 1, GY + h, cz, f"minecraft:ladder[facing=east,waterlogged=false]")
     else:
         disk(W, cx, cz, r + 1, GY + h, GY + h, T["wall"])
+        W.set(cx - r + 1, GY + h, cz, f"minecraft:ladder[facing=east,waterlogged=false]")        # roof hatch
 
 
 def city_wall(W, T, gates=True):
@@ -157,6 +173,18 @@ def city_wall(W, T, gates=True):
     gate(W, "public", gx, GY, b - t // 2, 12, facing="north", frame=T["wall2"], clear_z=list(range(b - t + 1, b + 1)), clear_h=8)
     W.fill(a, GY, CZ - 6, a + t - 1, GY + 7, CZ + 5, AIR); W.fill(b - t + 1, GY, CZ - 6, b, GY + 7, CZ + 5, AIR)       # west / east gates are open arches
     W.fill(a, GY + 8, CZ - 7, a + t - 1, GY + 9, CZ + 6, T["wall2"]); W.fill(b - t + 1, GY + 8, CZ - 7, b, GY + 9, CZ + 6, T["wall2"])
+    # stairs up the inner face of the four walls (3 wide, one step per block, last step level with the wall top)
+    runs = (("x", a + 14, +1, a + t, +1, "east"), ("x", b - 14, -1, b - t, -1, "west"), ("z", a + 14, +1, a + t, +1, "south"), ("z", b - 14, -1, b - t, -1, "north"))
+    for (ax_, start, step, lane0, lane_dir, face) in runs:
+        for k in range(h + 1):
+            for w_ in range(3):
+                lane = lane0 + w_ * (1 if lane0 < CX else -1)
+                run = start + k * step
+                bx, bz = (run, lane) if ax_ == "x" else (lane, run)
+                if k > 0:
+                    W.fill(bx, GY, bz, bx, GY + k - 1, bz, T["wall"])
+                W.fill(bx, GY + k + 1, bz, bx, GY + k + 4, bz, AIR)
+                W.set(bx, GY + k, bz, stairs("stone_brick", face))
     sign(W, gx + 4, GY, a - 2, [T["title"], "NORTH GATE", "public tier", ""], rot=8, color="light_blue")
     sign(W, gx + 4, GY, b + 2, [T["title"], "SOUTH GATE", "public tier", ""], rot=0, color="light_blue")
 
@@ -182,7 +210,13 @@ def houses(W, T, rng, skip_r=150):
                     if rng.random() < 0.15:
                         continue
                     w = int(rng.integers(18, 26)); d = int(rng.integers(16, 24))
-                    house(W, T, lx + a * 32 + 1, lz + b * 32 + 1, w, d, int(rng.integers(1, 4)), rng); n += 1
+                    hx0, hz0 = lx + a * 32 + 1, lz + b * 32 + 1
+                    if T.get("canal"):                                          # no house may stand in the canal ring (r 112..138 round the centre)
+                        pts = [(hx0 + i * w / 2, hz0 + j * d / 2) for i in range(3) for j in range(3)]
+                        ds = [np.hypot(px_ - CX, pz_ - CZ) for (px_, pz_) in pts]
+                        if min(ds) < 138 and max(ds) > 112:
+                            continue
+                    house(W, T, hx0, hz0, w, d, int(rng.integers(1, 4)), rng); n += 1
     return n
 
 
@@ -348,19 +382,19 @@ def ember_landmarks(W, T, rng):
 
 def sky_landmarks(W, T, rng):
     # the Sky Tower: 6 ring platforms and a spire, with floating islands tied to it by chain-and-plank bridges
-    for k in range(6):
+    for k in range(5):
         y = GY + 20 + k * 30
         disk(W, CX, CZ, 36 - k * 3, y, y, "minecraft:white_concrete"); disk(W, CX, CZ, 36 - k * 3, y, y, "minecraft:sea_lantern", hollow=True)
         disk(W, CX, CZ, 34 - k * 3, y + 1, y + 3, "minecraft:white_stained_glass", hollow=True)
-    for y in range(GY, GY + 200):
+    for y in range(GY, GY + 160):
         disk(W, CX, CZ, 9, y, y, "minecraft:quartz_pillar[axis=y]", hollow=True)
         W.set(CX - 8, y, CZ, "minecraft:ladder[facing=east,waterlogged=false]")
-    spire(W, CX, CZ, 10, GY + 200, 50, body="minecraft:white_concrete", edge="minecraft:light_blue_concrete", tip="minecraft:sea_lantern")
+    spire(W, CX, CZ, 10, GY + 160, 40, body="minecraft:white_concrete", edge="minecraft:light_blue_concrete", tip="minecraft:sea_lantern")
     gate(W, "member", CX - 6, GY, CZ + 9, 12, facing="north", frame="minecraft:quartz_block", clear_z=[CZ + 8, CZ + 7], clear_h=7)
     sign(W, CX - 8, GY, CZ + 14, ["SKY TOWER", "member tier", "Skyreach", ""], rot=0, color="light_blue")
     for k in range(14):
         a = rng.uniform(0, 6.28); rad = rng.uniform(150, 330)
-        x, z = int(CX + rad * np.cos(a)), int(CZ + rad * np.sin(a)); r = int(rng.integers(14, 30)); cy = int(rng.integers(150, 260))
+        x, z = int(CX + rad * np.cos(a)), int(CZ + rad * np.sin(a)); r = int(rng.integers(14, 30)); cy = int(rng.integers(215, 300))
         if r + 4 < x < SX - r - 4 and r + 4 < z < SZ - r - 4:
             for dy in range(int(r * 1.2)):
                 rr = int(r * (1 - dy / (r * 1.2)) ** 0.8)
@@ -430,10 +464,11 @@ def myc_landmarks(W, T, rng):
     h = 100
     for y in range(GY, GY + h):
         disk(W, CX, CZ, 14, y, y, "minecraft:mushroom_stem", hollow=True)
-        W.set(CX - 12, y, CZ, "minecraft:ladder[facing=east,waterlogged=false]")
         if (y - GY) % 14 == 0:
             disk(W, CX, CZ, 13, y, y, "minecraft:mushroom_stem")
             disk(W, CX, CZ, 3, y, y, AIR)
+    for y in range(GY, GY + h + 1):                                             # the ladder hangs on the stem wall and pierces every floor
+        W.set(CX - 13, y, CZ, "minecraft:ladder[facing=east,waterlogged=false]")
     for dy in range(34):
         rr = int(round((58 * 58 - (dy * 1.7) ** 2) ** 0.5)) if 58 * 58 > (dy * 1.7) ** 2 else 0
         if rr > 1:
@@ -499,7 +534,8 @@ def jade_landmarks(W, T, rng):
     # canal ring with arched bridges, Imperial Palace with 3 tiered roofs, a 5-tier pagoda, torii gates, koi ponds, cherry groves
     for r in range(120, 131):
         disk(W, CX, CZ, r, GROUND_TOP, GROUND_TOP, "minecraft:water[level=0]", hollow=True) if r in (120, 130) else None
-    disk(W, CX, CZ, 131, GROUND_TOP - 2, GROUND_TOP, "minecraft:water[level=0]")
+    disk(W, CX, CZ, 130, GROUND_TOP - 2, GROUND_TOP, "minecraft:water[level=0]")                # the canal: a 3-deep ring ...
+    disk(W, CX, CZ, 119, GROUND_TOP - 2, GROUND_TOP - 1, T["sub"])                                # ... the island inside is solid again (no sealed lake under it)
     disk(W, CX, CZ, 119, GROUND_TOP, GROUND_TOP, "minecraft:grass_block[snowy=false]")
     disk(W, CX, CZ, 132, GROUND_TOP, GROUND_TOP, "minecraft:stone_bricks", hollow=True)
     for k in range(4):                                            # arched bridges
@@ -530,6 +566,7 @@ def jade_landmarks(W, T, rng):
         W.fill(gx - r - 3, y + 9, gz - r - 3, gx + r + 3, y + 9, gz + r + 3, "minecraft:dark_prismarine")
         W.set(gx, y + 2, gz, "minecraft:lantern[hanging=false]")
     W.fill(gx - 1, GY, gz - 1, gx + 1, GY + 62, gz + 1, AIR); ladder_shaft(W, gx - 1, gz - 1, GY, GY + 58, "east")
+    W.fill(gx - 1, GY + 1, gz + 14, gx + 1, GY + 3, gz + 14, AIR); W.fill(gx - 1, GY, gz + 15, gx + 1, GY, gz + 16, "minecraft:stone_bricks")      # pagoda door (south) + step
     spire(W, gx, gz, 2, GY + 62, 12, body="minecraft:gold_block", edge="minecraft:gold_block", tip="minecraft:sea_lantern")
     # torii gates on the 4 main avenues
     for k in range(4):
@@ -555,7 +592,7 @@ def build_world(name, seed):
     T = THEMES[name]
     rng = np.random.default_rng(seed)
     W = World(SX, SY, SZ)
-    C.SHELLS.clear(); C.GATES.clear()
+    C.SHELLS.clear(); C.FREE_XZ.clear(); C.STAIRS.clear(); C.GATES.clear()
     log = lambda m: print("  [%s] %s" % (name, m), flush=True)
     terrain(W, T, rng); log("terrain")
     streets(W, T); log("streets")
@@ -566,6 +603,9 @@ def build_world(name, seed):
     U = CU.city_underground(W, CX, CZ, 230, lambda x, z: GROUND_TOP, label=T["title"], extra_hatches=[(60, 60), (700, 60), (60, 700), (700, 700)])
     nc, big = CU.connectivity(W); U["components"], U["largest"] = nc, big
     log("underground: components %d largest %d" % (nc, big))
+    log("walkable shells: doors %d stairwells %d" % C.walkable_shells(W))
+    from . import build_highway as HW
+    log("ice boat highway: %d tunnel blocks + boat dock" % HW.city(W, name))
     return W, U, n
 
 

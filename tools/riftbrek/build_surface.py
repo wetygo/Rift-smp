@@ -7,17 +7,18 @@ CX = 383          # x of the central axis (blocks 372..395 form the 24-wide spin
 
 
 def terrain(W):
-    W.fill(0, 0, 0, W.sx - 1, 94, W.sz - 1, "minecraft:deepslate")
-    W.fill(0, 91, 0, W.sx - 1, 94, W.sz - 1, "minecraft:stone")
-    W.fill(0, 95, 0, W.sx - 1, 95, W.sz - 1, "minecraft:grass_block[snowy=false]")
+    W.fill(0, 0, 0, W.sx - 1, GROUND_TOP - 1, W.sz - 1, "minecraft:deepslate")
+    W.fill(0, GROUND_TOP - 4, 0, W.sx - 1, GROUND_TOP - 1, W.sz - 1, "minecraft:stone")
+    W.fill(0, GROUND_TOP, 0, W.sx - 1, GROUND_TOP, W.sz - 1, "minecraft:grass_block[snowy=false]")
     # dark plinth edge so the wall sits on a visible foundation
-    W.fill(0, 91, 0, W.sx - 1, 95, 3, "minecraft:blackstone")
-    W.fill(0, 91, W.sz - 4, W.sx - 1, 95, W.sz - 1, "minecraft:blackstone")
-    W.fill(0, 91, 0, 3, 95, W.sz - 1, "minecraft:blackstone")
-    W.fill(W.sx - 4, 91, 0, W.sx - 1, 95, W.sz - 1, "minecraft:blackstone")
+    W.fill(0, GROUND_TOP - 4, 0, W.sx - 1, GROUND_TOP, 3, "minecraft:blackstone")
+    W.fill(0, GROUND_TOP - 4, W.sz - 4, W.sx - 1, GROUND_TOP, W.sz - 1, "minecraft:blackstone")
+    W.fill(0, GROUND_TOP - 4, 0, 3, GROUND_TOP, W.sz - 1, "minecraft:blackstone")
+    W.fill(W.sx - 4, GROUND_TOP - 4, 0, W.sx - 1, GROUND_TOP, W.sz - 1, "minecraft:blackstone")
 
 
 def tower(W, x0, z0, x1, z1, floors, fh, spire_r, spire_h, thick=3, glow=True):
+    TOWERS.append((x0, z0, x1, z1))
     top = shell(W, x0, z0, x1, z1, floors, fh, thick=thick)
     for f in range(floors - 1):
         windows_ring(W, x0, z0, x1, z1, GY + f * fh + 4, h=4, step=6, wd=2)
@@ -25,11 +26,21 @@ def tower(W, x0, z0, x1, z1, floors, fh, spire_r, spire_h, thick=3, glow=True):
     for f in range(1, floors):
         lattice_lights(W, x0, z0, x1, z1, GY + f * fh + fh - 1, step=8, off=3)
     # ladder up the inside corner, holes in every slab
-    lx, lz = x0 + thick, z0 + thick
-    ladder_shaft(W, lx, lz, GY, top - 1, "east" if lx > x0 else "west")
+    # every floor is a real room (partitioned + furnished by the decoration pass), reached by a stairwell; ladder + roof hatch at the far corner
+    ix0, iz0, ix1, iz1 = x0 + thick, z0 + thick, x1 - thick, z1 - thick
+    kind = ["guest", "courts", "barracks", "armory", "archive", "mess"]
+    for f in range(floors):
+        partitions(W, ix0, iz0, ix1, iz1, GY + f * fh, h=fh - 1, pitch=12 if (ix1 - ix0) >= 28 else 99, kind=kind[f % len(kind)])
+    stairwell(W, ix0 + 1, iz0 + 1, GY, floors, fh)
+    mx, mz = (x0 + x1) // 2 - 1, (z0 + z1) // 2 - 1
+    W.fill(x0, GY, mz, x0 + thick - 1, GY + 3, mz + 2, AIR); W.fill(x1 - thick + 1, GY, mz, x1, GY + 3, mz + 2, AIR)      # doors west + east (full wall thickness)
+    W.fill(mx, GY, z0, mx + 2, GY + 3, z0 + thick - 1, AIR); W.fill(mx, GY, z1 - thick + 1, mx + 2, GY + 3, z1, AIR)      # doors north + south
+    lx, lz = ix1 - 1, iz1 - 1
+    ladder_shaft(W, lx, lz, GY, top + 1, "west")
     # crown ring + merlons
     W.fill(x0 - 1, top + 1, z0 - 1, x1 + 1, top + 1, z1 + 1, DT)
     merlons(W, x0 - 1, z0 - 1, x1 + 1, z1 + 1, top + 2, BRK)
+    W.fill(lx, top, lz, lx, top + 1, lz, AIR); ladder_shaft(W, lx, lz, GY, top + 1, "west")
     if glow:
         for (ex, ez) in ((x0, z0), (x1, z0), (x0, z1), (x1, z1)):
             W.fill(ex, GY + 3, ez, ex, top, ez, GLOW)
@@ -41,29 +52,24 @@ def tower(W, x0, z0, x1, z1, floors, fh, spire_r, spire_h, thick=3, glow=True):
 def perimeter_wall(W):
     S = W.sx
     top = GY + 95
-    W.fill(0, GY, 0, S - 1, GY + 93, WALL - 1, BRK)                      # north
-    W.fill(0, GY, S - WALL, S - 1, GY + 93, S - 1, BRK)                  # south
-    W.fill(0, GY, 0, WALL - 1, GY + 93, S - 1, BRK)                      # west
-    W.fill(S - WALL, GY, 0, S - 1, GY + 93, S - 1, BRK)                  # east
-    # carve walkways (deck at GY+91)
-    W.fill(WALL, GY + 92, 4, S - WALL - 1, GY + 95, 11, AIR)
-    W.fill(WALL, GY + 92, S - 12, S - WALL - 1, GY + 95, S - 5, AIR)
-    W.fill(4, GY + 92, WALL, 11, GY + 95, S - WALL - 1, AIR)
-    W.fill(S - 12, GY + 92, WALL, S - 5, GY + 95, S - WALL - 1, AIR)
+    W.fill(0, GY, 0, S - 1, GY + 97, WALL - 1, BRK)                      # north   (deck surface = GY+97, you stand at GY+98 = tower storey 7)
+    W.fill(0, GY, S - WALL, S - 1, GY + 97, S - 1, BRK)                  # south
+    W.fill(0, GY, 0, WALL - 1, GY + 97, S - 1, BRK)                      # west
+    W.fill(S - WALL, GY, 0, S - 1, GY + 97, S - 1, BRK)                  # east
     # crenellated outer + lower inner parapet
     for x in range(0, S, 4):
-        W.fill(x, GY + 94, 0, x + 1, GY + 95, 3, BRK); W.fill(x, GY + 94, S - 4, x + 1, GY + 95, S - 1, BRK)
-        W.fill(0, GY + 94, x, 3, GY + 95, x + 1, BRK); W.fill(S - 4, GY + 94, x, S - 1, GY + 95, x + 1, BRK)
+        W.fill(x, GY + 98, 0, x + 1, GY + 99, 3, BRK); W.fill(x, GY + 98, S - 4, x + 1, GY + 99, S - 1, BRK)
+        W.fill(0, GY + 98, x, 3, GY + 99, x + 1, BRK); W.fill(S - 4, GY + 98, x, S - 1, GY + 99, x + 1, BRK)
     # glow strips on the faces
     for t in range(40, S - 40, 16):
-        W.fill(t, GY + 3, 0, t + 1, GY + 90, 0, GLOW); W.fill(t, GY + 3, S - 1, t + 1, GY + 90, S - 1, GLOW)
-        W.fill(0, GY + 3, t, 0, GY + 90, t + 1, GLOW); W.fill(S - 1, GY + 3, t, S - 1, GY + 90, t + 1, GLOW)
+        W.fill(t, GY + 3, 0, t + 1, GY + 94, 0, GLOW); W.fill(t, GY + 3, S - 1, t + 1, GY + 94, S - 1, GLOW)
+        W.fill(0, GY + 3, t, 0, GY + 94, t + 1, GLOW); W.fill(S - 1, GY + 3, t, S - 1, GY + 94, t + 1, GLOW)
     # horizontal trim bands
-    for y in (GY + 30, GY + 60, GY + 90):
+    for y in (GY + 30, GY + 60, GY + 94):
         W.fill(0, y, 0, S - 1, y, 0, DT); W.fill(0, y, S - 1, S - 1, y, S - 1, DT)
         W.fill(0, y, 0, 0, y, S - 1, DT); W.fill(S - 1, y, 0, S - 1, y, S - 1, DT)
     # patrol tunnels inside the wall (ground + upper gallery), lit
-    for ty in (GY, GY + 44):
+    for ty in (GY, GY + 42):
         for (x0, z0, x1, z1) in ((40, 6, S - 41, 9), (40, S - 10, S - 41, S - 7), (6, 40, 9, S - 41), (S - 10, 40, S - 7, S - 41)):
             W.fill(x0, ty, z0, x1, ty + 4, z1, AIR)
             if x1 - x0 > z1 - z0:
@@ -94,6 +100,39 @@ def wall_towers(W):
         tower(W, S - 24, c - 12, S - 1, c + 11, floors=8, fh=14, spire_r=10, spire_h=14)
 
 
+TOWERS = []        # (x0, z0, x1, z1) of every tower() built in this world
+
+
+def wall_connect(W):
+    """join the patrol tunnels (ground + gallery at GY+42) and the wall-top deck (GY+98) with the wall towers they pass through"""
+    S = W.sx
+    for ty in (GY, GY + 42):
+        for (x0, z0, x1, z1) in ((40, 6, S - 41, 9), (40, S - 10, S - 41, S - 7), (6, 40, 9, S - 41), (S - 10, 40, S - 7, S - 41)):
+            W.fill(x0, ty, z0, x1, ty + 3, z1, AIR)
+        # the corner towers: tunnel ends join the tower interior
+        for (x0, z0, x1, z1) in ((3, 6, 41, 9), (S - 42, 6, S - 4, 9), (3, S - 10, 41, S - 7), (S - 42, S - 10, S - 4, S - 7),
+                                 (6, 3, 9, 41), (S - 10, 3, S - 7, 41), (6, S - 42, 9, S - 4), (S - 10, S - 42, S - 7, S - 4)):
+            W.fill(x0, ty, z0, x1, ty + 3, z1, AIR)
+    for (x0, z0, x1, z1) in TOWERS:
+        yy = GY + 98
+        if z0 < 16 and z1 < 60:
+            for (a0, a1) in ((x0, x0 + 3), (x1 - 3, x1)):
+                if a0 > 0 and a1 < S - 1:
+                    W.fill(a0, yy, 5, a1, yy + 3, 10, AIR)
+        if z1 > S - 17 and z0 > S - 60:
+            for (a0, a1) in ((x0, x0 + 3), (x1 - 3, x1)):
+                if a0 > 0 and a1 < S - 1:
+                    W.fill(a0, yy, S - 11, a1, yy + 3, S - 6, AIR)
+        if x0 < 16 and x1 < 60:
+            for (a0, a1) in ((z0, z0 + 3), (z1 - 3, z1)):
+                if a0 > 0 and a1 < S - 1:
+                    W.fill(5, yy, a0, 10, yy + 3, a1, AIR)
+        if x1 > S - 17 and x0 > S - 60:
+            for (a0, a1) in ((z0, z0 + 3), (z1 - 3, z1)):
+                if a0 > 0 and a1 < S - 1:
+                    W.fill(S - 11, yy, a0, S - 6, yy + 3, a1, AIR)
+
+
 def gatehouse(W):
     S = W.sx
     # twin gate towers flank a 24-wide passage (x 372..395)
@@ -110,7 +149,7 @@ def gatehouse(W):
     W.fill(372, GY + 4, zp, 395, GY + 33, zp, IB)
     W.fill(372, GY + 4, zp, 377, GY + 33, zp, BRK); W.fill(390, GY + 4, zp, 395, GY + 33, zp, BRK)
     W.fill(378, GY + 4, zp, 389, GY + 4, zp, BRK)
-    gate(W, "public", 378, GY, zp, 12, facing="north")
+    lockgate(W, 378, GY, zp, 12)
     # lanterns + signs
     for x in (373, 394):
         W.fill(x, GY, S - 14, x, GY + 8, S - 14, BRK); W.set(x, GY + 9, S - 14, SEA)
@@ -218,10 +257,25 @@ def citadel(W):
     # plinth
     W.fill(x0 - 4, GROUND_TOP, z0 - 4, x1 + 4, GROUND_TOP, z1 + 4, PB)
     W.fill(x0 - 2, GROUND_TOP, z0 - 2, x1 + 2, GROUND_TOP, z1 + 2, BRK)
-    top1 = shell(W, x0, z0, x1, z1, floors=4, fh=12, thick=4, roof=DT)           # GY .. GY+47
-    for f in range(4):
+    top1 = shell(W, x0, z0, x1, z1, floors=7, fh=12, thick=4, roof=DT)           # GY .. GY+83: SEVEN big floors (floor 3 = the ROYAL FLOOR)
+    for f in range(7):
         windows_ring(W, x0, z0, x1, z1, GY + f * 12 + 4, h=5, step=6, wd=3, skip=[(372, 395, z1), (372, 395, z0)])
         lattice_lights(W, x0 + 4, z0 + 4, x1 - 4, z1 - 4, GY + f * 12 + 11, step=8, off=4)
+    # rooms + real stairs on every castle floor (floor 3 = Royal floor: throne hall in the middle, royal chambers in the two wings)
+    kinds = ["guest", "courts", "royal", "archive", "academy", "mess", "dorm"]
+    for f in range(7):
+        fy = GY + f * 12
+        if f == 2:
+            partitions(W, x0 + 4, z0 + 4, 330, z1 - 4, fy, h=11, pitch=24, wall=BRK, gap=5, gh=5, kind="royal")
+            partitions(W, 438, z0 + 4, x1 - 4, z1 - 4, fy, h=11, pitch=24, wall=BRK, gap=5, gh=5, kind="royal")
+        elif f == 0:
+            partitions(W, x0 + 4, z0 + 4, 350, z1 - 4, fy, h=11, pitch=24, wall=BRK, gap=5, gh=5, kind="guest")
+            partitions(W, 418, z0 + 4, x1 - 4, z1 - 4, fy, h=11, pitch=24, wall=BRK, gap=5, gh=5, kind="guest")
+        else:
+            partitions(W, x0 + 4, z0 + 4, x1 - 4, z1 - 4, fy, h=11, pitch=24, wall=BRK, gap=5, gh=5, kind=kinds[f])
+    stairwell(W, x0 + 40, z0 + 5, GY, 7, 12)
+    stairwell(W, x1 - 46, z0 + 5, GY, 7, 12)
+    ladder_shaft(W, x0 + 5, z1 - 5, GY, top1 - 1, "east")
     # glowing buttress ribs
     for x in range(x0 + 8, x1, 16):
         W.fill(x, GY, z0 - 1, x + 1, top1, z0 - 1, BRK); W.fill(x, GY, z1 + 1, x + 1, top1, z1 + 1, BRK)
@@ -241,22 +295,23 @@ def citadel(W):
         tower(W, tx, tz, tx + 27, tz + 27, floors=9, fh=12, spire_r=13, spire_h=24, thick=3)
     # keep (Royal Level) on top of the main hall
     kx0, kz0, kx1, kz1 = 336, 224, 431, 319
-    ktop = shell(W, kx0, kz0, kx1, kz1, floors=6, fh=12, thick=3, y0=GY + 48, roof=DT)   # GY+48 .. GY+119
-    ladder_shaft(W, kx0 + 3, kz0 + 3, GY + 48, ktop - 1, "east")
-    for f in range(6):
-        windows_ring(W, kx0, kz0, kx1, kz1, GY + 48 + f * 12 + 4, h=6, step=7, wd=3, glass=BG if f % 2 else PG)
-        lattice_lights(W, kx0 + 3, kz0 + 3, kx1 - 3, kz1 - 3, GY + 48 + f * 12 + 11, step=8, off=4)
+    ktop = shell(W, kx0, kz0, kx1, kz1, floors=3, fh=12, thick=3, y0=GY + 84, roof=DT)   # GY+84 .. GY+119 (floors 8-10)
+    for f in range(3):
+        windows_ring(W, kx0, kz0, kx1, kz1, GY + 84 + f * 12 + 4, h=6, step=7, wd=3, glass=BG if f % 2 else PG)
+        lattice_lights(W, kx0 + 3, kz0 + 3, kx1 - 3, kz1 - 3, GY + 84 + f * 12 + 11, step=8, off=4)
     merlons(W, kx0, kz0, kx1, kz1, ktop + 1, BRK, 2)
     for (ex, ez) in ((kx0, kz0), (kx1, kz0), (kx0, kz1), (kx1, kz1)):
-        W.fill(ex - 1, GY + 48, ez - 1, ex + 1, ktop, ez + 1, BRK); W.fill(ex, GY + 48, ez, ex, ktop + 1, ez, GLOW)
+        W.fill(ex - 1, GY + 84, ez - 1, ex + 1, ktop, ez + 1, BRK); W.fill(ex, GY + 84, ez, ex, ktop + 1, ez, GLOW)
         spire(W, ex, ez, 4, ktop + 2, 30)
+    stairwell(W, 341, 229, GY + 72, 5, 12)           # castle roof storey -> keep floors -> keep roof
     # central tower + great spire
     tx0, tz0, tx1, tz1 = 360, 248, 407, 295
     ttop = shell(W, tx0, tz0, tx1, tz1, floors=3, fh=12, thick=3, y0=GY + 120, roof=DT)   # GY+120 .. GY+155
     for f in range(3):
         windows_ring(W, tx0, tz0, tx1, tz1, GY + 120 + f * 12 + 4, h=5, step=6, wd=3, glass=BG)
         lattice_lights(W, tx0 + 3, tz0 + 3, tx1 - 3, tz1 - 3, GY + 120 + f * 12 + 11, step=8, off=4)
-    ladder_shaft(W, tx0 + 3, tz0 + 3, GY + 120, ttop - 1, "east")
+    W.fill(tx0, GY + 120, 270, tx0 + 3, GY + 123, 272, AIR)                 # door from the keep roof into the central tower
+    stairwell(W, 364, 252, GY + 120, 3, 12)
     spire(W, 383, 271, 23, ttop + 1, 64)                                   # great spire, tip ~ GY+220
     # 8 intermediate spires on the main roof
     for (sx, sz) in ((x0 + 60, z0 + 8), (x1 - 60, z0 + 8), (x0 + 60, z1 - 8), (x1 - 60, z1 - 8), (x0 + 8, z0 + 60), (x0 + 8, z1 - 60), (x1 - 8, z0 + 60), (x1 - 8, z1 - 60)):
@@ -272,24 +327,9 @@ def citadel(W):
     W.fill(372, GY, zp, 395, GY + 16, zp, BRK)
     W.fill(378, GY + 4, zp, 389, GY + 16, zp, IB)
     gate(W, "member", 378, GY, zp, 12, facing="north")
-    # ---- grand ramp to the Royal Level (6 wide, x 381..386): 48 steps, stand height at z is GY+1+(363-z) ----
-    rx0, rx1 = 381, 386
-    W.fill(rx0, GY, 316, rx1, GY + 46, 363, AIR)                 # corridor through the main hall
-    W.fill(rx0, GY + 47, 316, rx1, GY + 50, 319, AIR)            # through the roof slab + the keep's south wall
-    for i in range(48):
-        z = 363 - i
-        if i > 0:
-            W.fill(rx0, GY, z, rx1, GY + i - 1, z, BRK)
-        for x in range(rx0, rx1 + 1):
-            W.set(x, GY + i, z, stairs("polished_blackstone_brick", "north"))
-    W.fill(rx0 - 1, GY, 320, rx0 - 1, GY + 46, 363, BRK); W.fill(rx1 + 1, GY, 320, rx1 + 1, GY + 46, 363, BRK)
-    # vestibule on top of the ramp (z 313..316) closed by the royal-tier gate at z=312
-    W.fill(rx0 - 1, GY, 312, rx0 - 1, GY + 58, 319, BRK); W.fill(rx1 + 1, GY, 312, rx1 + 1, GY + 58, 319, BRK)
-    W.fill(rx0 - 1, GY + 48, 312, rx1 + 1, GY + 58, 312, BRK)
-    gate(W, "royal", rx0, GY + 48, 312, 6, facing="north")
-    sign(W, 383, GY + 48, 314, ["ROYAL GATE", "royal tier only"], rot=8)
-    # ---- throne room (Royal Level, first keep storey: GY+48 .. GY+58) ----
-    ty = GY + 48
+    # ---- ROYAL FLOOR = floor 3 of the castle (GY+24 ..): throne hall (double height, the slab above it is cut) + royal chambers ----
+    ty = GY + 24
+    W.fill(kx0 + 3, GY + 35, kz0 + 3, kx1 - 3, GY + 35, 270, AIR)                                          # double-height throne hall
     W.fill(kx0 + 3, ty - 1, kz0 + 3, kx1 - 3, ty - 1, kz1 - 7, DT)
     W.fill(380, ty, kz0 + 3, 387, ty, 311, "minecraft:purple_carpet")                                    # aisle
     for x in range(kx0 + 8, kx1 - 6, 12):
@@ -312,7 +352,7 @@ def citadel(W):
     W.set(380, ty + 5, kz0 + 8, stairs("polished_blackstone_brick", "east")); W.set(387, ty + 5, kz0 + 8, stairs("polished_blackstone_brick", "west"))
     for k in range(1, 13):
         W.set(kx0 + 3 + 7 * k + 5, ty + 6, kz0 + 3, "minecraft:purple_wall_banner[facing=south]")
-    sign(W, 383, ty + 3, kz0 + 11, ["THRONE ROOM", "Royal Level", "King Echo", "(wetygo.wav)"], rot=0)
+    sign(W, 383, ty + 3, kz0 + 11, ["THRONE ROOM", "ROYAL FLOOR (3)", "King Echo", "(wetygo.wav)"], rot=0)
     # kit pad (Biggest Birds) + visible zone + lockdown siren, all in the grand hall
     pad(W, "birds", 340, GY, 330)
     cmdblock(W, 372, GROUND_TOP - 1, 340, "function riftbrek:zone/visible_wide")

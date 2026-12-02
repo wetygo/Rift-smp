@@ -3,15 +3,19 @@ module so command-block positions / relative offsets can never drift apart."""
 
 # ---- world frame --------------------------------------------------------------------------
 SX, SY, SZ = 768, 384, 768          # schematic size (x, y, z); local y 0 == world y -64, top == world y 319 (build limit)
-GROUND_TOP = 95                       # last solid ground layer (local y)  -> world y = 31
+import os as _os
+_OLD = _os.environ.get("RIFTBREK_OLD_FRAME") == "1"       # Ithaca is still built in the old frame (ground 95, 8-tall levels) and lifted by RIFTBREK_YD when exported
+GROUND_TOP = 95 if _OLD else 140      # last solid ground layer (local y) -> world y = 76 (18 underground floors of 7 fit below it)
 GY = GROUND_TOP + 1                   # first buildable layer above the ground
 WORLD_Y0 = -64                        # world Y of local y=0
-LEVEL_H = 8                           # every underground level is 8 blocks tall
+LEVEL_H = 8 if _OLD else 7            # every underground level is 7 blocks tall (18 of them)
 
 
 def level_floor(k):
-    """local y of the floor slab of underground level Bk (k = 1..12)."""
-    return GROUND_TOP + 1 - LEVEL_H * k
+    """local y of the floor slab of underground level k: k=0 -> U1 (highways), k=1..12 -> the old B1..B12 (= U2..U13), k=13..17 -> the five living-quarter floors U14..U18."""
+    if _OLD:
+        return GROUND_TOP + 1 - LEVEL_H * k
+    return GROUND_TOP + 1 - LEVEL_H * (k + 1)       # new frame: U1 (the Ice Boat Highway Distribution Centre) is level_floor(0); the old B1..B12 are U2..U13
 
 
 # ---- factions ----------------------------------------------------------------------------

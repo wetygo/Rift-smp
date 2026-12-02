@@ -177,13 +177,11 @@ def hometree(W, H, rng):
     for f in range(0, 9):
         y = gy + f * 14
         disk(W, CX, CZ, R - 4, y, y, "minecraft:jungle_planks")
-        disk(W, CX, CZ, 6, y, y, AIR)
+        disk(W, CX, CZ, 5, y, y, AIR)                                 # the well (the ladder mast stands just outside it, in the floor ring)
         for k in range(8):
             a = k * np.pi / 4
             W.set(int(CX + (R - 6) * np.cos(a)), y + 1, int(CZ + (R - 6) * np.sin(a)), "minecraft:lantern[hanging=false]")
         disk(W, CX, CZ, R - 4, y + 13, y + 13, SEA) if f == 0 else None
-    for y in range(gy, gy + 9 * 14):                              # central ladder shaft
-        W.set(CX - 6, y, CZ, "minecraft:ladder[facing=east,waterlogged=false]")
     for k in range(4):                                            # 4 arched entrances
         a = k * np.pi / 2
         ex, ez = int(CX + (R + 1) * np.cos(a)), int(CZ + (R + 1) * np.sin(a))
@@ -192,6 +190,10 @@ def hometree(W, H, rng):
             for w in range(-3, 4):
                 qx, qz = px + int(-w * np.sin(a)), pz + int(w * np.cos(a))
                 W.fill(qx, gy + 1, qz, qx, gy + 6 - abs(w) // 2, qz, AIR)
+    for y in range(gy, gy + 9 * 14):                              # central ladder shaft - placed AFTER the entrance tunnels (they run to the centre) (hangs on a plank mast)
+        W.set(CX - 6, y, CZ, "minecraft:ladder[facing=east,waterlogged=false]")
+        if W.a[y, CZ, CX - 7] == 0:
+            W.set(CX - 7, y, CZ, "minecraft:jungle_planks")
     # glow veins on the outside of the trunk
     for y in range(gy + 4, gy + Hh - 10, 3):
         for k in range(24):
@@ -296,7 +298,7 @@ def mountains(W, rng):
             continue
         if any(np.hypot(cx - o[0], cz - o[1]) < o[2] + r + 20 for o in out):
             continue
-        cy = int(rng.integers(190, 290))
+        cy = int(rng.integers(235, 330))
         island(W, cx, cz, cy, r, rng)
         out.append((cx, cz, r, cy)); placed += 1
     return out
@@ -394,6 +396,9 @@ def build_world(seed=2024):
     UNDER = CU.city_underground(W, CX, CZ, 230, lambda x, z: int(H[z, x]), label="PANDORA", extra_hatches=[(CX + 12, CZ + 12 + 0)] if False else [])
     n, big = CU.connectivity(W); UNDER["components"], UNDER["largest"] = n, big
     log("underground (root tunnels): components %d largest %d" % (n, big))
+    log("walkable shells: doors %d stairwells %d" % C.walkable_shells(W))
+    from . import build_highway as HW
+    log("ice boat highway: %d tunnel blocks + boat dock" % HW.city(W, "pandora"))
     bond_pad(W, CX + 31, GROUND_TOP + 1, CZ, "HOMETREE")
     bond_pad(W, CX + 128, int(H[CZ, CX + 128]) + 1, CZ - 3, "VILLAGE")
     sign(W, CX + 31, GROUND_TOP + 1, CZ + 6, ["PANDORA", "Welcome, Na'vi", "bond pad ->", ""], rot=0, color="cyan")

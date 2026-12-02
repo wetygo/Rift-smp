@@ -16,6 +16,7 @@ class Level:
         self.rooms = []      # (x0,z0,x1,z1,floor_block,ceil_block, height)
 
     def room(self, x0, z0, x1, z1, floor=BRK, ceil=DT, h=6):
+        h = min(h, 5 if self.k == 0 else L.LEVEL_H - 1)     # 7-tall floors: slab + 6 air (the ceiling slab is the next floor up); U1 has 5 (its ceiling is the ground layer)
         self.rooms.append((x0, z0, x1, z1, floor, ceil, h))
 
     def finish(self):
@@ -26,6 +27,14 @@ class Level:
             W.fill(x0, y0 + 1, z0, x1, y0 + h, z1, AIR)
         for (x0, z0, x1, z1, fl, ce, h) in self.rooms:          # 3) floor / ceiling + lights
             W.fill(x0, y0, z0, x1, y0, z1, fl)
+            if self.k == 0:                                      # U1: the ceiling IS the ground layer -> grass where nothing stands above, hanging lanterns instead of sea lanterns
+                for z in range(max(z0, 0), min(z1, W.sz - 1) + 1):
+                    for x in range(max(x0, 0), min(x1, W.sx - 1) + 1):
+                        W.a[y0 + h + 1, z, x] = W.B("minecraft:grass_block[snowy=false]") if W.a[y0 + h + 2, z, x] == 0 else W.B(ce)
+                for x in range(x0 + 3, x1, 8):
+                    for z in range(z0 + 3, z1, 8):
+                        W.set(x, y0 + h, z, "minecraft:lantern[hanging=true]")
+                continue
             W.fill(x0, y0 + h + 1, z0, x1, y0 + h + 1, z1, ce)
             for x in range(x0 + 3, x1, 8):
                 for z in range(z0 + 3, z1, 8):
@@ -39,9 +48,15 @@ def ring(L_):
 
 
 def underground(W):
-    lv = {k: Level(W, k) for k in range(1, 13)}
+    lv = {k: Level(W, k) for k in range(0, 18)}          # 0 = U1 (Ice Boat Highway Distribution Centre), 1..12 = the old B1..B12 (U2..U13), 13..17 = living quarters U14..U18
     for k in lv:
         ring(lv[k])
+    lv[0].room(296, 296, 472, 472, floor=BRK, h=5)           # the Distribution Centre hall (islands, roundabout, docks are added by build_highway)
+    for k in lv:
+        if k not in (0,):
+            lv[k].room(352, 352, 416, 416, floor=PB)         # the central stair-shaft core, on every floor
+    from . import build_living as LIV
+    LIV.rooms(lv)
 
     # B1 security: barracks + holding cells under the checkpoint, armoury beside the central spine
     lv[1].room(300, 690, 467, 727, floor=PB)
@@ -127,9 +142,9 @@ def underground(W):
         W.fill(49, y3, z, 205, y3 + 1, z, IB)
     # ladders = the vertical ring (all levels)
     for (lx, lz, f) in ((RING - 2, 100, "east"), (RING - 2, 384, "east"), (RING - 2, 680, "east"),
-                        (731 + 2, 100, "west"), (731 + 2, 384, "west"), (731 + 2, 680, "west")):
-        W.fill(lx, lv[12].y0 + 1, lz, lx, GROUND_TOP - 1, lz, AIR)
-        for y in range(lv[12].y0 + 1, GROUND_TOP):
+                        (731 + 2, 100, "west"), (731 + 2, 330, "west"), (731 + 2, 680, "west")):
+        W.fill(lx, lv[17].y0 + 1, lz, lx, GROUND_TOP - 1, lz, AIR)
+        for y in range(lv[17].y0 + 1, GROUND_TOP):
             W.set(lx, y, lz, f"minecraft:ladder[facing={f},waterlogged=false]")
         W.set(lx, GROUND_TOP - 1, lz, f"minecraft:ladder[facing={f},waterlogged=false]")
     return lv
@@ -137,7 +152,7 @@ def underground(W):
 
 def surface_hatches(W, lv):
     """small kiosks that lead down the service-ring ladders, guarded by member-tier command-block doors."""
-    for (kx, kz) in ((RING - 2, 384), (731 + 2, 384)):
+    for (kx, kz) in ((RING - 2, 384), (731 + 2, 330)):
         # kiosk 7x7 with the ladder cell in its middle row; gate row in the north wall (x-direction row of width 1)
         x0, z0 = kx - 3 if kx < 100 else kx - 3, kz - 3
         W.fill(x0, GY, z0, x0 + 6, GY + 6, z0 + 6, BRK)
@@ -242,11 +257,11 @@ def transport(W):
     W.fill(ia - 1, y0, ia - 1, ib + 1, y0, ia + 1, "minecraft:blue_ice"); W.fill(ia - 1, y0, ib - 1, ib + 1, y0, ib + 1, "minecraft:blue_ice")
     W.fill(ia - 1, y0, ia - 1, ia + 1, y0, ib + 1, "minecraft:blue_ice"); W.fill(ib - 1, y0, ia - 1, ib + 1, y0, ib + 1, "minecraft:blue_ice")
     for (x0, z0, x1, z1) in ((ia - 1, ia - 1, ib + 1, ia + 1), (ia - 1, ib - 1, ib + 1, ib + 1), (ia - 1, ia - 1, ia + 1, ib + 1), (ib - 1, ia - 1, ib + 1, ib + 1)):
-        W.fill(x0, y0 + 1, z0, x1, y0 + 6, z1, AIR)
+        W.fill(x0, y0 + 1, z0, x1, y0 + 5, z1, AIR)
     # lights over the ice lane
     for x in range(ia, ib, 8):
         for z in (ia, ib):
-            W.set(x, y0 + 7, z, SEA); W.set(z, y0 + 7, x, SEA)
+            W.set(x, y0 + 6, z, SEA); W.set(z, y0 + 6, x, SEA)
     # --- 4 stations on the rail ring with supply chests ----------------------------------------------
     for (sx, sz) in ((200, a + 3), (560, a + 3), (200, b - 3), (560, b - 3)):
         W.fill(sx - 6, y0, sz - 1, sx + 6, y0, sz + 1, QZ)
@@ -263,7 +278,7 @@ def transport(W):
 def veil_hq(W):
     y0 = L.level_floor(9)
     for x in range(54, 160, 10):
-        W.fill(x, y0 + 1, 314, x, y0 + 6, 314, BK); W.fill(x, y0 + 1, 414, x, y0 + 6, 414, BK)
+        W.fill(x, y0 + 1, 314, x, y0 + 5, 314, BK); W.fill(x, y0 + 1, 414, x, y0 + 5, 414, BK)
     # entrance gate to HQ from the secret tunnel: Veil-tier doors
     # tunnel door modules (x-row, passage along z): placed on the north tunnel (x=100..102, z 275..307)
     gate(W, "veil", 101, y0 + 1, 290, 1, facing="north", frame=BK)             # tunnel is x 100..102 (3 wide)
@@ -276,8 +291,8 @@ def royal_level(W):
     # vault rooms: royal-tier doors, iron/gold/diamond blocks
     for i, blk in enumerate(("minecraft:iron_block", "minecraft:gold_block", "minecraft:diamond_block", "minecraft:netherite_block")):
         vx = 310 + i * 40
-        W.fill(vx, y0 + 1, 196, vx + 24, y0 + 6, 214, DB)
-        W.fill(vx + 1, y0 + 1, 197, vx + 23, y0 + 6, 213, AIR)
+        W.fill(vx, y0 + 1, 196, vx + 24, y0 + 5, 214, DB)
+        W.fill(vx + 1, y0 + 1, 197, vx + 23, y0 + 5, 213, AIR)
         for xx in range(vx + 3, vx + 22, 3):
             W.fill(xx, y0 + 1, 200, xx, y0 + 2, 210, blk)
         W.set(vx + 12, y0 + 6, 205, SEA)
@@ -288,11 +303,11 @@ def extra_gates(W):
     """tiered doors across the main underground corridors."""
     y1, y2, y10 = L.level_floor(1), L.level_floor(2), L.level_floor(10)
     # B1 security corridor (24 wide): leader tier
-    W.fill(372, y1 + 1, 450, 395, y1 + 6, 450, DB)
+    W.fill(372, y1 + 1, 450, 395, y1 + 5, 450, DB)
     gate(W, "leader", 381, y1 + 1, 450, 6, facing="north", frame=DB)
     sign(W, 383, y1 + 1, 452, ["B1 SECURITY", "leader tier", "beyond this door"], rot=0)
     # B2 offices corridor: member tier
-    W.fill(372, y2 + 1, 340, 395, y2 + 6, 340, DB)
+    W.fill(372, y2 + 1, 340, 395, y2 + 5, 340, DB)
     gate(W, "member", 381, y2 + 1, 340, 6, facing="north", frame=DB)
     sign(W, 383, y2 + 1, 342, ["B2 OFFICES", "member tier"], rot=0)
     # B10 royal tunnel (8 wide): royal tier, lockdown-proof
@@ -305,7 +320,7 @@ def levels_signs(W):
              7: "B7 INDUSTRY", 8: "B8 TRANSPORT", 9: "B9 VEIL HQ", 10: "B10 ROYAL", 11: "B11 RESERVE", 12: "B12 RESERVE"}
     for k, nm in names.items():
         y0 = L.level_floor(k)
-        for (x, z) in ((RING + 3, 100), (RING + 3, 384), (RING + 3, 680), (731 - 3, 100), (731 - 3, 384), (731 - 3, 680)):
+        for (x, z) in ((RING + 3, 100), (RING + 3, 384), (RING + 3, 680), (731 - 3, 100), (731 - 3, 330), (731 - 3, 680)):
             sign(W, x, y0 + 1, z, [nm, "service ring", "ladders N/S"], rot=0 if x < 100 else 4, color="white")
 
 

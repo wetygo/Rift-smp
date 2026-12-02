@@ -115,8 +115,8 @@ def building(W, strip, label, kind, x0, z0, x1, z1, floors, fh, face, tier, line
             partitions(W, x0 + 3, z0 + 3, x1 - 3, z1 - 3, y, h=fh - 1, pitch=12, wall=BRK, gap=4, gh=4, kind=kind)
         lattice_lights(W, x0 + 3, z0 + 3, x1 - 3, z1 - 3, y + fh - 1, step=6, off=3)
         windows_ring(W, x0, z0, x1, z1, y + 3, h=4, glass=PG, step=6, wd=3, skip=[(gx - 2, gx + 8, z0 if face == "north" else z1)] if f == 0 else [])
-    ladder_shaft(W, x0 + 3, z0 + 3, GY, top - 1, "east")
-    ladder_shaft(W, x1 - 3, z1 - 3, GY, top - 1, "west")
+    stairwell(W, x0 + 4, z0 + 4, GY, floors, fh)                  # real stairs between all floors (NW corner room)
+    ladder_shaft(W, x1 - 3, z1 - 3, GY, top - 1, "west")          # plus a ladder at the far corner
     if face == "south":
         W.fill(gx - 2, GY, z1 - 14, gx + 8, GY + fh - 2, z1 - 3, AIR)
         gate(W, tier, gx, GY, z1, 6, facing="north", frame=BRK, clear_z=[z1 - 1, z1 - 2])
@@ -155,7 +155,7 @@ def building(W, strip, label, kind, x0, z0, x1, z1, floors, fh, face, tier, line
 def bolt_viaduct_west(W):
     """the west end of the BOLT LINE: x 32..383 of the west strip (HQ-local x -352..-1): lit deck + rails + the cart STATION (see build_mega.bolt_rails)"""
     from . import build_mega as BM
-    VY, LZA = 244, 28
+    VY, LZA = GY + 148, 28
     W.fill(32, VY - 1, LZA - 2, 383, VY - 1, LZA + 20, BRK)
     W.fill(32, VY, LZA - 2, 383, VY + 3, LZA + 20, AIR)
     for xx in range(36, 384, 8):
@@ -167,7 +167,7 @@ def bolt_viaduct_west(W):
 def build_strip(strip, rng, specs, extra):
     px, pz, sx, sz = STRIPS[strip]
     W = World(sx, SY, sz)
-    C.SHELLS.clear(); C.GATES.clear(); C.PARTS.clear(); C.NO_DECOR.clear()
+    C.SHELLS.clear(); C.FREE_XZ.clear(); C.STAIRS.clear(); C.GATES.clear(); C.PARTS.clear(); C.NO_DECOR.clear()
     ground(W)
     extra(W)
     haven_sh = []
@@ -196,6 +196,9 @@ def build_strip(strip, rng, specs, extra):
     from . import build_wardunder as WU
     links = list(range(507, sx - 40, 250)) if strip in "NS" else []
     WARD_UNDER[strip] = WU.strip_underground(W, strip, specs, links, (684, 854))
+    C.walkable_shells(W)
+    from . import build_highway as HW
+    HW.carve(W, WX + px, WZ + pz)                                   # ice boat highway tunnels crossing this ward strip (U1)
     for (cx_, cz_) in PENDING_CMD:
         cmdblock(W, cx_, GROUND_TOP, cz_, "function riftbrek:zone/visible_wide")
     PENDING_CMD.clear()

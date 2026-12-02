@@ -8,7 +8,7 @@ out = sys.argv[1] if __name__ == "__main__" else "."
 if __name__ == "__main__":
     os.makedirs(out, exist_ok=True)
 F = lambda s: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", s)
-GY = 96
+GY = 141
 
 
 def topimg(a, pal, H=140):

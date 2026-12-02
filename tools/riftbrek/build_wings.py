@@ -38,7 +38,7 @@ def wing(W, key, label, tier, glass=PG, wall=BRK, trim=GLOW, pad_key=None):
             windows_ring(W, x0, z0, x1, z1, y + 3, h=4, glass=glass, step=6, wd=3,
                          skip=[(gx - 2, gx + 14, z0 if face == "north" else z1)] if f == 0 else [])
     # ladders between storeys at two inner corners
-    ladder_shaft(W, x0 + 3, z0 + 3, GY, top - 1, "east")
+    stairwell(W, x0 + 4, z0 + 4, GY, floors, fh)                  # real stairs between all floors
     ladder_shaft(W, x1 - 3, z1 - 3, GY, top - 1, "west")
     # entrance lobby + gate (12 wide, command-block doors)
     if face == "north":

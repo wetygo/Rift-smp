@@ -78,19 +78,31 @@ GATES = []      # (tier, width, x, y, z) for the test report
 
 
 def gate(W, tier, x, y, z, width=1, facing="north", frame=BRK, clear_z=(), clear_h=5):
-    """Command-block access gate in a wall that runs along X (passage along Z).
-    doors at y..y+1 (x..x+width-1), power slot row at y+2 (iron bars = closed), command block at y+3."""
+    """OPEN ARCHWAY in a wall that runs along X (passage along Z). The tier locks are GONE: nothing here is gated any more
+    (`tier` is only kept for the records). Opening y..y+3, lintel + glowing trim above."""
     assert width in L.DOOR_WIDTHS
-    for cz in clear_z:                                       # open the wall behind / in front of the door plane
+    for cz in clear_z:                                       # open the wall behind / in front of the doorway plane
         W.fill(x, y, cz, x + width - 1, y + clear_h - 1, cz, AIR)
-    W.fill(x - 1, y, z, x + width, y + 3, z, frame)        # frame / lintel row first
-    for i in range(width):
-        door_block(W, x + i, y, z, facing, "left" if i % 2 == 0 else "right")
-        W.set(x + i, y + 2, z, IB)
-    cmdblock(W, x, y + 3, z, "function riftbrek:door/%s%s" % (tier, "" if width == 1 else "_w%d" % width))
-    # glow trim
-    W.set(x - 1, y + 2, z, GLOW); W.set(x + width, y + 2, z, GLOW)
+    W.fill(x - 1, y, z, x + width, y + 4, z, frame)         # frame / lintel row first
+    W.fill(x, y, z, x + width - 1, y + 3, z, AIR)           # the open doorway (4 high)
+    W.set(x - 1, y + 3, z, GLOW); W.set(x + width, y + 3, z, GLOW)
+    W.fill(x, y + 4, z, x + width - 1, y + 4, z, frame)
     GATES.append((tier, width, x, y, z))
+
+
+def lockgate(W, x, y, z, width=12, frame=BRK, clear_z=(), clear_h=6):
+    """HQ perimeter gate with the LOCKDOWN PORTCULLIS: an open archway (4 high) with a repeating command block above it that drops iron bars into
+    the opening while the lockdown is on and lifts them when it is lifted (riftbrek:lockdown/portcullis_w12 / _w6)."""
+    assert width in (6, 12)
+    for cz in clear_z:
+        W.fill(x, y, cz, x + width - 1, y + clear_h - 1, cz, AIR)
+    W.fill(x - 1, y, z, x + width, y + 6, z, frame)
+    W.fill(x, y, z, x + width - 1, y + 3, z, AIR)
+    W.set(x - 1, y + 3, z, GLOW); W.set(x + width, y + 3, z, GLOW)
+    W.fill(x, y + 4, z, x + width - 1, y + 4, z, frame)
+    cmdblock(W, x, y + 4, z, "function riftbrek:lockdown/portcullis_w%d" % width)
+    sign(W, x + width // 2 - 1, y, z + 2, ["LOCKDOWN GATE", "bars drop when", "the HQ is sealed", ""], rot=0, color="red")
+    GATES.append(("lock", width, x, y, z))
 
 
 # ---- geometry helpers --------------------------------------------------------------------
@@ -141,6 +153,8 @@ def windows_ring(W, x0, z0, x1, z1, y, h=3, glass=PG, step=5, wd=2, skip=()):
 
 
 SHELLS = []     # every hollow multi-storey shell, for the furnishing pass
+STAIRS = []      # (x0, z0, y0, floors) of every stairwell
+FREE_XZ = set()   # (x, z) cells that room decoration must leave empty (stair lobbies)
 NO_DECOR = []   # (x0, z0, x1, z1, y0, y1) boxes the room decoration pass must not touch (redstone halls)
 PARTS = []      # every partition grid (x0, z0, x1, z1, floor y, pitch, kind) for the room decoration pass
 
@@ -185,8 +199,54 @@ def partitions(W, x0, z0, x1, z1, y, h=8, pitch=24, wall=BRK, gap=5, gh=5, kind=
 def ladder_shaft(W, x, z, y0, y1, facing="east"):
     """vertical ladder in cell (x,z) from y0..y1; attached to the block opposite of 'facing'."""
     W.fill(x, y0, z, x, y1, z, AIR)
+    bx, bz = {"east": (x - 1, z), "west": (x + 1, z), "south": (x, z - 1), "north": (x, z + 1)}[facing]
     for y in range(y0, y1 + 1):
         W.set(x, y, z, f"minecraft:ladder[facing={facing},waterlogged=false]")
+        if 0 <= bx < W.sx and 0 <= bz < W.sz and W.a[y, bz, bx] == 0:                # a ladder needs a block to hang on
+            W.set(bx, y, bz, BRK)
+
+
+def stairwell(W, x0, z0, y0, floors, fh, material="polished_blackstone_brick"):
+    """Real walkable STAIRS between all floors (instead of a ladder): a 5-wide switchback in a walled well, x0..x0+4, z0..z0+n1+3, front (z0-1) open.
+    Floor f stands at y0 + f*fh. Flight A (lanes x0..x0+1) rises toward +z, a landing, flight B (lanes x0+3..x0+4) rises back toward -z and leaves
+    through a hole in the floor slab (the top step sits in the slab cell). Entry to every floor's flight A is at z0 (from z0-1)."""
+    n1 = min(fh // 2 + 1, fh - 3); n2 = fh - n1               # (the landing needs 2 free blocks of headroom under the slab)
+    depth = n1 + 3
+    STAIRS.append((x0, z0, y0, floors, fh))
+    st = lambda f_: f"minecraft:{material}_stairs[facing={f_},half=bottom,shape=straight,waterlogged=false]"
+    for f in range(floors - 1):
+        yf = y0 + f * fh
+        W.fill(x0, yf, z0, x0 + 4, yf + fh - 2, z0 + depth, AIR)           # the well (the floor slab at yf+fh-1 stays)
+        for i in range(n1):                                                  # flight A rising toward +z
+            for x in (x0, x0 + 1):
+                if i > 0:
+                    W.fill(x, yf, z0 + i, x, yf + i - 1, z0 + i, BRK)
+                W.set(x, yf + i, z0 + i, st("south"))
+        for x in range(x0, x0 + 5):                                          # landing at yf + n1
+            for z in (z0 + n1, z0 + n1 + 1):
+                W.fill(x, yf, z, x, yf + n1 - 1, z, BRK)
+        for i in range(n2):                                                  # flight B rising toward -z
+            z = z0 + n1 - 1 - i
+            for x in (x0 + 3, x0 + 4):
+                W.set(x, yf + n1 + i - 1, z, BRK)                            # one block of support only: the exit of the flight below must stay free
+                W.set(x, yf + n1 + i, z, st("north"))
+        W.fill(x0 + 2, yf, z0, x0 + 2, yf + fh - 2, z0 + n1 - 1, BRK)       # divider between the flights
+        ys = yf + fh - 1                                                     # slab cells over the last 3 steps of flight B
+        for i in range(max(n2 - 3, 0), n2):
+            z = z0 + n1 - 1 - i
+            for x in (x0 + 3, x0 + 4):
+                W.set(x, ys, z, st("north") if i == n2 - 1 else AIR)
+        W.set(x0 + 2, yf + fh - 3, z0 + n1, "minecraft:lantern[hanging=true]")
+    top = y0 + (floors - 1) * fh
+    for f in range(floors):                                                    # a lobby in front of the well: opens the partition walls, keeps furniture out
+        yf = y0 + f * fh
+        W.fill(x0 - 2, yf, z0 - 1, x0 + 6, yf + fh - 2, z0 - 1, AIR)
+    for x in range(x0 - 3, x0 + 8):
+        for z in range(z0 - 4, z0 + depth + 2):
+            FREE_XZ.add((x, z))
+    W.fill(x0 - 1, y0, z0, x0 - 1, top + 3, z0 + depth + 1, BRK); W.fill(x0 + 5, y0, z0, x0 + 5, top + 3, z0 + depth + 1, BRK)
+    W.fill(x0 - 1, y0, z0 + depth + 1, x0 + 5, top + 3, z0 + depth + 1, BRK)
+    return (x0, z0 - 1)
 
 
 def tree(W, x, z, kind="cherry", h=7):
@@ -228,3 +288,56 @@ def fix_dust(W, cells):
             con[opp[n[0]]] = True
         props = {d: ("side" if con[d] else "none") for d in D}
         W.set(x, y, z, "minecraft:redstone_wire[east=%s,north=%s,power=0,south=%s,west=%s]" % (props["east"], props["north"], props["south"], props["west"]))
+
+
+def walkable_shells(W, max_w=400):
+    """make every hollow multi-storey shell enterable and climbable: door arches (3 x 4) in the middle of every wall at ground level, and a stairwell
+    in the first interior corner for shells with more than one storey that have none yet"""
+    n_door = n_stair = 0
+    for sh in SHELLS:
+        x0, z0, x1, z1, floors, fh, y0, th = sh["x0"], sh["z0"], sh["x1"], sh["z1"], sh["floors"], sh["fh"], sh["y0"], sh["thick"]
+        w, d = x1 - x0, z1 - z0
+        if w < 2 * th + 6 or d < 2 * th + 6:
+            continue
+        mx, mz = (x0 + x1) // 2 - 1, (z0 + z1) // 2 - 1
+        for (ax, az, cut) in ((x0, mz, (x0, mz, x0 + th - 1, mz + 2)), (x1, mz, (x1 - th + 1, mz, x1, mz + 2)), (mx, z0, (mx, z0, mx + 2, z0 + th - 1)), (mx, z1, (mx, z1 - th + 1, mx + 2, z1))):
+            if not (0 <= ax < W.sx and 0 <= az < W.sz):
+                continue
+            solid = W.a[y0 + 1, az, ax] != 0 and W.a[y0 - 1, az, ax] != 0
+            opened = not solid and W.a[y0, az, ax] == 0 and W.a[y0 + 1, az, ax] == 0 and W.a[y0 - 1, az, ax] != 0     # an existing gate / archway
+            if solid or opened:                                                     # solid wall with ground under it, or a gate that is already open
+                if solid:
+                    W.fill(cut[0], y0, cut[1], cut[2], y0 + 3, cut[3], AIR); n_door += 1
+                H = y0 - GY
+                if 0 < H <= 12:                                                     # raised plinth: a flight of steps down to the street in front of the door
+                    out = (-1, 0) if ax == x0 else (1, 0) if ax == x1 else (0, -1) if az == z0 else (0, 1)
+                    face = {(-1, 0): "east", (1, 0): "west", (0, -1): "south", (0, 1): "north"}[out]
+                    cx_, cz_ = (cut[0] + cut[2]) // 2, (cut[1] + cut[3]) // 2
+                    def col_top(k):
+                        bx, bz = ((x0 - k) if out[0] < 0 else (x1 + k), cz_) if out[0] else (cx_, (z0 - k) if out[1] < 0 else (z1 + k))
+                        if not (0 <= bx < W.sx and 0 <= bz < W.sz):
+                            return GROUND_TOP
+                        nz = np.nonzero(W.a[GROUND_TOP:y0 + 1, bz, bx])[0]
+                        return GROUND_TOP + (int(nz.max()) if len(nz) else -1)
+                    k_edge = next((k for k in range(1, 60) if col_top(k) < y0 - 1), None)
+                    if k_edge is None:
+                        continue
+                    for j in range(H):
+                        k = k_edge - H + j
+                        by = y0 - 1 - j
+                        if k < 1:
+                            continue
+                        for w_ in (-1, 0, 1):
+                            if out[0]:
+                                bx, bz = (x0 - k if out[0] < 0 else x1 + k), cz_ + w_
+                            else:
+                                bx, bz = cx_ + w_, (z0 - k if out[1] < 0 else z1 + k)
+                            if by - 1 >= GROUND_TOP:
+                                W.fill(bx, GROUND_TOP, bz, bx, by - 1, bz, BRK)
+                            W.fill(bx, by + 1, bz, bx, by + 4, bz, AIR)
+                            W.set(bx, by, bz, stairs("polished_blackstone_brick", face))
+        if floors >= 2 and w >= 2 * th + 14 and d >= 2 * th + fh // 2 + 10:
+            have = any(x0 <= sx_ <= x1 and z0 <= sz_ <= z1 and abs(sy_ - y0) < fh for (sx_, sz_, sy_, fl_, fh_) in STAIRS)
+            if not have:
+                stairwell(W, x0 + th + 2, z0 + th + 1, y0, floors, fh); n_stair += 1
+    return n_door, n_stair

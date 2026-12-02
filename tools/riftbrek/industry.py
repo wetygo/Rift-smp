@@ -19,6 +19,104 @@ FARM_PLOTS = [
 ]
 
 
+def idlock(P):
+    """ID BOOK MAKER + CHECKER and the ELDER GUARDIAN LOCKDOWN (the locks are gone: nothing is gated by tier any more)."""
+    P.fn("id/make", [
+        "# OP ONLY.  /function riftbrek:id/make {mc:\"PlayerName\",discord:\"discord_handle\",rank:\"leader\"}   rank = visitor | member | leader | royal",
+        "# Gives YOU (the operator) the ID book. The RIFT ID is random and PERMANENTLY tied to the Minecraft name: running it again for the same name returns the same ID.",
+        "$execute unless data storage riftbrek:const ranks.$(rank) run return run tellraw @s {\"text\":\"RIFT ID: rank must be visitor, member, leader or royal. Nothing was made.\",\"color\":\"red\"}",
+        "data modify storage riftbrek:tmp q set value {}",
+        "$data modify storage riftbrek:tmp q.mc set value \"$(mc)\"",
+        "$data modify storage riftbrek:tmp q.discord set value \"$(discord)\"",
+        "$data modify storage riftbrek:tmp q.rank set value \"$(rank)\"",
+        "$execute if data storage riftbrek:ids players.\"$(mc)\".id run data modify storage riftbrek:tmp q.id set from storage riftbrek:ids players.\"$(mc)\".id",
+        "$execute unless data storage riftbrek:ids players.\"$(mc)\".id run function riftbrek:id/gen",
+        "function riftbrek:id/store with storage riftbrek:tmp q",
+        "function riftbrek:id/give with storage riftbrek:tmp q",
+    ])
+    P.fn("id/gen", [
+        "# picks a random 6-digit RIFT ID that nobody has yet",
+        "execute store result score #RID rb_tmp run random value 100000..999999",
+        "execute store result storage riftbrek:tmp q.id int 1 run scoreboard players get #RID rb_tmp",
+        "function riftbrek:id/gen_check with storage riftbrek:tmp q",
+    ])
+    P.fn("id/gen_check", ["$execute if data storage riftbrek:ids by_id.\"$(id)\" run function riftbrek:id/gen"])
+    P.fn("id/store", [
+        "$data modify storage riftbrek:ids players.\"$(mc)\" set value {id:$(id),mc:\"$(mc)\",discord:\"$(discord)\",rank:\"$(rank)\"}",
+        "$data modify storage riftbrek:ids by_id.\"$(id)\" set value \"$(mc)\"",
+    ])
+    P.fn("id/give", [
+        "$give @s minecraft:written_book[minecraft:written_book_content={title:\"RIFT ID $(id)\",author:\"RIFTBREK Security\",pages:[{text:\"RIFTBREK ID BOOK\\n\\nRIFT ID: $(id)\\nMinecraft: $(mc)\\nDiscord: $(discord)\\nRank: $(rank)\\n\\nTied to this username for good. Hold it in your hand at an ID checker.\"}]},minecraft:custom_data={rift:{id:$(id),mc:\"$(mc)\",rank:\"$(rank)\"}},minecraft:custom_name={text:\"RIFT ID $(id)\",color:\"light_purple\",italic:false}]",
+        "$tellraw @s {\"text\":\"RIFT ID made: $(id)  ($(mc) / $(discord) / $(rank)). Hand the book to the player.\",\"color\":\"green\"}",
+    ])
+    P.fn("id/check", [
+        "# runs AS a player: reads the book in their main hand. rb_idrank = 0 invalid, 1 visitor, 2 member, 4 leader, 5 royal",
+        "scoreboard players set @s rb_idrank 0",
+        "data modify storage riftbrek:tmp chk set value {}",
+        "data modify storage riftbrek:tmp chk set from entity @s SelectedItem.components.\"minecraft:custom_data\".rift",
+        "execute if data storage riftbrek:tmp chk.id run function riftbrek:id/check2 with storage riftbrek:tmp chk",
+    ])
+    P.fn("id/check2", [
+        "# the registry decides, not the book: id and name must match, and the book must be held by that player",
+        "$execute unless data storage riftbrek:ids by_id.\"$(id)\" run return 0",
+        "$execute unless data storage riftbrek:ids players.\"$(mc)\"{id:$(id)} run return 0",
+        "$execute unless entity @s[name=\"$(mc)\"] run return 0",
+        "$data modify storage riftbrek:tmp reg set from storage riftbrek:ids players.\"$(mc)\"",
+        "function riftbrek:id/rank_score with storage riftbrek:tmp reg",
+    ])
+    P.fn("id/rank_score", ["$execute store result score @s rb_idrank run data get storage riftbrek:const ranks.$(rank)"])
+    P.fn("id/verify_self", [
+        "# /trigger rb_req set 6  - check the ID book in your hand",
+        "function riftbrek:id/check",
+        "execute if score @s rb_idrank matches 4.. run tag @s add rb_staff",
+        "execute unless score @s rb_idrank matches 4.. run tag @s remove rb_staff",
+        "execute if score @s rb_idrank matches 1.. run tellraw @s {\"text\":\"ID CHECKER: valid RIFT ID book accepted.\",\"color\":\"green\"}",
+        "execute unless score @s rb_idrank matches 1.. run tellraw @s {\"text\":\"ID CHECKER: no valid RIFT ID book in your main hand.\",\"color\":\"red\"}",
+        "execute if score @s rb_idrank matches 4.. run tellraw @s {\"text\":\"Staff rank (leader / royal): exempt from the lockdown curse.\",\"color\":\"aqua\"}",
+    ])
+    P.fn("lockdown/console_on", ["# runs AT the console button's impulse command block: the nearest player must hold a leader / royal ID book",
+        "execute as @p[distance=..6] run function riftbrek:lockdown/try_on"])
+    P.fn("lockdown/console_off", ["execute as @p[distance=..6] run function riftbrek:lockdown/try_off"])
+    P.fn("lockdown/console_check", ["execute as @p[distance=..6] run function riftbrek:id/verify_self"])
+    P.fn("lockdown/try_on", ["function riftbrek:id/check",
+        "execute unless score @s rb_idrank matches 4.. run return run tellraw @s {\"text\":\"LOCKDOWN CONSOLE: hold a LEADER or ROYAL RIFT ID book in your main hand.\",\"color\":\"red\"}",
+        "tag @s add rb_staff", "function riftbrek:lockdown/on"])
+    P.fn("lockdown/try_off", ["function riftbrek:id/check",
+        "execute unless score @s rb_idrank matches 4.. run return run tellraw @s {\"text\":\"LOCKDOWN CONSOLE: hold a LEADER or ROYAL RIFT ID book in your main hand.\",\"color\":\"red\"}",
+        "function riftbrek:lockdown/off"])
+    P.fn("lockdown/on", [
+        "scoreboard players set #GLOBAL rb_lock 1", "scoreboard players set #LT rb_lt 0",
+        "tellraw @a {\"text\":\"RIFTBREK LOCKDOWN: the headquarters is sealed. The ELDER GUARDIAN curse is upon everyone without a staff ID.\",\"color\":\"dark_red\",\"bold\":true}",
+        "title @a title {\"text\":\"LOCKDOWN\",\"color\":\"dark_red\",\"bold\":true}",
+        "execute as @a at @s run playsound minecraft:block.bell.use master @s ~ ~ ~ 1 0.6",
+        "function riftbrek:lockdown/curse_all_do with storage riftbrek:cfg origin"])
+    P.fn("lockdown/off", [
+        "scoreboard players set #GLOBAL rb_lock 0",
+        "tellraw @a {\"text\":\"RIFTBREK LOCKDOWN LIFTED. The curse fades.\",\"color\":\"green\"}",
+        "execute as @a[tag=!rb_staff] run effect clear @s minecraft:mining_fatigue",
+        "execute as @a at @s run playsound minecraft:block.beacon.deactivate master @s ~ ~ ~ 1 1"])
+    P.fn("lockdown/tick", [
+        "execute if score #GLOBAL rb_lock matches 1 run scoreboard players add #LT rb_lt 1",
+        "execute if score #GLOBAL rb_lock matches 1 if score #LT rb_lt matches 100.. run scoreboard players set #LT rb_lt 0",
+        "execute if score #GLOBAL rb_lock matches 1 if score #LT rb_lt matches 0 run function riftbrek:lockdown/curse_all_do with storage riftbrek:cfg origin"])
+    P.fn("lockdown/curse_all_do", [
+        "# everyone inside the headquarters box (768 x 768 from the origin) without staff ID gets Mining Fatigue III + the elder guardian apparition",
+        "$execute in minecraft:overworld positioned $(x) -64 $(z) as @a[dx=767,dy=500,dz=767,tag=!rb_staff] run function riftbrek:lockdown/curse_one"])
+    P.fn("lockdown/curse_one", [
+        "effect give @s minecraft:mining_fatigue 12 2 false",
+        "execute unless entity @s[tag=rb_cursed] run particle minecraft:elder_guardian ~ ~ ~ 0 0 0 0 1 force @s",
+        "execute unless entity @s[tag=rb_cursed] run playsound minecraft:entity.elder_guardian.curse master @s ~ ~ ~ 1 1",
+        "execute unless entity @s[tag=rb_cursed] run tellraw @s {\"text\":\"The ELDER GUARDIAN curse: you cannot break blocks during the lockdown.\",\"color\":\"dark_red\"}",
+        "tag @s add rb_cursed"])
+    P.fn("lockdown/portcullis_w12", [
+        "# repeating command block ABOVE a gate opening (12 wide, 4 high): iron bars drop in while locked down",
+        "execute if score #GLOBAL rb_lock matches 1 run fill ~ ~-4 ~ ~11 ~-1 ~ minecraft:iron_bars replace minecraft:air",
+        "execute unless score #GLOBAL rb_lock matches 1 run fill ~ ~-4 ~ ~11 ~-1 ~ minecraft:air replace minecraft:iron_bars"])
+    P.fn("lockdown/portcullis_w6", [
+        "execute if score #GLOBAL rb_lock matches 1 run fill ~ ~-4 ~ ~5 ~-1 ~ minecraft:iron_bars replace minecraft:air",
+        "execute unless score #GLOBAL rb_lock matches 1 run fill ~ ~-4 ~ ~5 ~-1 ~ minecraft:air replace minecraft:iron_bars"])
+
+
 def pandora(P):
     """PANDORA: bond pads turn the player into a Na'vi (kit, effects, team colour); `pandora/leave` undoes it"""
     P.fn("pandora/setup", ["# run once: the Na'vi team", "team add rb_navi", "team modify rb_navi color aqua", "team modify rb_navi friendlyFire false"])
@@ -187,6 +285,7 @@ def add(P):
     P.fn("monitor/lockdown_lamp", ["# runs AT the monitor command block in the security control room: a redstone block above it while lockdown is ON lights the indicator lamps",
         "execute if score #GLOBAL rb_lock matches 1 run setblock ~ ~1 ~ minecraft:redstone_block",
         "execute unless score #GLOBAL rb_lock matches 1 run setblock ~ ~1 ~ minecraft:air"])
+    idlock(P)
     pandora(P)
     forceload(P)
     verify(P)

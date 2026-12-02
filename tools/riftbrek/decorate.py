@@ -39,6 +39,8 @@ KIND_ROOMS = {
     "dorm": ["bedroom", "bedroom", "lounge", "bedroom", "bedroom", "kitchen"], "granary": ["storage", "storage", "kitchen", "storage", "storage", "office"],
     "stables": ["stable", "stable", "storage", "stable", "workshop", "stable"], "observatory": ["lab", "library", "lounge", "lab", "office", "library"],
     "haven": ["lab", "office", "workshop", "lab", "lounge", "storage"], "center": ["lab", "office", "workshop", "lab", "lounge", "storage"],
+    "quarters": ["bedroom", "bedroom", "lounge", "bedroom", "kitchen", "bedroom", "dining", "bedroom", "library", "bedroom"],
+    "royal": ["bedroom", "lounge", "dining", "library", "office", "bedroom"],
     # core wings
     "archivist": ["library", "office", "library", "classroom", "library", "lounge"], "unstables": ["lab", "workshop", "lab", "office", "lab", "storage"],
     "veil": ["lounge", "bedroom", "office", "lounge", "armory", "bedroom"], "abstracters": ["armory", "guardroom", "forge", "bedroom", "armory", "dining"],
@@ -127,7 +129,7 @@ def room(W, rect, y, rtype, rng, ladders, label=True):
     col = CARPET[rtype]
     for x in range(ax, bx + 1):
         for z in range(az, bz + 1):
-            if W.a[y, z, x] == 0 and W.a[y - 1, z, x] != 0 and ((x + z) % 2 == 0 or min(x - ax, bx - x, z - az, bz - z) <= 1):
+            if (x, z) not in C.FREE_XZ and W.a[y, z, x] == 0 and W.a[y - 1, z, x] != 0 and ((x + z) % 2 == 0 or min(x - ax, bx - x, z - az, bz - z) <= 1):
                 W.set(x, y, z, f"minecraft:{col}_carpet")
     if label and W.a[y, az, ax + 1] == 0 and not F2.near_blocked(ax + 1, y, az, ladders):
         pass

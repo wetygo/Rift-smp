@@ -13,6 +13,7 @@ OX = int(os.environ.get('RIFTBREK_OX', '0'))   # world X/Z of schematic local 0,
 OZ = int(os.environ.get('RIFTBREK_OZ', '0'))
 assert OX % 512 == 0 and OZ % 512 == 0, 'origin must be a multiple of 512'
 WORLD_Y0 = -64
+YD = int(os.environ.get("RIFTBREK_YD", "0"))      # lift the whole build by this many blocks (Ithaca is built in the old frame)
 
 
 def pkey(name, props):
@@ -38,7 +39,7 @@ def build_world_array(master):
             if k not in gidx:
                 gidx[k] = len(gpal); gpal.append((n, dict(p)))
             remap[i] = gidx[k]
-        px, py, pz = r["Position"]["x"], r["Position"]["y"], r["Position"]["z"]
+        px, py, pz = r["Position"]["x"], r["Position"]["y"] + YD, r["Position"]["z"]
         sy, sz, sx = a.shape
         world[py:py + sy, pz:pz + sz, px:px + sx] = remap[a]
         for t in r["TileEntities"]:

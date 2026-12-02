@@ -5,7 +5,7 @@ tests = json.load(open(sys.argv[1])); srv = sys.argv[2]
 OX = int(sys.argv[3]) if len(sys.argv) > 3 else 12288
 OZ = int(sys.argv[4]) if len(sys.argv) > 4 else 8192
 W = lambda x, y, z: (OX + x, y - 64, OZ + z)
-GY = 96
+GY = 141
 cmds = []           # (command, delay_after)
 tag = 0
 def say(cond, name):
@@ -43,7 +43,7 @@ for t in tests:
             cmds.append(("say .", 0.35))
 for t in tests:
     if t["kind"] == "meter":
-        t["lamp_y"] = 96
+        t["lamp_y"] = 141
         n = t["name"]
         def count(label):
             for d, (x, z) in enumerate(t["lamps"]):

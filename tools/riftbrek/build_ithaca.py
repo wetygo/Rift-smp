@@ -10,6 +10,7 @@ Layout (centre C = 384,384; r = distance from the centre):
   underground maintenance ring, rail loop + 4 stations, sorter halls, vaults, Veil secret tunnels
 Every door is a command-block gate that calls the existing riftbrek:door/<tier> data-pack functions (location independent).
 """
+import os
 import numpy as np
 from .build_common import *
 from . import build_common as C
@@ -232,6 +233,28 @@ def tower_round(W, cx, cz, r, h, spire_h=14, glow=True):
     W.fill(cx, GY + h + 3 + spire_h, cz, cx, GY + h + 4 + spire_h, cz, "minecraft:lightning_rod[facing=up,powered=false,waterlogged=false]")
     ladder_shaft(W, cx - r + 3, cz, GY, GY + h - 1, "east")
     W.fill(cx - r + 2, GY, cz, cx - r + 2, GY + h - 1, cz, BRK)
+    # every floor is furnished (bed, chests, table, banner, lanterns) so the towers are rooms, not shafts
+    for fi, y in enumerate([GY] + list(range(GY + 8, GY + h - 8, 9))):
+        fy = y + 1 if y > GY else y
+        for k, (ang, kind) in enumerate(((0.0, "bed"), (0.9, "chest"), (1.8, "table"), (3.1, "banner"), (4.2, "chest"), (5.3, "barrel"))):
+            x_, z_ = int(round(cx + (r - 3) * np.cos(ang))), int(round(cz + (r - 3) * np.sin(ang)))
+            if abs(x_ - (cx - r + 3)) <= 1 and abs(z_ - cz) <= 1:
+                continue
+            if W.a[fy, z_, x_] != 0 or W.a[fy - 1, z_, x_] == 0 or W.a[fy + 1, z_, x_] != 0:
+                continue
+            if kind == "bed":
+                x2, z2 = x_ + 1, z_
+                if W.a[fy, z2, x2] == 0 and W.a[fy - 1, z2, x2] != 0:
+                    W.set(x_, fy, z_, "minecraft:red_bed[facing=east,occupied=false,part=foot]"); W.set(x2, fy, z2, "minecraft:red_bed[facing=east,occupied=false,part=head]")
+            elif kind == "chest":
+                W.set(x_, fy, z_, "minecraft:chest[facing=south,type=single,waterlogged=false]")
+            elif kind == "table":
+                W.set(x_, fy, z_, "minecraft:crafting_table")
+            elif kind == "barrel":
+                W.set(x_, fy, z_, "minecraft:barrel[facing=up,open=false]")
+            else:
+                W.set(x_, fy, z_, "minecraft:purple_banner[rotation=4]")
+        W.set(cx, y + 7 if y > GY else y + 6, cz, "minecraft:lantern[hanging=true]") if W.a[(y + 8 if y > GY else y + 7), cz, cx] != 0 else None
 
 
 def wall_towers(W):
@@ -407,9 +430,9 @@ def capitol(W, rng):
 def security_control(W, x, z):
     """lockdown control panel (impulse command blocks behind stone buttons) in a small leader-gated room"""
     W.fill(x, GY, z, x + 20, GY + 6, z + 10, AIR)
-    for i, (label, cmd) in enumerate((("LOCKDOWN", "function riftbrek:admin/lockdown_on"), ("LIFT LOCK", "function riftbrek:admin/lockdown_off"),
-                                       ("ALL ALARMS", "function riftbrek:alarm/all"), ("RESET", "function riftbrek:alarm/reset"))):
-        bx = x + 3 + i * 4
+    for i, (label, cmd) in enumerate((("LOCKDOWN", "function riftbrek:lockdown/console_on"), ("LIFT LOCK", "function riftbrek:lockdown/console_off"),
+                                       ("ID CHECKER", "function riftbrek:lockdown/console_check"), ("ALL ALARMS", "function riftbrek:alarm/all"), ("RESET", "function riftbrek:alarm/reset"))):
+        bx = x + 2 + i * 4
         cmdblock(W, bx, GY + 1, z + 1, cmd, kind="impulse")
         for t in W.tiles:
             if (t["x"], t["y"], t["z"]) == (bx, GY + 1, z + 1):
@@ -417,7 +440,7 @@ def security_control(W, x, z):
         W.set(bx, GY + 1, z + 2, "minecraft:stone_button[face=wall,facing=south,powered=false]")
         W.set(bx, GY + 2, z + 2, "minecraft:crimson_wall_sign[facing=south,waterlogged=false]")
         W.tile(bx, GY + 2, z + 2, {"id": "minecraft:sign", "is_waxed": Byte(1),
-                                  "front_text": {"has_glowing_text": Byte(1), "color": "red", "messages": [label, "press button", "", ""]},
+                                  "front_text": {"has_glowing_text": Byte(1), "color": "red", "messages": [label, "hold your", "ID BOOK", "press button"] if label in ("LOCKDOWN", "LIFT LOCK", "ID CHECKER") else [label, "press button", "", ""]},
                                   "back_text": {"has_glowing_text": Byte(0), "color": "black", "messages": ["", "", "", ""]}})
 
 
@@ -792,7 +815,7 @@ def underground(W, rng):
     for xx in range(vx - 130, vx - 14):
         W.fill(xx, yv, vz - 1, xx, yv + 3, vz + 1, AIR); W.fill(xx, yv - 1, vz - 2, xx, yv - 1, vz + 2, DB); W.fill(xx, yv + 4, vz - 2, xx, yv + 4, vz + 2, DB)
     W.fill(vx - 130, yv, vz - 1, vx - 130, G, vz - 1, AIR); ladder_shaft(W, vx - 130, vz, yv, G, "east")
-    W.set(vx - 130, G, vz, "minecraft:iron_trapdoor[facing=south,half=bottom,open=false,powered=false,waterlogged=false]")
+    W.set(vx - 130, G, vz, "minecraft:spruce_trapdoor[facing=south,half=bottom,open=false,powered=false,waterlogged=false]")
     for xx in range(vx + 14, CX - 20):
         W.fill(xx, yv, vz - 1, xx, yv + 3, vz + 1, AIR); W.fill(xx, yv - 1, vz - 2, xx, yv - 1, vz + 2, DB); W.fill(xx, yv + 4, vz - 2, xx, yv + 4, vz + 2, DB)
     for zz in range(vz, 330):
@@ -833,18 +856,21 @@ def build_world():
     from . import build_furnish2 as F2, build_furnish as FU
     log("furnished shells %d" % F2.furnish_shells(W, []))
     log("light blocks %d" % FU.lights(W))
+    log("walkable shells: doors %d stairwells %d" % C.walkable_shells(W))
+    from . import build_highway as HW
+    log("ice boat highway: %d tunnel blocks + boat dock" % HW.city(W, "ithaca"))
     return W
 
 
 def landmark_probes(W):
     """9 landmark blocks (read back from the finished build) for the mod's /rift verify city"""
     zc = river_zc(467)
-    pts = [("south gate outer checkpoint (public)", CX - 6, GY + 3, CZ + R_OUT1 - 1),
-           ("royal district north gate (leader)", CX - 6, GY + 3, CZ - (R_IN0 + R_IN1) // 2),
+    pts = [("south gate outer checkpoint (public)", CX - 7, GY + 3, CZ + R_OUT1 - 1),
+           ("royal district north gate (leader)", CX - 7, GY + 3, CZ - (R_IN0 + R_IN1) // 2),
            ("monument crystal", CX, GY + 96, CZ),
            ("sorter A controller", 96, L.level_floor(5) + 4, 326),
            ("sorter B controller", 96, L.level_floor(6) + 4, 350),
-           ("royal vault gate (royal)", CX - 20 + 16, 58 + 3, 256 + 8 + 4),
+           ("royal vault gate (royal)", CX - 20 + 15, 58 + 3, 256 + 8 + 4),
            ("wind launcher button", 634, GROUND_TOP + 2, 430),
            ("harbour lighthouse lamp", 538, GY + 61, zc - 24 - 10),
            ("outer wall north-east tower", polar(328, 345)[0] + 9, GY + 40, polar(328, 345)[1])]
@@ -852,7 +878,7 @@ def landmark_probes(W):
     for (label, x, y, z) in pts:
         blk = W.palette[W.a[y, z, x]][0]
         assert blk != "minecraft:air", (label, x, y, z)
-        out.append(dict(label=label, x=x, y=y + W.y_origin, z=z, block=blk))
+        out.append(dict(label=label, x=x, y=y + W.y_origin + int(os.environ.get('RIFTBREK_YD', '0')), z=z, block=blk))
     return out
 
 

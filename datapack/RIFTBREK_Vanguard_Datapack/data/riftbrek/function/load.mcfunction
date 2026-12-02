@@ -17,6 +17,8 @@ scoreboard objectives add rb_cbs dummy
 scoreboard objectives add rb_p dummy
 scoreboard objectives add rb_msg dummy
 scoreboard objectives add rb_seen dummy
+scoreboard objectives add rb_idrank dummy
+scoreboard objectives add rb_lt dummy
 scoreboard objectives add rb_req trigger
 execute unless score #GLOBAL rb_lock = #GLOBAL rb_lock run scoreboard players set #GLOBAL rb_lock 0
 execute unless score #NEXT rb_id = #NEXT rb_id run scoreboard players set #NEXT rb_id 1000
@@ -33,6 +35,9 @@ execute unless data storage riftbrek:registry roster run data modify storage rif
 data modify storage riftbrek:const factions set value {birds:1b,unstables:1b,abstracters:1b,veil:1b,archivist:1b,wildcards:1b}
 execute unless data storage riftbrek:registry players run data modify storage riftbrek:registry players set value {}
 execute unless data storage riftbrek:log entries run data modify storage riftbrek:log entries set value []
+data modify storage riftbrek:const ranks set value {visitor:1,member:2,leader:4,royal:5}
+execute unless data storage riftbrek:ids players run data modify storage riftbrek:ids players set value {}
+execute unless data storage riftbrek:ids by_id run data modify storage riftbrek:ids by_id set value {}
 function riftbrek:setup/teams
 function riftbrek:setup/gamerules
 tellraw @a {"text":"[RIFTBREK] Vanguard datapack loaded.","color":"light_purple"}

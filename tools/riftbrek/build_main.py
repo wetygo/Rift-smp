@@ -15,7 +15,7 @@ def build_world():
     S.terrain(W); log("terrain")
     lv = U.underground(W); log("underground levels")
     S.roads(W); S.chunk_ban_square(W); log("roads / checkpoint")
-    S.perimeter_wall(W); S.wall_towers(W); S.gatehouse(W); log("wall, towers, gatehouse")
+    S.perimeter_wall(W); S.wall_towers(W); S.gatehouse(W); S.wall_connect(W); log("wall, towers, gatehouse")
     S.plaza(W); log("plaza")
     S.citadel(W); log("citadel")
     WG.archive(W); WG.unstables(W); WG.abstracters(W); WG.veil(W); WG.wildcards(W); WG.nexus(W); log("wings")
@@ -41,10 +41,15 @@ def build_world():
     log("furnished quadrants %d" % FU.furnish(W)); log("light blocks %d" % FU.lights(W))
     U.machines(W, lv); log("machinery")
     log("ruined vault: %d chests" % Q.ruined_vault(W, rng))
+    from . import build_living as LIV, build_highway as HW
+    LIV.build(W, lv, rng); log("living quarters (partitions)")
     from .build_wings import WINGS
     from . import decorate as DEC
     log("decorated rooms: %d items in %d rooms" % (DEC.decorate_parts(W, rng) or DEC.COUNT["items"], DEC.COUNT["rooms"]))
     log("furnished perimeter items (shells) %d, underground %d" % (F2.furnish_shells(W, [(v[0], v[1], v[2], v[3]) for v in WINGS.values()]), F2.furnish_underground(W)))
+    LIV.finish(W, lv, rng); log("living quarters finished + central stair shaft")
+    log("walkable shells: doors %d stairwells %d" % C.walkable_shells(W))
+    n = HW.carve(W, 8192, 8192); HW.distribution_centre(W); log("ICE BOAT HIGHWAY Distribution Centre + %d tunnel blocks" % n)
     # tunnel / room ceilings sit at ground level: repaint the visible ones back to grass (not under buildings)
     gi = {W.B("minecraft:deepslate_tiles"), W.B("minecraft:deepslate_bricks")}
     grass = W.B("minecraft:grass_block[snowy=false]")

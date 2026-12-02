@@ -76,10 +76,19 @@ def main(master, srcdir, report=None):
     total = int(d["Metadata"]["TotalBlocks"])
     # plateau under the annex quarter (grass over stone) so the builds do not float
     pw, pd = ext_x - 768, ext_z
-    plate = np.full((96, pd, pw), 0, np.uint16)
+    plate = np.full((L.GROUND_TOP + 1, pd, pw), 0, np.uint16)
     pal = [("minecraft:air", {}), ("minecraft:deepslate", {}), ("minecraft:stone", {}), ("minecraft:grass_block", {"snowy": "false"})]
-    plate[:90] = 1; plate[90:95] = 2; plate[95] = 3
-    plate_prep = dict(arr=plate, pal=pal, tiles=[], ents=[], size=(pw, 96, pd))
+    plate[:L.GROUND_TOP - 5] = 1; plate[L.GROUND_TOP - 5:L.GROUND_TOP] = 2; plate[L.GROUND_TOP] = 3
+    # ice boat highway (U1) under the plateau / mega building: the east trunk (z 8576) runs through it
+    from riftbrek.world import World as _W
+    from riftbrek import build_highway as HW
+    Wp = _W(pw, L.GROUND_TOP + 1, pd)
+    Wp.a[:] = 0
+    Wp.palette = [(n_, dict(p_)) for (n_, p_) in pal]; Wp.pidx = {n_ if ":" in n_ else "minecraft:" + n_: i for i, (n_, p_) in enumerate(pal)}
+    Wp.pidx["minecraft:grass_block[snowy=false]"] = 3
+    Wp.a[:] = plate
+    print("  highway under the plateau:", HW.carve(Wp, 768 + 8192, 8192, signs=True), flush=True)
+    plate_prep = dict(arr=Wp.a, pal=Wp.palette, tiles=Wp.tiles, ents=[], size=(pw, L.GROUND_TOP + 1, pd))
     regions["Annex Plateau"] = annex.pack_region(plate_prep, (768, 0, 0))
     total += int(np.count_nonzero(plate))
     # --- REDSTONE MEGA BUILDING: roof + walls over the whole plateau (before the builds, so they overwrite the light grid) --------------------------
@@ -96,7 +105,7 @@ def main(master, srcdir, report=None):
                          x=px, y=py, z=pz, size=p["size"], dv=p["dv"], tiles=len(p["tiles"]), ents=len(p["ents"]), warn=p["warn"]))
     # --- the BOLT LINE: a working minecart line on a lit deck at local y 244 (world y 180), z 28..48, from the west ward over the whole HQ and through
     #     the Redstone Mega Building (this part: x 0..1887; the part west of the HQ is added to the ward by build_ward.py). See build_mega.bolt_rails.
-    VY, LZA = 244, 28
+    VY, LZA = L.GY + 148, 28
     from riftbrek import build_mega as M0
     deck = M0.World(1888, 4, 23)
     deck.fill(0, 0, 0, 1887, 0, 22, "minecraft:polished_blackstone_bricks")

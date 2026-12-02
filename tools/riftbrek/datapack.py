@@ -137,7 +137,7 @@ def build(root):
 
     # ------------------------------------------------------------------ load / tick
     objs = ["rb_clear", "rb_cred", "rb_role", "rb_id", "rb_visitor", "rb_kit", "rb_lastkit", "rb_issued",
-            "rb_denied", "rb_incident", "rb_lock", "rb_tmp", "rb_const", "rb_msgcd", "rb_cbs", "rb_p", "rb_msg", "rb_seen"]
+            "rb_denied", "rb_incident", "rb_lock", "rb_tmp", "rb_const", "rb_msgcd", "rb_cbs", "rb_p", "rb_msg", "rb_seen", "rb_idrank", "rb_lt"]
     load = ["# Runs on every /reload and world start. NOTHING here may reset persistent player data."]
     load += [f"scoreboard objectives add {o} dummy" for o in objs]
     load.append("scoreboard objectives add rb_req trigger")
@@ -157,6 +157,9 @@ def build(root):
         "data modify storage riftbrek:const factions set value {" + ",".join(f"{k}:1b" for k in fac) + "}",
         "execute unless data storage riftbrek:registry players run data modify storage riftbrek:registry players set value {}",
         "execute unless data storage riftbrek:log entries run data modify storage riftbrek:log entries set value []",
+        "data modify storage riftbrek:const ranks set value {visitor:1,member:2,leader:4,royal:5}",
+        "execute unless data storage riftbrek:ids players run data modify storage riftbrek:ids players set value {}",
+        "execute unless data storage riftbrek:ids by_id run data modify storage riftbrek:ids by_id set value {}",
         "function riftbrek:setup/teams",
         "function riftbrek:setup/gamerules",
         'tellraw @a {"text":"[RIFTBREK] Vanguard datapack loaded.","color":"light_purple"}',
@@ -190,6 +193,7 @@ def build(root):
         "execute as @a[tag=rb_guest,scores={rb_visitor=..0}] run function riftbrek:visitor/expire",
         "execute as @a[scores={rb_msgcd=1..}] run scoreboard players remove @s rb_msgcd 1",
         "execute as @a[scores={rb_cbs=1..}] run scoreboard players remove @s rb_cbs 1",
+        "function riftbrek:lockdown/tick",
     ]
     P.fn("tick", tick)
 
@@ -201,6 +205,7 @@ def build(root):
         "execute if score @s rb_req matches 3 run function riftbrek:registry/public",
         "execute if score @s rb_req matches 4 run function riftbrek:registry/leader_private",
         "execute if score @s rb_req matches 5 run function riftbrek:registry/self",
+        "execute if score @s rb_req matches 6 run function riftbrek:id/verify_self",
         "execute if score @s rb_req matches 9 run function riftbrek:req/help",
     ]
     creators = ["flame", "wemmbu", "theobald", "parrot", "manepear", "spoke"]

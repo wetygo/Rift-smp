@@ -15,7 +15,9 @@ def hatch(W, x, z, ytop, y0=Y0):
     W.fill(x, y0 + 1, z, x, ytop, z, AIR)
     for y in range(y0 + 1, ytop):
         W.set(x, y, z, "minecraft:ladder[facing=south,waterlogged=false]")
-    W.set(x, ytop, z, "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=false,waterlogged=false]")
+        if W.a[y, z - 1, x] == 0:
+            W.set(x, y, z - 1, "minecraft:polished_blackstone_bricks")                    # a ladder needs a block behind it
+    W.set(x, ytop, z, "minecraft:spruce_trapdoor[facing=north,half=bottom,open=false,powered=false,waterlogged=false]")
 
 
 def rail_path(W, cells, y):

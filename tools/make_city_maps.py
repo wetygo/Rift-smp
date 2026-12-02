@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont
 import validate, preview
 from make_maps import topimg, label, grid, F
 pand, rcity, pinfo, rinfo, out = sys.argv[1:6]
-GY = 96
+GY = 141
 def render(lit, name, labels, title, extra=None, H=300):
     d, r, pal, a = validate.load_litematic(lit)
     img, hh = topimg(a, pal, H=H)

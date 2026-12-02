@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import validate, preview, export_sparse as es
 from PIL import Image
 core, ward, out = sys.argv[1], sys.argv[2], sys.argv[3]
-GY = 96
+GY = 141
 H = 140                                   # heights kept above ground
 W_, Z_ = 2304, 1536
 col = np.zeros((H, Z_, W_, 3), dtype=np.uint8)   # too big -> use per-cell top colour + height maps instead

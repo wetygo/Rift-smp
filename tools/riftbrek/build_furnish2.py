@@ -15,6 +15,8 @@ BED = lambda c, f, part: f"minecraft:{c}_bed[facing={f},occupied=false,part={par
 def ok(W, x, y, z, h=2):
     if not (0 <= x < W.sx and 0 <= z < W.sz):
         return False
+    if (x, z) in C.FREE_XZ:
+        return False
     return all(W.a[y + i, z, x] == 0 for i in range(h)) and W.a[y - 1, z, x] != 0
 
 
