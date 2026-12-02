@@ -31,17 +31,17 @@
    "name": "FURNACE ROW IRON",
    "unit0": [
     4,
-    96,
+    141,
     8
    ],
    "furnace0": [
     4,
-    98,
+    143,
     8
    ],
    "out": [
     66,
-    96,
+    141,
     8
    ],
    "ore": "minecraft:raw_iron"
@@ -57,17 +57,17 @@
    "name": "FURNACE ROW COPPER",
    "unit0": [
     4,
-    96,
+    141,
     17
    ],
    "furnace0": [
     4,
-    98,
+    143,
     17
    ],
    "out": [
     66,
-    96,
+    141,
     17
    ],
    "ore": "minecraft:raw_copper"
@@ -83,17 +83,17 @@
    "name": "FURNACE ROW GOLD",
    "unit0": [
     4,
-    96,
+    141,
     26
    ],
    "furnace0": [
     4,
-    98,
+    143,
     26
    ],
    "out": [
     66,
-    96,
+    141,
     26
    ],
    "ore": "minecraft:raw_gold"
@@ -109,17 +109,17 @@
    "name": "FURNACE ROW STONE",
    "unit0": [
     4,
-    96,
+    141,
     35
    ],
    "furnace0": [
     4,
-    98,
+    143,
     35
    ],
    "out": [
     66,
-    96,
+    141,
     35
    ],
    "ore": "minecraft:cobblestone"
@@ -135,22 +135,22 @@
    "name": "AUTO MELON FARM",
    "stem": [
     6,
-    96,
+    141,
     8
    ],
    "fruit": [
     7,
-    96,
+    141,
     8
    ],
    "piston": [
     8,
-    96,
+    141,
     8
    ],
    "chest": [
     7,
-    94,
+    139,
     8
    ],
    "fruit_block": "minecraft:melon"
@@ -166,22 +166,22 @@
    "name": "AUTO PUMPKIN FARM",
    "stem": [
     6,
-    96,
+    141,
     22
    ],
    "fruit": [
     7,
-    96,
+    141,
     22
    ],
    "piston": [
     8,
-    96,
+    141,
     22
    ],
    "chest": [
     7,
-    94,
+    139,
     22
    ],
    "fruit_block": "minecraft:pumpkin"
@@ -260,7 +260,7 @@
        41
       ]
      ],
-     "lamp_y": 96,
+     "lamp_y": 141,
      "slots": 5,
      "expect": 3
     },
@@ -329,7 +329,7 @@
        41
       ]
      ],
-     "lamp_y": 96,
+     "lamp_y": 141,
      "slots": 13,
      "expect": 7
     },
@@ -398,7 +398,7 @@
        41
       ]
      ],
-     "lamp_y": 96,
+     "lamp_y": 141,
      "slots": 24,
      "expect": 13
     }
@@ -415,7 +415,7 @@
    ],
    "x0": 0,
    "x1": 1887,
-   "y": 244
+   "y": 289
   }
  ]
 }
