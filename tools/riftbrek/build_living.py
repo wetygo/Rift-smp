@@ -51,12 +51,12 @@ def finish(W, lv, rng):
         for t in range(-24, 25, 6):
             for z in (352 + 1, 416 - 1):
                 W.set(384 + t, base, z, f"minecraft:{ban}_banner[rotation={0 if z < 384 else 8}]")
-        C.sign(W, 384, base, 366, [title, "LIVING QUARTERS", "floor U%d" % (14 + i), "apartments + lounges"], rot=0, color=col)
-        C.sign(W, 392, base, 366, ["THE ROYALS", "live on castle", "floor 3 (surface)", ""], rot=0, color="yellow")
+        C.sign(W, 398, base, 366, [title, "LIVING QUARTERS", "floor U%d" % (14 + i), "apartments + lounges"], rot=0, color=col)
+        C.sign(W, 404, base, 366, ["THE ROYALS", "live on castle", "floor 3 (surface)", ""], rot=0, color="yellow")
         # name signs on the avenues every 48 blocks
         for t in range(X0 + 24, X1, 48):
             C.sign(W, t, base, 385, [title[:15], "avenue E-W", "U%d" % (14 + i), ""], rot=0, color=col)
-            C.sign(W, 385, base, t, [title[:15], "avenue N-S", "U%d" % (14 + i), ""], rot=4, color=col)
+            C.sign(W, 387, base, t, [title[:15], "avenue N-S", "U%d" % (14 + i), ""], rot=4, color=col)
         # stub tunnels ladder-free: the stairwell (central) and the ring ladders connect every floor
         PROBES.append(dict(label="U%d %s" % (14 + i, title), y=y0, key=key))
 
@@ -65,4 +65,4 @@ def finish(W, lv, rng):
     for k in range(1, 18):
         y0 = lv[k].y0
         nm = "U%d" % (k + 1)
-        C.sign(W, 392, y0 + 1, 360, [nm, "central stair shaft", "<- stairs", ""], rot=0, color="white") if W.a[y0 + 1, 360, 392] == 0 else None
+        C.sign(W, 396, y0 + 1, 360, [nm, "central stair shaft", "<- stairs", ""], rot=0, color="white") if W.a[y0 + 1, 360, 396] == 0 else None

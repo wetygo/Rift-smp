@@ -442,6 +442,11 @@ def security_control(W, x, z):
         W.tile(bx, GY + 2, z + 2, {"id": "minecraft:sign", "is_waxed": Byte(1),
                                   "front_text": {"has_glowing_text": Byte(1), "color": "red", "messages": [label, "hold your", "ID BOOK", "press button"] if label in ("LOCKDOWN", "LIFT LOCK", "ID CHECKER") else [label, "press button", "", ""]},
                                   "back_text": {"has_glowing_text": Byte(0), "color": "black", "messages": ["", "", "", ""]}})
+    _idsign(W, x + 10, z + 8)
+
+
+def _idsign(W, x, z):
+    sign(W, x, GY, z, ["ID BOOK MAKER", "operators only:", "/function riftbrek:id/make", "{mc:,discord:,rank:}"], rot=0, color="yellow")
 
 
 def royal_vault(W, cx, z0):
