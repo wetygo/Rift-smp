@@ -94,3 +94,13 @@ For a city with origin (OX, OZ):
 | Treasury centre (14 chests) / its member gate | `OX+444 9 OZ+314` / `OX+441 9 OZ+285` |
 | Ring tunnel | square, half-size 230 around `OX+384 OZ+384` |
 | Surface hatches (iron trapdoors) | at the north side of the ring: `OX+269 31 OZ+154` and `OX+499 31 OZ+154` (+ corners `OX+60/700 31 OZ+60/700` in Redstone City and the 3 new cities) |
+
+## Five more cities (row Z 6656, inside the wall) - origin (OX, OZ)
+| city | origin | landmark (centre) | gates |
+|---|---|---|---|
+| Skyreach | 6144 / 6656 | Sky Tower `6528 32 7040` | north `6522 35 6690`, south `6522 35 7389` |
+| Gearhold | 7168 / 6656 | Clock Tower `7552 32 7040`; forge plaza `7552 32 7100` | north `7546 35 6690`, south `7546 35 7389` |
+| Mycelia | 8192 / 6656 | Mother Mushroom `8576 32 7040` | north `8570 35 6690`, south `8570 35 7389` |
+| Endreach | 9216 / 6656 | End Citadel (dragon egg on the roof) `9600 32 7040` | north `9594 35 6690`, south `9594 35 7389` |
+| Jade Dynasty | 10240 / 6656 | Imperial Palace `10624 32 7045`; pagoda `10844 32 6920` | north `10618 35 6690`, south `10618 35 7389` |
+Their undergrounds use the same offsets as the other new cities (hub ladder `OX+396 31 OZ+396`, ring station dispenser `OX+388 10 OZ+612`, treasury centre `OX+444 9 OZ+314`).
