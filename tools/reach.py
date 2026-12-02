@@ -33,8 +33,8 @@ print("outside gate comp", start, "labels", n)
 pts = {
     "gate passage inside": (383, GY, 740),
     "citadel entrance hall": (360, GY, 340),
-    "citadel ramp bottom": (383, GY, 362),
-    "citadel throne room": (383, GY + 48, 250),
+    "castle floor 3 (royal)": (383, GY + 24, 300),
+    "citadel throne room": (383, GY + 24, 250),
     "plaza": (383, GY, 450),
     "archivist lobby": (127, GY, 262),
     "archivist floor3": (127, GY + 22, 200),
@@ -72,7 +72,7 @@ pts = {
     "quarters roof pad": (L.Q_ROOF_PAD[0] + 3, GY + 3 * L.Q_FH + 1, L.Q_ROOF_PAD[1]),
     "ruined vault interior (B12)": (330, L.level_floor(12) + 1, 318),
     "surface launch pad": (L.LAUNCH_PADS[0][0] + 1, GY, L.LAUNCH_PADS[0][1] + 1),
-    "throne room floor": (383, GY + 49, 280),
+    "throne room floor": (383, GY + 24, 280),
 }
 for k, (x, y, z) in pts.items():
     # snap upward to a standing cell within 3 blocks

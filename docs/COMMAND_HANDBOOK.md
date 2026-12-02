@@ -665,6 +665,15 @@ Macro functions take a compound argument. Use exact Minecraft names; the player 
 | `riftbrek:door/wildcards` | command-block only |
 | `riftbrek:door/wildcards_w12` | command-block only |
 | `riftbrek:door/wildcards_w6` | command-block only |
+| `riftbrek:id/check` | internal - do not call by hand |
+| `riftbrek:id/check2` | internal - do not call by hand |
+| `riftbrek:id/gen` | internal - do not call by hand |
+| `riftbrek:id/gen_check` | internal - do not call by hand |
+| `riftbrek:id/give` | internal - do not call by hand |
+| `riftbrek:id/make` | internal - do not call by hand |
+| `riftbrek:id/rank_score` | internal - do not call by hand |
+| `riftbrek:id/store` | internal - do not call by hand |
+| `riftbrek:id/verify_self` | internal - do not call by hand |
 | `riftbrek:industry/farm_beetroot` | internal - do not call by hand |
 | `riftbrek:industry/farm_carrots` | internal - do not call by hand |
 | `riftbrek:industry/farm_potatoes` | internal - do not call by hand |
@@ -726,6 +735,18 @@ Macro functions take a compound argument. Use exact Minecraft names; the player 
 | `riftbrek:launch/no_elytra` | command-block only |
 | `riftbrek:launch/pad` | command-block only |
 | `riftbrek:load` | internal - do not call by hand |
+| `riftbrek:lockdown/console_check` | internal - do not call by hand |
+| `riftbrek:lockdown/console_off` | internal - do not call by hand |
+| `riftbrek:lockdown/console_on` | internal - do not call by hand |
+| `riftbrek:lockdown/curse_all_do` | internal - do not call by hand |
+| `riftbrek:lockdown/curse_one` | internal - do not call by hand |
+| `riftbrek:lockdown/off` | internal - do not call by hand |
+| `riftbrek:lockdown/on` | internal - do not call by hand |
+| `riftbrek:lockdown/portcullis_w12` | internal - do not call by hand |
+| `riftbrek:lockdown/portcullis_w6` | internal - do not call by hand |
+| `riftbrek:lockdown/tick` | internal - do not call by hand |
+| `riftbrek:lockdown/try_off` | internal - do not call by hand |
+| `riftbrek:lockdown/try_on` | internal - do not call by hand |
 | `riftbrek:log/entry_kit` | internal - do not call by hand |
 | `riftbrek:log/entry_leader` | internal - do not call by hand |
 | `riftbrek:log/entry_register` | internal - do not call by hand |

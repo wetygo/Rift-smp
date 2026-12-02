@@ -1,2 +1,274 @@
 == build: 2026-12-02T02:03Z   (static analysis / model tests only - NOT run in Minecraft)
 == validate
+shape/palette/tiles: ((384, 768, 768), 276, 772)
+datapack lint errors: 2
+   DP: riftbrek:pandora/leave:6: bad tellraw JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+   DP: riftbrek:pandora/become_navi:13: bad tellraw JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
+schematic errors: 48  gate rows: 0
+    37 unsupported wall banner
+    11 sign TE without sign
+   SC: unsupported wall banner at 351,171,227 (behind=minecraft:air)
+   SC: unsupported wall banner at 358,171,227 (behind=minecraft:air)
+   SC: unsupported wall banner at 365,171,227 (behind=minecraft:air)
+   SC: unsupported wall banner at 372,171,227 (behind=minecraft:air)
+   SC: unsupported wall banner at 379,171,227 (behind=minecraft:air)
+   SC: unsupported wall banner at 386,171,227 (behind=minecraft:air)
+   SC: unsupported wall banner at 393,171,227 (behind=minecraft:air)
+   SC: unsupported wall banner at 400,171,227 (behind=minecraft:air)
+   SC: unsupported wall banner at 407,171,227 (behind=minecraft:air)
+   SC: unsupported wall banner at 414,171,227 (behind=minecraft:air)
+   SC: unsupported wall banner at 421,171,227 (behind=minecraft:air)
+   SC: unsupported wall banner at 428,171,227 (behind=minecraft:air)
+   SC: unsupported wall banner at 386,201,320 (behind=minecraft:orange_carpet)
+   SC: unsupported wall banner at 387,201,320 (behind=minecraft:orange_carpet)
+   SC: unsupported wall banner at 386,203,320 (behind=minecraft:air)
+   SC: unsupported wall banner at 387,203,320 (behind=minecraft:air)
+   SC: unsupported wall banner at 386,205,320 (behind=minecraft:air)
+   SC: unsupported wall banner at 387,205,320 (behind=minecraft:air)
+   SC: unsupported wall banner at 386,207,320 (behind=minecraft:air)
+   SC: unsupported wall banner at 387,207,320 (behind=minecraft:air)
+   SC: unsupported wall banner at 386,209,320 (behind=minecraft:air)
+   SC: unsupported wall banner at 387,209,320 (behind=minecraft:air)
+   SC: unsupported wall banner at 386,211,320 (behind=minecraft:air)
+   SC: unsupported wall banner at 387,211,320 (behind=minecraft:air)
+   SC: unsupported wall banner at 386,213,320 (behind=minecraft:orange_carpet)
+{'ladder': 3499, 'hopper': 603, 'chest': 15123, 'dispenser': 42, 'iron_door': 8, 'furnace': 1517, 'crafter': 6, 'command_blocks_ok': 178}
+consistency errors: 0 {'sorters': 2, 'doors': 0, 'farms': 4, 'pulses': 6}
+annex regions checked: 79  errors: 3
+  FAIL Mega Shell {'size': (1152, 307, 768), 'palette': 9, 'tiles': 4, 'entities': 0}
+         2 unsupported standing crimson_sign e.g. (np.int64(286), np.int64(141), np.int64(13))
+         2 unsupported standing crimson_sign e.g. (np.int64(286), np.int64(141), np.int64(754))
+  OK   Annex - Ghast Hydration Facility (Wildezz) {'size': (352, 58, 464), 'palette': 955, 'tiles': 4773, 'entities': 0}
+  OK   Annex - Wave Bolt - Straight Bolt Massive (SandCaribou1890 / Pando_UwU / Kvil) {'size': (9, 3, 256), 'palette': 13, 'tiles': 256, 'entities': 0}
+  OK   Annex - Wildez Main Storage (Wildezz) {'size': (176, 68, 180), 'palette': 902, 'tiles': 38688, 'entities': 450}
+  OK   Annex - Wave Bolt - Diagonal Bolt Massive (SandCaribou1890 / Pando_UwU / Kvil) {'size': (130, 4, 157), 'palette': 22, 'tiles': 260, 'entities': 0}
+  OK   Annex - Mob Switch Spire (End) (Wildezz) {'size': (117, 121, 117), 'palette': 348, 'tiles': 5, 'entities': 0}
+  OK   Annex - Mob Switch Spire (Nether) (Wildezz) {'size': (117, 121, 117), 'palette': 350, 'tiles': 3, 'entities': 432}
+  OK   Annex - Mob Switch Spire (Overworld) (Wildezz) {'size': (117, 121, 117), 'palette': 333, 'tiles': 2, 'entities': 0}
+  OK   Annex - The Stone Factory (Wildezz) {'size': (109, 87, 103), 'palette': 791, 'tiles': 1480, 'entities': 18}
+  OK   Annex - Sipover Competition Tank N-S (Wildezz) {'size': (49, 52, 96), 'palette': 91, 'tiles': 4, 'entities': 18}
+  OK   Annex - Brewer Chunkloading + Storage (Nyx_9841) {'size': (80, 96, 80), 'palette': 358, 'tiles': 1867, 'entities': 43}
+  FAIL Annex - 72k Magma/Gold Farm v2 (Wildezz) {'size': (77, 121, 77), 'palette': 244, 'tiles': 3986, 'entities': 3}
+         1 unsupported standing crimson_sign e.g. (np.int64(14), np.int64(60), np.int64(14))
+  OK   Annex - Wave Bolt - 4 Hexit 3 Way Intersection v1.0.5 (SandCaribou1890 / Pando_UwU / Kvil) {'size': (37, 6, 63), 'palette': 130, 'tiles': 150, 'entities': 0}
+  OK   Annex - Wave Bolt - 4 Hexit 4 Way Intersection v1.0.5 (SandCaribou1890 / Pando_UwU / Kvil) {'size': (63, 6, 63), 'palette': 145, 'tiles': 196, 'entities': 0}
+  OK   Annex - Carrot & Firework Crafters (Wildezz) {'size': (63, 35, 41), 'palette': 408, 'tiles': 585, 'entities': 0}
+  OK   Annex - Wave Bolt - 4 Hexit Right Diagonal Transition v1.0.4 (SandCaribou1890 / Pando_UwU / Kvil) {'size': (32, 5, 35), 'palette': 69, 'tiles': 60, 'entities': 0}
+  OK   Annex - Chronostasis Station (Nyx_9841) {'size': (17, 27, 34), 'palette': 233, 'tiles': 183, 'entities': 0}
+  OK   Annex - Wave Bolt - Straight Bolt (SandCaribou1890 / Pando_UwU / Kvil) {'size': (9, 3, 32), 'palette': 13, 'tiles': 32, 'entities': 0}
+  OK   Annex - Wave Bolt - 4 Hexit Left Diagonal Transition v1.0.4 (SandCaribou1890 / Pando_UwU / Kvil) {'size': (30, 5, 29), 'palette': 64, 'tiles': 50, 'entities': 0}
+  OK   Annex - Gemini TNT Storage v1.4.1/v1.2.2 (hykn55) {'size': (23, 31, 28), 'palette': 421, 'tiles': 841, 'entities': 4}
+  OK   Annex - Wave Bolt - 4 Hexit Bolt Station v1.0.6 (SandCaribou1890 / Pando_UwU / Kvil) {'size': (35, 12, 27), 'palette': 210, 'tiles': 228, 'entities': 1}
+  OK   Annex - 2D 1728 Furnace Array (Wildezz) {'size': (16, 2, 16), 'palette': 3, 'tiles': 1, 'entities': 0}
+  OK   Annex - Wave Bolt - Diagonal Bolt (SandCaribou1890 / Pando_UwU / Kvil) {'size': (38, 4, 12), 'palette': 22, 'tiles': 24, 'entities': 0}
+  OK   Annex - Wave Bolt - 4 Hexit Subnet Transition v1.0.4 (SandCaribou1890 / Pando_UwU / Kvil) {'size': (8, 4, 11), 'palette': 29, 'tiles': 6, 'entities': 0}
+  OK   Annex - Wave Bolt - Corner Bolt (SandCaribou1890 / Pando_UwU / Kvil) {'size': (12, 3, 11), 'palette': 22, 'tiles': 14, 'entities': 0}
+  OK   Annex - Wave Bolt - Diagonal Bolt Flying Machine Kvil v1.0.0 (SandCaribou1890 / Pando_UwU / Kvil) {'size': (11, 5, 10), 'palette': 15, 'tiles': 0, 'entities': 0}
+  OK   Annex - Wave Bolt - 6w Floor Placer v1.0.0 (SandCaribou1890 / Pando_UwU / Kvil) {'size': (9, 3, 5), 'palette': 22, 'tiles': 3, 'entities': 0}
+  OK   Annex - Wave Bolt - Block Pusher (downwards) v1.0.0 (SandCaribou1890 / Pando_UwU / Kvil) {'size': (9, 4, 5), 'palette': 11, 'tiles': 0, 'entities': 0}
+  OK   Annex - Wave Bolt - Bolt 6w Lane Splitter v1.0.1 (SandCaribou1890 / Pando_UwU / Kvil) {'size': (10, 2, 5), 'palette': 13, 'tiles': 0, 'entities': 0}
+  OK   Annex - Wave Bolt - Bolt Block Puller (simpler) v1.0.0 (SandCaribou1890 / Pando_UwU / Kvil) {'size': (9, 3, 5), 'palette': 11, 'tiles': 0, 'entities': 0}
+  OK   Annex - Wave Bolt - Diagonal Rail Curver Kvil (SandCaribou1890 / Pando_UwU / Kvil) {'size': (5, 3, 5), 'palette': 16, 'tiles': 0, 'entities': 0}
+  OK   Annex - Wave Bolt - Rail Curver (SandCaribou1890 / Pando_UwU / Kvil) {'size': (6, 4, 5), 'palette': 11, 'tiles': 0, 'entities': 0}
+  OK   Bolt Line Deck {'size': (1888, 4, 23), 'palette': 10, 'tiles': 0, 'entities': 0}
+  OK   Mega Hall - FURNACE ARRAY {'size': (72, 155, 42), 'palette': 14, 'tiles': 737, 'entities': 0}
+  OK   Mega Hall - FARM HALL {'size': (80, 155, 42), 'palette': 21, 'tiles': 51, 'entities': 0}
+  OK   Mega Hall - STORAGE VAULT {'size': (104, 155, 46), 'palette': 31, 'tiles': 302, 'entities': 0}
+  OK   Mega Farms 0 {'size': (34, 155, 8), 'palette': 17, 'tiles': 10, 'entities': 0}
+  OK   Mega Farms 1 {'size': (34, 155, 8), 'palette': 17, 'tiles': 10, 'entities': 0}
+  OK   Mega Farms 2 {'size': (34, 155, 8), 'palette': 17, 'tiles': 10, 'entities': 0}
+  OK   Mega Farms 3 {'size': (34, 155, 8), 'palette': 17, 'tiles': 10, 'entities': 0}
+  OK   Mega Farms 4 {'size': (34, 155, 8), 'palette': 17, 'tiles': 10, 'entities': 0}
+  OK   Mega Farms 5 {'size': (124, 155, 8), 'palette': 17, 'tiles': 40, 'entities': 0}
+  OK   Mega Farms 6 {'size': (124, 155, 8), 'palette': 17, 'tiles': 40, 'entities': 0}
+  OK   Mega Farms 7 {'size': (124, 155, 8), 'palette': 17, 'tiles': 40, 'entities': 0}
+  OK   Mega Farms 8 {'size': (238, 155, 8), 'palette': 17, 'tiles': 78, 'entities': 0}
+  OK   Mega Farms 9 {'size': (238, 155, 8), 'palette': 17, 'tiles': 78, 'entities': 0}
+  OK   Mega Farms 10 {'size': (514, 155, 8), 'palette': 17, 'tiles': 170, 'entities': 0}
+  OK   Mega Farms 11 {'size': (514, 155, 8), 'palette': 17, 'tiles': 170, 'entities': 0}
+  OK   Mega Farms 12 {'size': (514, 155, 8), 'palette': 17, 'tiles': 170, 'entities': 0}
+  OK   Mega Farms 13 {'size': (700, 155, 8), 'palette': 17, 'tiles': 232, 'entities': 0}
+  OK   Mega Farms 14 {'size': (700, 155, 8), 'palette': 17, 'tiles': 232, 'entities': 0}
+  OK   Mega Farms 15 {'size': (700, 155, 8), 'palette': 17, 'tiles': 232, 'entities': 0}
+  OK   Mega Farms 16 {'size': (700, 155, 8), 'palette': 17, 'tiles': 232, 'entities': 0}
+  OK   Mega Farms 17 {'size': (700, 155, 8), 'palette': 17, 'tiles': 232, 'entities': 0}
+  OK   Mega Farms 18 {'size': (700, 155, 8), 'palette': 17, 'tiles': 232, 'entities': 0}
+  OK   Mega Farms 19 {'size': (700, 155, 8), 'palette': 17, 'tiles': 232, 'entities': 0}
+  OK   Mega Farms 20 {'size': (700, 155, 8), 'palette': 17, 'tiles': 232, 'entities': 0}
+  OK   Mega Farms 21 {'size': (700, 155, 8), 'palette': 17, 'tiles': 232, 'entities': 0}
+  OK   Mega Farms 22 {'size': (742, 155, 8), 'palette': 17, 'tiles': 246, 'entities': 0}
+  OK   Mega Farms 23 {'size': (742, 155, 8), 'palette': 17, 'tiles': 246, 'entities': 0}
+  OK   Mega Farms 24 {'size': (742, 155, 8), 'palette': 17, 'tiles': 246, 'entities': 0}
+  OK   Mega Farms 25 {'size': (742, 155, 8), 'palette': 17, 'tiles': 246, 'entities': 0}
+  OK   Mega Farms 26 {'size': (742, 155, 8), 'palette': 17, 'tiles': 246, 'entities': 0}
+  OK   Mega Farms 27 {'size': (742, 155, 8), 'palette': 17, 'tiles': 246, 'entities': 0}
+  OK   Mega Farms 28 {'size': (742, 155, 8), 'palette': 17, 'tiles': 246, 'entities': 0}
+  OK   Mega Farms 29 {'size': (742, 155, 8), 'palette': 17, 'tiles': 246, 'entities': 0}
+  OK   Mega Farms 30 {'size': (742, 155, 8), 'palette': 17, 'tiles': 246, 'entities': 0}
+  OK   Mega Farms 31 {'size': (742, 155, 8), 'palette': 17, 'tiles': 246, 'entities': 0}
+  OK   Mega Farms 32 {'size': (742, 155, 8), 'palette': 17, 'tiles': 246, 'entities': 0}
+  OK   Mega Farms 33 {'size': (742, 155, 8), 'palette': 17, 'tiles': 246, 'entities': 0}
+  OK   Mega Farms 34 {'size': (742, 155, 8), 'palette': 17, 'tiles': 246, 'entities': 0}
+  OK   Mega Farms 35 {'size': (742, 155, 8), 'palette': 17, 'tiles': 246, 'entities': 0}
+  OK   Mega Farms 36 {'size': (742, 155, 8), 'palette': 17, 'tiles': 246, 'entities': 0}
+  OK   Mega Farms 37 {'size': (742, 155, 8), 'palette': 17, 'tiles': 246, 'entities': 0}
+  OK   Mega Farms 38 {'size': (742, 155, 8), 'palette': 17, 'tiles': 246, 'entities': 0}
+  OK   Mega Farms 39 {'size': (742, 155, 8), 'palette': 17, 'tiles': 246, 'entities': 0}
+  OK   Mega Farms 40 {'size': (742, 155, 8), 'palette': 17, 'tiles': 246, 'entities': 0}
+  OK   Mega Farms 41 {'size': (742, 155, 8), 'palette': 17, 'tiles': 246, 'entities': 0}
+  OK   Mega Farms 42 {'size': (742, 155, 8), 'palette': 17, 'tiles': 246, 'entities': 0}
+== walkability (doors counted open)
+outside gate comp 1 labels 46
+OK   gate passage inside (383, 141, 740) comp 1
+OK   citadel entrance hall (360, 141, 340) comp 1
+OK   citadel ramp bottom (383, 141, 362) comp 1
+FAIL citadel throne room (383, 189, 250) comp 28
+OK   plaza (383, 141, 450) comp 1
+OK   archivist lobby (127, 141, 262) comp 1
+OK   archivist floor3 (127, 163, 200) comp 1
+OK   unstables lobby (623, 141, 245) comp 1
+OK   veil lobby (103, 141, 308) comp 1
+OK   abstracters lobby (631, 141, 308) comp 1
+OK   wildcards lobby (111, 141, 478) comp 1
+OK   nexus lobby (635, 141, 458) comp 1
+OK   nexus intake A (562, 141, 475) comp 1
+OK   transit terminal hall (383, 141, 110) comp 1
+OK   west ring B1 (ladder) (36, 128, 384) comp 1
+OK   B3 archive (120, 114, 200) comp 1
+OK   B5 sorter A (561, 100, 474) comp 1
+OK   B6 sorter B (561, 93, 522) comp 1
+OK   B6 kit hall (480, 93, 500) comp 1
+OK   B7 smelters (60, 86, 565) comp 1
+OK   B7 wheat plot (60, 86, 484) comp 1
+OK   B8 rail ring (100, 79, 36) comp 1
+OK   B8 ice lane (100, 79, 42) comp 1
+OK   B9 veil HQ (100, 72, 340) comp 1
+OK   B9 veil tunnel N (101, 72, 285) comp 1
+OK   B10 royal hall (380, 65, 300) comp 1
+OK   B10 vault 1 interior (321, 65, 205) comp 1
+OK   B12 reserve (300, 51, 300) comp 1
+OK   archivist basement (B1) (47, 128, 140) comp 1
+OK   B1 tunnel under road R1 (150, 128, 285) comp 1
+OK   B1 N-S tunnel x=300 (300, 128, 200) comp 1
+OK   abstracters basement (B1) (580, 128, 310) comp 1
+OK   comms room (B2) (350, 121, 428) comp 1
+OK   quarters lobby (519, 141, 574) comp 1
+OK   quarters corridor f2 (498, 153, 580) comp 1
+OK   quarters room 1 (483, 141, 574) comp 1
+OK   quarters room 22 (519, 153, 587) comp 1
+OK   quarters control room (519, 141, 587) comp 1
+OK   quarters roof pad (505, 160, 581) comp 1
+OK   ruined vault interior (B12) (330, 52, 318) comp 1
+OK   surface launch pad (324, 141, 434) comp 1
+FAIL throne room floor (383, 190, 280) comp 28
+== underground pockets not connected to the outside (must be 0)
+DISCONNECTED  B6  cells=4180  x=(352, 416)  z=(352, 416)
+DISCONNECTED  B7  cells=4180  x=(352, 416)  z=(352, 416)
+disconnected pockets: 5
+== book-mail simulation
+PASS book titled 7 in room 3 arrives in room 7's dispenser (same slot), leaves room 3
+PASS book NAMED 15 (custom_name string) routes to room 15
+PASS book named {text:'9'} routes to room 9
+PASS unknown room number stays put (no loss)
+PASS a book addressed to its own room is not moved
+PASS occupied destination slot blocks delivery (book kept, nothing overwritten)
+PASS non-book items are never forwarded
+PASS 9 books at once all arrive, one per slot
+mail simulation failures: 0
+== access-logic model test
+== door matrix (open? expected)
+PASS door/public      Stranger        open=False expected=False
+PASS door/public      BookThief       open=False expected=False
+PASS door/public      Revoked         open=False expected=False
+PASS door/public      Visitor         open=True expected=True
+PASS door/public      VisitorExpired  open=False expected=False
+PASS door/public      M_birds         open=True expected=True
+PASS door/public      King            open=True expected=True
+PASS door/public      Suspended       open=False expected=False
+PASS door/member      Visitor         open=False expected=False
+PASS door/member      M_birds         open=True expected=True
+PASS door/member      King            open=True expected=True
+PASS door/leader      M_birds         open=False expected=False
+PASS door/leader      LeaderBirds     open=True expected=True
+PASS door/leader      King            open=True expected=True
+PASS door/royal       LeaderBirds     open=False expected=False
+PASS door/royal       M_birds         open=False expected=False
+PASS door/royal       King            open=True expected=True
+PASS door/royal       M_veil          open=False expected=False
+PASS door/birds       M_birds         open=True expected=True
+PASS door/birds       M_unstables     open=False expected=False
+PASS door/birds       M_veil          open=False expected=False
+PASS door/birds       King            open=True expected=True
+PASS door/birds       Visitor         open=False expected=False
+PASS door/veil        M_veil          open=True expected=True
+PASS door/veil        M_birds         open=False expected=False
+PASS door/veil        LeaderBirds     open=False expected=False
+PASS door/veil        King            open=True expected=True
+PASS door/veil        Stranger        open=False expected=False
+PASS door/archivist   M_archivist     open=True expected=True
+PASS door/archivist   M_wildcards     open=False expected=False
+== lockdown (rb_lock=1): everything shuts except royal-tier doors
+PASS LOCKDOWN door/public   Visitor      open=False expected=False
+PASS LOCKDOWN door/public   M_birds      open=False expected=False
+PASS LOCKDOWN door/member   M_birds      open=False expected=False
+PASS LOCKDOWN door/birds    M_birds      open=False expected=False
+PASS LOCKDOWN door/leader   LeaderBirds  open=False expected=False
+PASS LOCKDOWN door/veil     M_veil       open=False expected=False
+PASS LOCKDOWN door/royal    King         open=True expected=True
+PASS LOCKDOWN door/public   King         open=True expected=True
+PASS LOCKDOWN door/birds    King         open=True expected=True
+== 12-wide gate, one authorised + one stranger standing together (tailgating is possible by design: documented)
+PASS gate w12 opens for visitor
+PASS gate w12 stays shut for stranger
+== lifecycle: revoke / restore / visitor expiry / leader / royal
+PASS before revoke: leader door open
+PASS after revoke: tags cleared + rb_revoked
+PASS after revoke: public door shut
+PASS after revoke: faction door shut
+PASS after revoke: leader door shut
+PASS after revoke: kit denied (no give)
+PASS visitor with 1 tick left still passes
+PASS tick expires visitor (guest tag removed, cred 0)
+PASS expired visitor is denied
+PASS suspend: credential 0, member door shut
+PASS restore: credential back, door opens again
+PASS restore does NOT resurrect a revoked player
+PASS member cannot pass leader door
+PASS leader grant -> clearance 4, leader door opens
+PASS leader removal -> back to member, leader door shut
+PASS royal grant opens royal door and survives lockdown
+PASS active Birds member receives the Birds kit (give lines run, rb_kit=1)
+PASS Unstables member cannot pull the Birds kit
+PASS visitor cannot pull a creator kit
+== Veil privacy
+PASS Veil member gets invisibility each tick
+PASS public roster function never prints a name selector for Veil
+PASS public roster fetch filters Veil by record key
+PASS Veil ledger is leader-gated (clear >= 4)
+PASS Veil book contains no $(mc) / $(discord)
+PASS member book lists Minecraft + Discord username + credential
+PASS ledger entries never store a username
+== stolen book: no function reads book/item data for authorisation
+PASS no door/kit logic inspects held items or book NBT
+== launch pads (1000 blocks up, elytra required)
+PASS member wearing an elytra is launched
+PASS member without elytra is NOT launched
+PASS revoked player with elytra is NOT launched
+PASS visitor with elytra is NOT launched
+PASS launch height is 1000 blocks
+== message system
+PASS active member can send a quick radio call
+PASS rate limit: a second message within 2 s is blocked
+PASS stranger cannot send
+PASS revoked cannot send
+PASS visitor cannot send
+PASS Veil member can send (anonymised by operative code in the text)
+PASS msg/do_faction: Veil sender lines never use the @s selector (no name leak)
+PASS msg/do_all: Veil sender lines never use the @s selector (no name leak)
+PASS msg/do_leaders: Veil sender lines never use the @s selector (no name leak)
+PASS leaders channel blocked for plain members
+PASS leader announcement bumps the bulletin version and arms the board refresh
+PASS plain member cannot announce
+PASS royal can announce
+
+FAILED: 0
