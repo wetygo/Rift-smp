@@ -275,7 +275,7 @@ def citadel(W):
             partitions(W, x0 + 4, z0 + 4, x1 - 4, z1 - 4, fy, h=11, pitch=24, wall=BRK, gap=5, gh=5, kind=kinds[f])
     stairwell(W, x0 + 40, z0 + 5, GY, 7, 12)
     stairwell(W, x1 - 46, z0 + 5, GY, 7, 12)
-    ladder_shaft(W, x0 + 5, z1 - 5, GY, top1 - 1, "east")
+    ladder_shaft(W, x0 + 5, z1 - 5, GY, top1 + 1, "east")
     # glowing buttress ribs
     for x in range(x0 + 8, x1, 16):
         W.fill(x, GY, z0 - 1, x + 1, top1, z0 - 1, BRK); W.fill(x, GY, z1 + 1, x + 1, top1, z1 + 1, BRK)
@@ -316,6 +316,8 @@ def citadel(W):
     # 8 intermediate spires on the main roof
     for (sx, sz) in ((x0 + 60, z0 + 8), (x1 - 60, z0 + 8), (x0 + 60, z1 - 8), (x1 - 60, z1 - 8), (x0 + 8, z0 + 60), (x0 + 8, z1 - 60), (x1 - 8, z0 + 60), (x1 - 8, z1 - 60)):
         W.fill(sx - 5, top1 + 1, sz - 5, sx + 5, top1 + 6, sz + 5, BRK); W.fill(sx - 4, top1 + 2, sz - 4, sx + 4, top1 + 5, sz + 4, AIR)
+        dz_ = 5 if sz < 271 else -5                                   # a doorway so the spire base is a room you can enter from the roof
+        W.fill(sx - 1, top1 + 2, sz + dz_, sx + 1, top1 + 4, sz + dz_, AIR)
         spire(W, sx, sz, 6, top1 + 7, 40)
     # great banner on the keep facade
     for yy in range(GY + 60, GY + 108, 2):
@@ -354,7 +356,6 @@ def citadel(W):
         W.set(kx0 + 3 + 7 * k + 5, ty + 6, kz0 + 3, "minecraft:purple_wall_banner[facing=south]")
     sign(W, 383, ty + 3, kz0 + 11, ["THRONE ROOM", "ROYAL FLOOR (3)", "King Echo", "(wetygo.wav)"], rot=0)
     # kit pad (Biggest Birds) + visible zone + lockdown siren, all in the grand hall
-    pad(W, "birds", 340, GY, 330)
     cmdblock(W, 372, GROUND_TOP - 1, 340, "function riftbrek:zone/visible_wide")
     cmdblock(W, 400, GY + 20, 340, "function riftbrek:zone/lockdown_siren")
     W.set(400, GY + 21, 340, AIR); W.set(401, GY + 21, 340, "minecraft:redstone_lamp[lit=false]")

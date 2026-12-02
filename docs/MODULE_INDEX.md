@@ -116,31 +116,6 @@ Ground surface (first walkable layer) is local y = 96 = world y 32.
 | `industry/synth_string` | 238, 58, 300 | +238, -6, +300 |
 | `industry/synth_witch` | 262, 58, 300 | +262, -6, +300 |
 
-## command blocks: `kit/` (12)
-| function | local x,y,z | world offset (y-64) |
-|---|---|---|
-| `kit/pad_abstracters` | 627, 139, 308 | +627, 75, +308 |
-| `kit/pad_archivist` | 123, 139, 265 | +123, 75, +265 |
-| `kit/pad_birds` | 340, 139, 330 | +340, 75, +330 |
-| `kit/pad_creator_flame` | 440, 91, 500 | +440, 27, +500 |
-| `kit/pad_creator_manepear` | 496, 91, 500 | +496, 27, +500 |
-| `kit/pad_creator_parrot` | 482, 91, 500 | +482, 27, +500 |
-| `kit/pad_creator_spoke` | 510, 91, 500 | +510, 27, +500 |
-| `kit/pad_creator_theobald` | 468, 91, 500 | +468, 27, +500 |
-| `kit/pad_creator_wemmbu` | 454, 91, 500 | +454, 27, +500 |
-| `kit/pad_unstables` | 619, 139, 249 | +619, 75, +249 |
-| `kit/pad_veil` | 99, 139, 308 | +99, 75, +308 |
-| `kit/pad_wildcards` | 107, 139, 478 | +107, 75, +478 |
-
-## command blocks: `launch/` (5)
-| function | local x,y,z | world offset (y-64) |
-|---|---|---|
-| `launch/pad` | 323, 139, 433 | +323, 75, +433 |
-| `launch/pad` | 323, 139, 527 | +323, 75, +527 |
-| `launch/pad` | 443, 139, 433 | +443, 75, +433 |
-| `launch/pad` | 443, 139, 527 | +443, 75, +527 |
-| `launch/pad` | 502, 158, 581 | +502, 94, +581 |
-
 ## command blocks: `lockdown/` (4)
 | function | local x,y,z | world offset (y-64) |
 |---|---|---|

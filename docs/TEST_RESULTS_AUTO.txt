@@ -1,6 +1,6 @@
-== build: 2026-12-02T02:20Z   (static analysis / model tests only - NOT run in Minecraft)
+== build: 2026-12-02T05:37Z   (static analysis / model tests only - NOT run in Minecraft)
 == validate
-shape/palette/tiles: ((384, 768, 768), 276, 773)
+shape/palette/tiles: ((384, 768, 768), 274, 739)
 datapack lint errors: 2
    DP: riftbrek:pandora/leave:6: bad tellraw JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
    DP: riftbrek:pandora/become_navi:13: bad tellraw JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
@@ -32,12 +32,13 @@ schematic errors: 38  gate rows: 0
    SC: unsupported wall banner at 386,211,320 (behind=minecraft:air)
    SC: unsupported wall banner at 387,211,320 (behind=minecraft:air)
    SC: unsupported wall banner at 386,213,320 (behind=minecraft:orange_carpet)
-{'ladder': 3499, 'hopper': 603, 'chest': 15123, 'dispenser': 42, 'iron_door': 8, 'furnace': 1517, 'crafter': 6, 'command_blocks_ok': 178}
-consistency errors: 0 {'sorters': 2, 'doors': 0, 'farms': 4, 'pulses': 6}
+{'ladder': 3513, 'hopper': 603, 'chest': 15123, 'dispenser': 42, 'iron_door': 8, 'furnace': 1517, 'crafter': 6, 'command_blocks_ok': 161}
+consistency errors: 1 {'sorters': 2, 'doors': 0, 'farms': 4, 'pulses': 6}
+   CS: launch pads: expected 5, found 0
 annex regions checked: 79  errors: 3
-  FAIL Mega Shell {'size': (1152, 307, 768), 'palette': 9, 'tiles': 4, 'entities': 0}
-         2 unsupported standing crimson_sign e.g. (np.int64(286), np.int64(141), np.int64(13))
-         2 unsupported standing crimson_sign e.g. (np.int64(286), np.int64(141), np.int64(754))
+  FAIL Mega Shell {'size': (1152, 166, 768), 'palette': 9, 'tiles': 4, 'entities': 0}
+         2 unsupported standing crimson_sign e.g. (np.int64(286), np.int64(0), np.int64(13))
+         2 unsupported standing crimson_sign e.g. (np.int64(286), np.int64(0), np.int64(754))
   OK   Annex - Ghast Hydration Facility (Wildezz) {'size': (352, 58, 464), 'palette': 955, 'tiles': 4773, 'entities': 0}
   OK   Annex - Wave Bolt - Straight Bolt Massive (SandCaribou1890 / Pando_UwU / Kvil) {'size': (9, 3, 256), 'palette': 13, 'tiles': 256, 'entities': 0}
   OK   Annex - Wildez Main Storage (Wildezz) {'size': (176, 68, 180), 'palette': 902, 'tiles': 38688, 'entities': 450}
@@ -118,7 +119,7 @@ annex regions checked: 79  errors: 3
   OK   Mega Farms 41 {'size': (742, 155, 8), 'palette': 17, 'tiles': 246, 'entities': 0}
   OK   Mega Farms 42 {'size': (742, 155, 8), 'palette': 17, 'tiles': 246, 'entities': 0}
 == walkability (doors counted open)
-outside gate comp 1 labels 46
+outside gate comp 1 labels 38
 OK   gate passage inside (383, 141, 740) comp 1
 OK   citadel entrance hall (360, 141, 340) comp 1
 FAIL castle floor 3 (royal) (383, 165, 300) comp 22

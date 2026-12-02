@@ -73,7 +73,7 @@ def build_quarters(W):
         if r["kind"] == "room":
             quarter_room(W, r)
     control_room(W, [r for r in L.q_rooms() if r["kind"] == "control"][0])
-    pad_launch(W, L.Q_ROOF_PAD[0], roof_deck, L.Q_ROOF_PAD[1], "QUARTERS ROOF")
+    # (the roof launch pad was removed)
 
 
 def quarter_room(W, r):

@@ -19,7 +19,7 @@ CX = CZ = 384
 THEMES = {
     "frostholm": dict(title="FROSTHOLM", wall="minecraft:stone_bricks", wall2="minecraft:snow_block", floor="minecraft:spruce_planks", roof="minecraft:snow_block", trim="minecraft:spruce_log[axis=y]",
                       glow="minecraft:sea_lantern", glass="minecraft:light_blue_stained_glass", top="minecraft:snow_block", sub="minecraft:dirt", road="minecraft:packed_ice", accent="minecraft:blue_ice"),
-    "sandspire": dict(title="SANDSPIRE", wall="minecraft:sandstone", wall2="minecraft:cut_sandstone", floor="minecraft:smooth_sandstone", roof="minecraft:terracotta", trim="minecraft:chiseled_sandstone",
+    "sandspire": dict(oasis=True, title="SANDSPIRE", wall="minecraft:sandstone", wall2="minecraft:cut_sandstone", floor="minecraft:smooth_sandstone", roof="minecraft:terracotta", trim="minecraft:chiseled_sandstone",
                       glow="minecraft:glowstone", glass="minecraft:orange_stained_glass", top="minecraft:sand", sub="minecraft:sandstone", road="minecraft:smooth_sandstone", accent="minecraft:gold_block"),
     "emberforge": dict(title="EMBERFORGE", wall="minecraft:blackstone", wall2="minecraft:polished_blackstone_bricks", floor="minecraft:polished_blackstone", roof="minecraft:nether_bricks", trim="minecraft:basalt[axis=y]",
                        glow="minecraft:shroomlight", glass="minecraft:red_stained_glass", top="minecraft:netherrack", sub="minecraft:netherrack", road="minecraft:polished_basalt[axis=y]", accent="minecraft:magma_block"),
@@ -211,6 +211,10 @@ def houses(W, T, rng, skip_r=150):
                         continue
                     w = int(rng.integers(18, 26)); d = int(rng.integers(16, 24))
                     hx0, hz0 = lx + a * 32 + 1, lz + b * 32 + 1
+                    if T.get("oasis"):                                          # no house on the oasis water / palm ring
+                        pts = [(hx0 + i * w / 2, hz0 + j * d / 2) for i in range(3) for j in range(3)]
+                        if min(np.hypot(px_ - CX, pz_ - (CZ - 190)) for (px_, pz_) in pts) < 42:
+                            continue
                     if T.get("canal"):                                          # no house may stand in the canal ring (r 112..138 round the centre)
                         pts = [(hx0 + i * w / 2, hz0 + j * d / 2) for i in range(3) for j in range(3)]
                         ds = [np.hypot(px_ - CX, pz_ - CZ) for (px_, pz_) in pts]

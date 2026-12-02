@@ -395,6 +395,6 @@ def machines(W, lv):
     for hall in L.SORT_HALLS:
         ox, oz, ytop = sorter_hall(W, hall)
         intake(W, ox, oz, ytop, hall["name"].upper())
-    smelters(W); crop_plots(W); transport(W); veil_hq(W); royal_level(W); extra_gates(W); kit_hall(W); levels_signs(W); shulker_stations(W); synth_hall(W)
+    smelters(W); crop_plots(W); transport(W); veil_hq(W); royal_level(W); extra_gates(W); levels_signs(W); shulker_stations(W); synth_hall(W)
     surface_hatches(W, lv)
     boards(W)

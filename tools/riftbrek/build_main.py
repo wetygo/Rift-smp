@@ -36,7 +36,7 @@ def build_world():
         W.set(lx, ly, lz, "minecraft:redstone_lamp[lit=false]")                 # all three touch the indicator slot (449, GY+1, 672)
     C.sign(W, 447, C.GY, 676, ["LOCKDOWN", "lamps lit =", "lockdown ON", ""], rot=0)
     log("launchers, security control")
-    Q.build_quarters(W); Q.launch_pads(W); log("member quarters + launch pads, %d intrusion sensors" % Q.intrusion_sensors(W))
+    Q.build_quarters(W); log("member quarters, %d intrusion sensors" % Q.intrusion_sensors(W))
     n = WG.landscaping(W, rng); log("trees %d" % n)
     log("furnished quadrants %d" % FU.furnish(W)); log("light blocks %d" % FU.lights(W))
     U.machines(W, lv); log("machinery")

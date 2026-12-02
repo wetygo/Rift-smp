@@ -39,7 +39,7 @@ def wing(W, key, label, tier, glass=PG, wall=BRK, trim=GLOW, pad_key=None):
                          skip=[(gx - 2, gx + 14, z0 if face == "north" else z1)] if f == 0 else [])
     # ladders between storeys at two inner corners
     stairwell(W, x0 + 4, z0 + 4, GY, floors, fh)                  # real stairs between all floors
-    ladder_shaft(W, x1 - 3, z1 - 3, GY, top - 1, "west")
+    ladder_shaft(W, x1 - 3, z1 - 3, GY, top + 1, "west")
     # entrance lobby + gate (12 wide, command-block doors)
     if face == "north":
         W.fill(gx - 2, GY, z0 + 3, gx + 13, GY + fh - 2, z0 + 16, AIR)
@@ -72,8 +72,6 @@ def wing(W, key, label, tier, glass=PG, wall=BRK, trim=GLOW, pad_key=None):
         W.set(pier(gx + 14), yy, bz, "minecraft:purple_wall_banner[facing=%s]" % bf)
     # wing tag: secure zone visibility + kit pad
     cmdblock(W, cx, GROUND_TOP - 1, cz, "function riftbrek:zone/visible_wide")
-    if pad_key:
-        pad(W, pad_key, gx + 2 if True else gx, GY, padz)
     if label:
         sign(W, gx - 2, GY, (z0 - 3) if face == "north" else (z1 + 3), label, rot=0 if face == "south" else 8)
     return dict(x0=x0, z0=z0, x1=x1, z1=z1, cx=cx, cz=cz, top=top, floors=floors, fh=fh)
@@ -176,7 +174,7 @@ def terminal(W):
         windows_ring(W, tx0, tz0, tx1, tz1, GY + f * 14 + 4, h=5, step=6, wd=3, glass=LG)
         lattice_lights(W, tx0 + 3, tz0 + 3, tx1 - 3, tz1 - 3, GY + f * 14 + 13, step=8, off=4)
     W.fill(372, GY, tz1 - 2, 395, GY + 12, tz1, AIR)
-    ladder_shaft(W, tx0 + 3, tz0 + 3, GY, top - 1, "east")
+    ladder_shaft(W, tx0 + 3, tz0 + 3, GY, top + 1, "east")
     sign(W, 383, GY, tz1 + 3, ["TRANSIT TERMINAL", "rail - ice - ports", "bulletin board", "open to members"], rot=0)
     road(W, 372, tz1 + 1, 395, 175, "z")
     cmdblock(W, 383, GROUND_TOP - 1, 70, "function riftbrek:zone/visible")

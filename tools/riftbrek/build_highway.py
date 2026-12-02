@@ -72,7 +72,8 @@ def tunnel(W, axis, c, a0, a1, label=None, lights=True):
             if kind == "wall":
                 if 0 <= x < W.sx and 0 <= z < W.sz:
                     col = W.a[fy - 1:L.GROUND_TOP, z, x]
-                    col[col != 0] = W.B(DB)                 # line only the solid rock (an existing corridor / room keeps its air)
+                    keep = np.isin(col, [W.B(ICE), W.B(WALK)])          # a crossing tunnel's floor stays
+                    col[(col != 0) & ~keep] = W.B(DB)                    # line only the solid rock (an existing corridor / room keeps its air)
             else:
                 _cell(W, x, z, fy, kind)
     if lights:
@@ -320,7 +321,7 @@ def distribution_centre(W, cx=384, cz=384, H=88):
     # pillars + lanterns on a grid
     for x in range(cx - H + 8, cx + H, 16):
         for z in range(cz - H + 8, cz + H, 16):
-            if max(abs(x - cx), abs(z - cz)) <= 60:
+            if max(abs(x - cx), abs(z - cz)) <= 60 or abs(x - cx) <= 4 or abs(z - cz) <= 4:       # no pillar in a lane
                 continue
             W.fill(x, base, z, x + 1, g - 2, z + 1, "minecraft:polished_blackstone_bricks"); W.fill(x, g - 2, z, x + 1, g - 2, z + 1, GLOW)
     # roundabout: square ring of blue ice, half-size 52..54, island (|d| <= 51) with pavement

@@ -116,7 +116,7 @@ def building(W, strip, label, kind, x0, z0, x1, z1, floors, fh, face, tier, line
         lattice_lights(W, x0 + 3, z0 + 3, x1 - 3, z1 - 3, y + fh - 1, step=6, off=3)
         windows_ring(W, x0, z0, x1, z1, y + 3, h=4, glass=PG, step=6, wd=3, skip=[(gx - 2, gx + 8, z0 if face == "north" else z1)] if f == 0 else [])
     stairwell(W, x0 + 4, z0 + 4, GY, floors, fh)                  # real stairs between all floors (NW corner room)
-    ladder_shaft(W, x1 - 3, z1 - 3, GY, top - 1, "west")          # plus a ladder at the far corner
+    ladder_shaft(W, x1 - 3, z1 - 3, GY, top + 1, "west")          # plus a ladder at the far corner
     if face == "south":
         W.fill(gx - 2, GY, z1 - 14, gx + 8, GY + fh - 2, z1 - 3, AIR)
         gate(W, tier, gx, GY, z1, 6, facing="north", frame=BRK, clear_z=[z1 - 1, z1 - 2])

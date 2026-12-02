@@ -94,7 +94,9 @@ def main(master, srcdir, report=None):
     # --- REDSTONE MEGA BUILDING: roof + walls over the whole plateau (before the builds, so they overwrite the light grid) --------------------------
     from riftbrek import build_mega as M
     shell_w = M.shell(pw, pd)
-    regions["Mega Shell"] = annex.pack_region(dict(arr=shell_w.a, pal=shell_w.palette, size=(pw, shell_w.sy, pd), tiles=shell_w.tiles, ents=[]), (768, 0, 0))
+    for t_ in shell_w.tiles:
+        t_["y"] -= L.GY
+    regions["Mega Shell"] = annex.pack_region(dict(arr=np.ascontiguousarray(shell_w.a[L.GY:]), pal=shell_w.palette, size=(pw, shell_w.sy - L.GY, pd), tiles=shell_w.tiles, ents=[]), (768, L.GY, 0))   # only ABOVE the ground: an air layer below it would erase the plateau floor
     total += int(np.count_nonzero(shell_w.a)); del shell_w
     for (p, px, pz) in placements:
         py = L.GY
@@ -122,6 +124,7 @@ def main(master, srcdir, report=None):
         w, h, dd = p["size"]
         occ[max(pz - 10, 0):pz + dd + 10, max(px - 768 - 10, 0):px - 768 + w + 10] = True
     occ[:16, :] = True; occ[-16:, :] = True; occ[:, -16:] = True
+    occ[384 - 9:384 + 10, :] = True            # the ice boat highway (east trunk, z 8576) runs under this strip: no farm / hall region may overwrite its ground
     mega = dict(halls={}, tests=[])
     for (nm, hw, hd, fn) in M.HALLS:
         pos = M.free_rect(occ, hw, hd)
