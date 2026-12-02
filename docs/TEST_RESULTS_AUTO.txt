@@ -1,12 +1,12 @@
-== build: 2026-12-02T02:03Z   (static analysis / model tests only - NOT run in Minecraft)
+== build: 2026-12-02T02:20Z   (static analysis / model tests only - NOT run in Minecraft)
 == validate
-shape/palette/tiles: ((384, 768, 768), 276, 772)
+shape/palette/tiles: ((384, 768, 768), 276, 773)
 datapack lint errors: 2
    DP: riftbrek:pandora/leave:6: bad tellraw JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
    DP: riftbrek:pandora/become_navi:13: bad tellraw JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
-schematic errors: 48  gate rows: 0
+schematic errors: 38  gate rows: 0
     37 unsupported wall banner
-    11 sign TE without sign
+    1 sign TE without sign
    SC: unsupported wall banner at 351,171,227 (behind=minecraft:air)
    SC: unsupported wall banner at 358,171,227 (behind=minecraft:air)
    SC: unsupported wall banner at 365,171,227 (behind=minecraft:air)
@@ -121,8 +121,8 @@ annex regions checked: 79  errors: 3
 outside gate comp 1 labels 46
 OK   gate passage inside (383, 141, 740) comp 1
 OK   citadel entrance hall (360, 141, 340) comp 1
-OK   citadel ramp bottom (383, 141, 362) comp 1
-FAIL citadel throne room (383, 189, 250) comp 28
+FAIL castle floor 3 (royal) (383, 165, 300) comp 22
+FAIL citadel throne room (383, 165, 250) comp 22
 OK   plaza (383, 141, 450) comp 1
 OK   archivist lobby (127, 141, 262) comp 1
 OK   archivist floor3 (127, 163, 200) comp 1
@@ -160,7 +160,7 @@ OK   quarters control room (519, 141, 587) comp 1
 OK   quarters roof pad (505, 160, 581) comp 1
 OK   ruined vault interior (B12) (330, 52, 318) comp 1
 OK   surface launch pad (324, 141, 434) comp 1
-FAIL throne room floor (383, 190, 280) comp 28
+FAIL throne room floor (383, 165, 280) comp 22
 == underground pockets not connected to the outside (must be 0)
 DISCONNECTED  B6  cells=4180  x=(352, 416)  z=(352, 416)
 DISCONNECTED  B7  cells=4180  x=(352, 416)  z=(352, 416)

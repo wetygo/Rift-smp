@@ -1,3 +1,5 @@
+> **NEW FRAME: every y value in this file is 45 too low** (ground is world y 76 / stand 77 now). x and z are unchanged. See FULL_REDESIGN.md for the HQ castle, the 18 underground floors and the ice boat highways.
+
 # Coordinates (world X Y Z) - everything except your main base
 
 All y values are standing height. Whole spawn kingdom: X -2736..14079, Z -624..11519 (the Pipeline wall).
