@@ -1,11 +1,11 @@
 # macro: x,z = schematic origin (admin/origin).  Run: /function riftbrek:admin/verify
 tellraw @s {"text":"[RIFTBREK] paste check (PASS = expected block found):","color":"light_purple"}
-$execute in minecraft:overworld positioned $(x) 31 $(z) if block ~100 ~ ~100 minecraft:grass_block run tellraw @s {"text":"PASS  ground (grass) at local 100,95,100","color":"green"}
-$execute in minecraft:overworld positioned $(x) 31 $(z) unless block ~100 ~ ~100 minecraft:grass_block run tellraw @s {"text":"FAIL  ground (grass) at local 100,95,100 (chunk not loaded, wrong origin, or not pasted)","color":"red"}
-$execute in minecraft:overworld positioned $(x) 80 $(z) if block ~378 ~ ~760 minecraft:repeating_command_block run tellraw @s {"text":"PASS  gatehouse door controller","color":"green"}
-$execute in minecraft:overworld positioned $(x) 80 $(z) unless block ~378 ~ ~760 minecraft:repeating_command_block run tellraw @s {"text":"FAIL  gatehouse door controller (chunk not loaded, wrong origin, or not pasted)","color":"red"}
-$execute in minecraft:overworld positioned $(x) 80 $(z) if block ~378 ~ ~366 minecraft:repeating_command_block run tellraw @s {"text":"PASS  citadel entrance controller","color":"green"}
-$execute in minecraft:overworld positioned $(x) 80 $(z) unless block ~378 ~ ~366 minecraft:repeating_command_block run tellraw @s {"text":"FAIL  citadel entrance controller (chunk not loaded, wrong origin, or not pasted)","color":"red"}
+$execute in minecraft:overworld positioned $(x) 76 $(z) if block ~100 ~ ~100 minecraft:grass_block run tellraw @s {"text":"PASS  ground (grass) at local 100,140,100","color":"green"}
+$execute in minecraft:overworld positioned $(x) 76 $(z) unless block ~100 ~ ~100 minecraft:grass_block run tellraw @s {"text":"FAIL  ground (grass) at local 100,140,100 (chunk not loaded, wrong origin, or not pasted)","color":"red"}
+$execute in minecraft:overworld positioned $(x) 81 $(z) if block ~378 ~ ~760 minecraft:repeating_command_block run tellraw @s {"text":"PASS  lockdown portcullis controller (south gate)","color":"green"}
+$execute in minecraft:overworld positioned $(x) 81 $(z) unless block ~378 ~ ~760 minecraft:repeating_command_block run tellraw @s {"text":"FAIL  lockdown portcullis controller (south gate) (chunk not loaded, wrong origin, or not pasted)","color":"red"}
+$execute in minecraft:overworld positioned $(x) 70 $(z) if block ~384 ~ ~331 minecraft:blue_ice run tellraw @s {"text":"PASS  ice boat highway blue ice (Distribution Centre ring)","color":"green"}
+$execute in minecraft:overworld positioned $(x) 70 $(z) unless block ~384 ~ ~331 minecraft:blue_ice run tellraw @s {"text":"FAIL  ice boat highway blue ice (Distribution Centre ring) (chunk not loaded, wrong origin, or not pasted)","color":"red"}
 $execute in minecraft:overworld positioned $(x) 39 $(z) if block ~560 ~ ~472 minecraft:repeating_command_block run tellraw @s {"text":"PASS  sorter A controller (B5)","color":"green"}
 $execute in minecraft:overworld positioned $(x) 39 $(z) unless block ~560 ~ ~472 minecraft:repeating_command_block run tellraw @s {"text":"FAIL  sorter A controller (B5) (chunk not loaded, wrong origin, or not pasted)","color":"red"}
 $execute in minecraft:overworld positioned $(x) 32 $(z) if block ~560 ~ ~520 minecraft:repeating_command_block run tellraw @s {"text":"PASS  sorter B controller (B6)","color":"green"}

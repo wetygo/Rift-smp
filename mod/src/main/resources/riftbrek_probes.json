@@ -1,24 +1,24 @@
 [
  {
-  "label": "ground (grass) at local 100,95,100",
+  "label": "ground (grass) at local 100,140,100",
   "x": 100,
-  "y": 31,
+  "y": 76,
   "z": 100,
   "block": "minecraft:grass_block"
  },
  {
-  "label": "gatehouse door controller",
+  "label": "lockdown portcullis controller (south gate)",
   "x": 378,
-  "y": 80,
+  "y": 81,
   "z": 760,
   "block": "minecraft:repeating_command_block"
  },
  {
-  "label": "citadel entrance controller",
-  "x": 378,
-  "y": 80,
-  "z": 366,
-  "block": "minecraft:repeating_command_block"
+  "label": "ice boat highway blue ice (Distribution Centre ring)",
+  "x": 384,
+  "y": 70,
+  "z": 331,
+  "block": "minecraft:blue_ice"
  },
  {
   "label": "sorter A controller (B5)",

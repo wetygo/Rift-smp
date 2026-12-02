@@ -250,9 +250,9 @@ def verify(P):
     y = lambda ly: ly + L.WORLD_Y0
     GY = L.GY
     checks = [
-        ("ground (grass) at local 100,95,100", 100, 95, 100, "minecraft:grass_block"),
-        ("gatehouse door controller", 378, GY + 3, 760, "minecraft:repeating_command_block"),
-        ("citadel entrance controller", 378, GY + 3, 366, "minecraft:repeating_command_block"),
+        ("ground (grass) at local 100,%d,100" % L.GROUND_TOP, 100, L.GROUND_TOP, 100, "minecraft:grass_block"),
+        ("lockdown portcullis controller (south gate)", 378, GY + 4, 760, "minecraft:repeating_command_block"),
+        ("ice boat highway blue ice (Distribution Centre ring)", 384, L.GROUND_TOP - 6, 331, "minecraft:blue_ice"),
         ("sorter A controller (B5)", 560, L.level_floor(5) + 4, 472, "minecraft:repeating_command_block"),
         ("sorter B controller (B6)", 560, L.level_floor(6) + 4, 520, "minecraft:repeating_command_block"),
         ("synthesis unit (B11)", L.SYNTH_ORIGIN[0], L.level_floor(11) + 1, L.SYNTH_ORIGIN[1], "minecraft:repeating_command_block"),

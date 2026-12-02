@@ -38,16 +38,16 @@ for t in tests:
     if t["kind"] == "clock":
         for i in range(24):
             for k, (x, z) in enumerate(t["lamps"][:2]):
-                cmds.append((f"execute if block {at(x, t['lamp_y'] + 64 + 0 if False else t['lamp_y'], z)} minecraft:redstone_lamp[lit=true] run say C|{i}|{k}|1", 0.0))
-                cmds.append((f"execute if block {at(x, t['lamp_y'], z)} minecraft:redstone_lamp[lit=false] run say C|{i}|{k}|0", 0.0))
+                cmds.append((f"execute if block {at(x, t['lamp_y'] + 45, z)} minecraft:redstone_lamp[lit=true] run say C|{i}|{k}|1", 0.0))
+                cmds.append((f"execute if block {at(x, t['lamp_y'] + 45, z)} minecraft:redstone_lamp[lit=false] run say C|{i}|{k}|0", 0.0))
             cmds.append(("say .", 0.35))
 for t in tests:
     if t["kind"] == "meter":
-        t["lamp_y"] = 141
+        t["lamp_y"] = 96
         n = t["name"]
         def count(label):
             for d, (x, z) in enumerate(t["lamps"]):
-                cmds.append((f"execute if block {at(x, t['lamp_y'], z)} minecraft:redstone_lamp[lit=true] run say M|{n}|{label}|{d}", 0.0))
+                cmds.append((f"execute if block {at(x, t['lamp_y'] + 45, z)} minecraft:redstone_lamp[lit=true] run say M|{n}|{label}|{d}", 0.0))
             cmds.append(("say .", 0.1))
         count("init")
         cx, cz = t["chest"]
@@ -57,7 +57,7 @@ for t in tests:
         count("minus1")
 for t in tests:
     if t["kind"] == "pistons":
-        lx_, lz_, ly_ = t["lever"]
+        lx_, lz_, ly_ = t["lever"]; ly_ += 45                 # Ithaca is built in the old frame and lifted by 45
         def pistons(label):
             for (px, pz) in t["pushed"]:
                 cmds.append((f"execute if block {at(px, GY, pz)} #minecraft:concrete_powder run say P|{label}|{pz}", 0.0)) if False else None
