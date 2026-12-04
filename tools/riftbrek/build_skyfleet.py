@@ -218,7 +218,8 @@ def build_tower(role, name, beam, lv, ground, post=None):
 # ------------------------------------------------------------------------------------------------------------------------------------
 # ship region.  local x 0 = world tx+9, local y 0 = world 234, local z 0 = hz0.  hull voxel x -> local x-3 (hx0 = tx+6)
 # ------------------------------------------------------------------------------------------------------------------------------------
-SKIP = {"minecraft:repeating_command_block", "minecraft:command_block", "minecraft:chain_command_block"}
+SKIP = set()                         # nothing of the original ship is dropped any more (banners, the WC sign, the cabin furniture, the empty command blocks all stay)
+BOX0 = (-28, -14, -88)               # world coordinates of hull voxel (x 0, y 0, z 0) in the supplied Airlander 10 world save
 
 
 def _st(n, p):
@@ -234,17 +235,28 @@ def build_ship(role, name, lv):
     cargo = role == "cargo"
     for y, z, x in zip(*np.nonzero(a)):
         n, p = pal[a[y, z, x]]
-        if n in SKIP or n.endswith("banner"):
+        if n in SKIP:
             continue
         short = n.split(":")[1]
-        if cargo and short == "white_concrete" and z % 14 in (0, 1):
-            n = "minecraft:yellow_concrete"
-        if not cargo:
-            if short == "white_concrete" and z % 12 in (0, 1):
-                n = "minecraft:obsidian"
-            elif short.startswith("smooth_quartz"):
-                n = "minecraft:" + short.replace("smooth_quartz", "dark_prismarine")
+        # the hull is the supplied Airlander 10 exactly: no recolouring.  Role equipment is only ever ADDED in air cells around it (below).
         W.set(LX(x), y, z, _st(n, p))
+    # --- the original block entities of the supplied world (banners, the WC sign, command blocks, furnaces, shulker boxes)
+    tes = json.load(open(os.path.join(HERE, "airlander_tes.json")))
+    for t in tes:
+        hx, hy, hz = t["x"] - BOX0[0], t["y"] - BOX0[1], t["z"] - BOX0[2]
+        lx = LX(hx)
+        if t["id"] == "minecraft:sign":
+            txt = [json.loads(t.get("Text%d" % k, '{"text":""}')).get("text", "") for k in (1, 2, 3, 4)]
+            W.tile(lx, hy, hz, dict(id="minecraft:sign", is_waxed=C.Byte(1),
+                                    front_text=dict(has_glowing_text=C.Byte(1), color="blue", messages=txt),
+                                    back_text=dict(has_glowing_text=C.Byte(0), color="black", messages=["", "", "", ""])))
+        elif t["id"] == "minecraft:banner":
+            W.tile(lx, hy, hz, dict(id="minecraft:banner", patterns=[]))
+        elif t["id"] == "minecraft:command_block":
+            W.tile(lx, hy, hz, dict(id="minecraft:command_block", Command="", auto=C.Byte(0), TrackOutput=C.Byte(1), powered=C.Byte(0), conditionMet=C.Byte(0),
+                                    SuccessCount=0, LastOutput="", UpdateLastExecution=C.Byte(1), LastExecution=C.Long(0)))
+        elif t["id"] in ("minecraft:furnace", "minecraft:shulker_box"):
+            W.tile(lx, hy, hz, dict(id=t["id"], Items=[]))
     # --- gangway: local x 0..13 (world tx+9..tx+22), floor y2 (=236), clear 2, glass walls z 63/67, roof y5
     for lx in range(0, 15):
         for z in range(zc - 2, zc + 3):
@@ -276,9 +288,30 @@ def build_ship(role, name, lv):
                         lx, z = LX(cx + dx), cz + dz
                         if W.get(lx, dy, z) == AIR:
                             W.set(lx, dy, z, "minecraft:waxed_copper_block" if dy < 3 else "minecraft:barrel[facing=up,open=false]")
-        for (nx, ny, nz) in ((LX(16), 9, 40), (LX(46), 9, 40), (LX(31), 12, 6), (LX(31), 12, 88)):       # amber nav lights
-            W.set(nx, ny, nz, "minecraft:shroomlight")
+        solid = (W.a != 0)
+        for zrow in (12, 78):                                                    # amber nav lights hugging both flanks + yellow marker rails
+            for yrow in (9, 20):
+                xs = np.nonzero(solid[yrow, zrow, :])[0]
+                if len(xs):
+                    for x in (int(xs.min()) - 1, int(xs.max()) + 1):
+                        if 0 <= x < W.sx and W.a[yrow, zrow, x] == 0:
+                            W.set(x, yrow, zrow, "minecraft:shroomlight")
+        for z in range(10, 84, 8):
+            for yrow in (9,):
+                xs = np.nonzero(solid[yrow, z, :])[0]
+                if len(xs):
+                    for x in (int(xs.min()) - 1, int(xs.max()) + 1):
+                        if 0 <= x < W.sx and W.a[yrow, z, x] == 0:
+                            W.set(x, yrow, z, "minecraft:yellow_stained_glass")
     else:
+        solid = (W.a != 0)
+        for yrow in (10, 17):                                                    # dark-prismarine + obsidian armour belts hugging the envelope (added, nothing replaced)
+            for z in range(10, 86):
+                xs = np.nonzero(solid[yrow, z, :])[0]
+                if len(xs):
+                    for x in (int(xs.min()) - 1, int(xs.max()) + 1):
+                        if 0 <= x < W.sx and W.a[yrow, z, x] == 0:
+                            W.set(x, yrow, z, "minecraft:dark_prismarine" if z % 2 else "minecraft:obsidian")
         # broadsides: dispenser rows on both flanks of the envelope, TNT + fire charges, a button on top of each
         solid = (W.a != 0)
         for yrow in (12, 15):
@@ -287,12 +320,11 @@ def build_ship(role, name, lv):
                 if len(xs) == 0:
                     continue
                 for (x, face) in ((int(xs.min()) - 1, "west"), (int(xs.max()) + 1, "east")):
-                    if 0 <= x < W.sx and W.a[yrow, z, x] == 0:
+                    if 0 <= x < W.sx and W.a[yrow, z, x] == 0 and W.a[yrow + 1, z, x] == 0:          # only where its button fits
                         W.set(x, yrow, z, "minecraft:dispenser[facing=%s,triggered=false]" % face)
                         W.tile(x, yrow, z, dict(id="minecraft:dispenser", Items=[dict(Slot=C.Byte(0), id="minecraft:tnt", count=64),
                                                                              dict(Slot=C.Byte(1), id="minecraft:fire_charge", count=64)]))
-                        if W.a[yrow + 1, z, x] == 0:
-                            W.set(x, yrow + 1, z, "minecraft:stone_button[face=floor,facing=north,powered=false]")
+                        W.set(x, yrow + 1, z, "minecraft:stone_button[face=floor,facing=north,powered=false]")
     ensure_block_entities(W)
     return W
 

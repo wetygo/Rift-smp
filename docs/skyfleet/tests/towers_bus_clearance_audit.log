@@ -1,5 +1,5 @@
-changed cells vs previous export: 103440
-  inside tower boxes 34919, ship boxes 67324, bus cells 888
+changed cells vs previous export: 104808
+  inside tower boxes 34919, ship boxes 68692, bus cells 888
   (fleet-only view; see audit_changes.py for the full non-destruction check)
   tower 1 CARGO-1 HAULER     landings y77/y181/y252: soul sand+magma, 354 bubble-column cells, 6 open gates : OK
   tower 2 CARGO-2 HAULER     landings y77/y181/y252: soul sand+magma, 354 bubble-column cells, 6 open gates : OK

@@ -3,7 +3,7 @@
 Everything here was added **without touching furnished rooms**: each piece is an extra region that only writes into air, lawn, natural stone or wall material next to a window; `tools/audit_changes.py` diffs the new world files against the previous ones and fails on anything else (result below).
 
 ## The 8 Airlander-10 sky docks
-Real blocks (the supplied Airlander-10 hull, 55 x 32 x 92), 4 cargo (yellow bands, copper freight pods, amber lights, yellow beacon) and 4 warships (obsidian armour bands, dark-prismarine gondola, red / purple beacons, TNT + fire-charge dispenser broadsides with a button on top of every dispenser). Each dock = a mooring tower with a **bubble elevator**, a glass gangway and a boarding tunnel to the gondola.
+The **supplied Airlander 10, block for block** (hull 55 x 32 x 92, all 8081 blocks, white livery and black lettering untouched, cabin with beds, furnaces, shulker boxes, banners and the `WC` sign), 4 as cargo ships (copper freight pods with barrels under the keel, amber nav lights, yellow marker glass, yellow beacon) and 4 as warships (dark-prismarine / obsidian armour belts hugging the envelope, 38 TNT + fire-charge dispensers with a button on top of every one, red / purple beacons). All role equipment is **added in air around the hull**; nothing of the original hull is recoloured or replaced except the boarding door. Each dock = a mooring tower with a **bubble elevator**, a glass gangway and a boarding tunnel to the gondola.
 
 | # | ship | tower (X, Z) | landings (stand Y) | ship box X / Y / Z | post code |
 |---|---|---|---|---|---|
@@ -79,16 +79,17 @@ CLM Small / Medium / Large are placed inside the Mega Building with the other Wi
 | Nothing furnished touched (`audit_changes.py`: every changed block vs the previous export, whole HQ + Mega footprint) | **PASS** - only air, lawn, natural stone, tunnel-ceiling row and wall material behind the converted windows changed |
 | Bubble elevators, 8 towers (`audit_skyfleet.py` structure + live server: items dropped in each shaft) | **16 / 16**: every UP shaft lifts, every DOWN shaft sinks to the ground |
 | Cargo chute + bus (structure follow + live: 5 items of a different kind into each of the 4 CARGO IN barrels) | **4 / 4** arrived in Sorter A category chests; all 4 hopper lines reach the intake column |
+| **Airlander fidelity** (`audit_airlander.py`, every ship vs the supplied world save, name + state of every block, and its 20 block entities) | **PASS** - 8048 of 8081 original blocks (99.6%) identical; the other 33 are the boarding door/tunnel cut; all banners, the WC sign, furnaces, shulker boxes and command blocks are present |
 | Ship clearance | cargo hull bottom Y 250 (11 over the parapet), warships Y 235 with 60+ blocks of free air under them; **PASS** |
 | Boarding (survival bot, deck landing to gondola, 35 cells each) | **8 / 8** |
 | Lava windows (bot presses the real button; 5 windows tried on the final world: press 1 fills, press 2 empties) | **10 / 10** steps |
 | Master override `/function riftbrek:admin/lockdown_on` / `lockdown_off` | **12 / 12** windows on, then **0 / 12** |
 | Mail posts (written book titled with another post's code) | **8 / 8** (7 routes + unknown code stays) |
-| Warship broadside button (survival bot) | primed TNT entity spawned, the dispenser stock went down 1 per press |
+| Warship broadside button (survival bot) | pressing fires the dispenser (fire charge or primed TNT, random slot); stock goes down 1 per press |
 | Full Dam export (`export_sparse.py --verify`) + 6 random dam blocks checked on a live server | block-for-block identical, 6 / 6 |
 | Block states against the 1.21.11 registry (`registry_check.py`) | 16408 palette entries, **0 problems** |
 
-**Not tested / limits.** The elevator was tested with item entities (the bot library has no bubble-column physics for players). I did not fire the TNT broadsides at the HQ. Whether a CLM keeps chunks loaded is the CLM's own business. The Y-180 bolt line balconies were checked structurally, not walked to the rails. 2 of the 44 dispensers of each warship have no button (a solid block sits above them): 42 buttons.
+**Not tested / limits.** The elevator was tested with item entities (the bot library has no bubble-column physics for players). I did not fire the TNT broadsides at the HQ. Whether a CLM keeps chunks loaded is the CLM's own business. The Y-180 bolt line balconies were checked structurally, not walked to the rails. Each warship has 38 dispensers, every one with its button.
 
 ## Where this differs from your master prompt (and why)
 * **Heights:** the Mega roof is at **Y 237** here (not 224), so cargo ships sit with the hull bottom at Y 250 instead of 235; warships are at Y 235. Your numbers (`Y=-4`, ground 64) are the old frame - ground is Y 76, Sorter A tray Y 39.
@@ -106,6 +107,26 @@ CLM Small / Medium / Large are placed inside the Mega Building with the other Wi
 3. As an operator: `/function riftbrek:mail/forceload` (mail posts keep running) and `/function riftbrek:admin/forceload` (cargo chute keeps flowing).
 
 ## Test results (real exported world files, vanilla 1.21.11 server)
+### airlander_fidelity_vs_supplied_world.log
+```
+CARGO-1 HAULER     original blocks 8081: identical 8048 (99.6%), intentional edits 33 {'boarding tunnel / door cut': 33}, additions in former air 471  OK
+   block entities of the original present: 20 / 20 OK
+CARGO-2 HAULER     original blocks 8081: identical 8048 (99.6%), intentional edits 33 {'boarding tunnel / door cut': 33}, additions in former air 471  OK
+   block entities of the original present: 20 / 20 OK
+CARGO-3 HAULER     original blocks 8081: identical 8048 (99.6%), intentional edits 33 {'boarding tunnel / door cut': 33}, additions in former air 471  OK
+   block entities of the original present: 20 / 20 OK
+CARGO-4 HAULER     original blocks 8081: identical 8048 (99.6%), intentional edits 33 {'boarding tunnel / door cut': 33}, additions in former air 471  OK
+   block entities of the original present: 20 / 20 OK
+WARSHIP-1 LANCE    original blocks 8081: identical 8048 (99.6%), intentional edits 33 {'boarding tunnel / door cut': 33}, additions in former air 734  OK
+   block entities of the original present: 20 / 20 OK
+WARSHIP-2 BASTION  original blocks 8081: identical 8048 (99.6%), intentional edits 33 {'boarding tunnel / door cut': 33}, additions in former air 734  OK
+   block entities of the original present: 20 / 20 OK
+WARSHIP-3 TALON    original blocks 8081: identical 8048 (99.6%), intentional edits 33 {'boarding tunnel / door cut': 33}, additions in former air 734  OK
+   block entities of the original present: 20 / 20 OK
+WARSHIP-4 AEGIS    original blocks 8081: identical 8048 (99.6%), intentional edits 33 {'boarding tunnel / door cut': 33}, additions in former air 734  OK
+   block entities of the original present: 20 / 20 OK
+RESULT PASS
+```
 ### boarding_walk_real_world.log
 ```
 start at (8441.5, 77, 8636.5)
@@ -191,7 +212,7 @@ SUMMARY 8/8
 ### non_destruction_diff_vs_previous_export.log
 ```
 chunks compared 23984, chunks that differ 307
-changed cells by region kind: {'lava': 264, 'ship': 67644, 'tower': 34919, 'post': 45, 'bus': 888, 'mega annex re-pack (intended)': 16708}
+changed cells by region kind: {'lava': 264, 'ship': 69012, 'tower': 34919, 'post': 45, 'bus': 888, 'mega annex re-pack (intended)': 16708}
 VIOLATIONS: none - nothing outside the allowed retrofit cells changed, and only wall material / air / lawn / natural stone was replaced
 RESULT PASS
 ```
@@ -214,8 +235,8 @@ RESULT PASS
 ```
 ### towers_bus_clearance_audit.log
 ```
-changed cells vs previous export: 103440
-  inside tower boxes 34919, ship boxes 67324, bus cells 888
+changed cells vs previous export: 104808
+  inside tower boxes 34919, ship boxes 68692, bus cells 888
   (fleet-only view; see audit_changes.py for the full non-destruction check)
   tower 1 CARGO-1 HAULER     landings y77/y181/y252: soul sand+magma, 354 bubble-column cells, 6 open gates : OK
   tower 2 CARGO-2 HAULER     landings y77/y181/y252: soul sand+magma, 354 bubble-column cells, 6 open gates : OK
@@ -241,8 +262,8 @@ RESULT PASS
 ```
 ### warship_broadside_buttons_real_world.log
 ```
-button: stone_button | primed TNT entity present: true | fireball present: false 
-[06:15:02] [Server thread/INFO]: 8234, 246, 8385 has the following block data: [{count: 63, Slot: 0b, id: "minecraft:tnt"}, {count: 64, Slot: 1b, id: "minecraft:fire_charge"}]
-button: stone_button | primed TNT entity present: true | fireball present: false 
-[06:15:09] [Server thread/INFO]: 8234, 246, 8385 has the following block data: [{count: 62, Slot: 0b, id: "minecraft:tnt"}, {count: 64, Slot: 1b, id: "minecraft:fire_charge"}]
+button: stone_button | primed TNT entity present: false | fireball present: true 
+[06:46:14] [Server thread/INFO]: 8234, 246, 8385 has the following block data: [{count: 64, Slot: 0b, id: "minecraft:tnt"}, {count: 63, Slot: 1b, id: "minecraft:fire_charge"}]
+button: stone_button | primed TNT entity present: false | fireball present: true 
+[06:46:21] [Server thread/INFO]: 8234, 246, 8385 has the following block data: [{count: 64, Slot: 0b, id: "minecraft:tnt"}, {count: 62, Slot: 1b, id: "minecraft:fire_charge"}]
 ```
