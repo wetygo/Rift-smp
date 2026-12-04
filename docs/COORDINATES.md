@@ -30,6 +30,22 @@ Wall top / rail y 104. NW corner rail `-2728 104 -616`.
 | Wildcards wing (+ Redstone Haven X 8262..8324, Z 8757..8782) | X 8232..8375, Z 8662..8789 |
 | Storage Nexus (6 floors) | X 8732..8923, Z 8642..8801 |
 
+## Sky Fleet, mail posts, lava windows, Full Dam (see docs/SKYFLEET.md)
+| what | coordinates |
+|---|---|
+| CARGO-1 HAULER (cargo) tower, bubble elevator (ground landing Y 77, bolt line Y 181, deck Y 252) | `8924 77 8300` |
+| CARGO-2 HAULER (cargo) tower, bubble elevator (ground landing Y 77, bolt line Y 181, deck Y 252) | `8924 77 8426` |
+| CARGO-3 HAULER (cargo) tower, bubble elevator (ground landing Y 77, bolt line Y 181, deck Y 252) | `8924 77 8540` |
+| CARGO-4 HAULER (cargo) tower, bubble elevator (ground landing Y 77, bolt line Y 181, deck Y 252) | `8930 77 8638` |
+| WARSHIP-1 LANCE (warship) tower, bubble elevator (ground landing Y 77, bolt line Y 181, deck Y 237) | `8214 77 8430` |
+| WARSHIP-2 BASTION (warship) tower, bubble elevator (ground landing Y 77, bolt line Y 181, deck Y 237) | `8216 77 8700` |
+| WARSHIP-3 TALON (warship) tower, bubble elevator (ground landing Y 77, bolt line Y 181, deck Y 237) | `8800 77 8628` |
+| WARSHIP-4 AEGIS (warship) tower, bubble elevator (ground landing Y 77, bolt line Y 181, deck Y 237) | `8470 77 8924` |
+| Cargo-in barrels (deck) | `X tower+4, Y deck+1, Z tower-2`, e.g. `8928 252 8298` |
+| Sorter A intake column the cargo bus feeds | `8752 77 8665` |
+| Mail posts (dispenser) | CARGO1 `8929 77 8301`, CARGO2 `8929 77 8427`, CARGO3 `8929 77 8541`, CARGO4 `8935 77 8639`, WARSHIP1 `8219 77 8431`, WARSHIP2 `8221 77 8701`, WARSHIP3 `8805 77 8629`, WARSHIP4 `8475 77 8925`, ARCHIVIST `8417 77 8475`, VEIL `8369 77 8600`, WILDCARDS `8385 77 8652`, UNSTABLES `8734 77 8459`, ABSTRACTERS `8742 77 8606`, CITADEL `8575 77 8570`, NEXUS `8722 77 8632`, SECURITY `8606 77 8830`, PLAZA `8575 77 8600` |
+| Full Dam pad | X 10304..10799, Z 9312..9679 (dam at X 10336, Z 9344), ground Y 76 |
+
 ## Vanguard Exchange (crew district, inside the HQ) - see docs/EXCHANGE.md
 Arrive `8441 77 8638`. Commons 8404..8438 x 8644..8666 (kitchen smoker `8436 77 8648`), Crew Quarters 8444..8479 x 8644..8666 (20 suites), Foundry 8446..8481 x 8678..8706 (4 lines, stand cells `8448/8454/8460/8466 77 8682`), Greenhouse 8416..8436 x 8678..8722.
 

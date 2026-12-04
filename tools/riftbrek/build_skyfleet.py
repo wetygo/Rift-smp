@@ -1,0 +1,437 @@
+"""SKY FLEET: 8 Airlander-10 docks (4 cargo + 4 warship); each has a mooring tower with a working dual bubble-column elevator
+(soul sand = UP, magma = DOWN, open warped fence-gate landings at ground, the Y180 bolt-line level and the dock deck), a glass gangway to the ship,
+and (cargo) a hopper chute from the deck down to the ground.
+
+Nothing is placed into furnished space: every dock is TWO extra regions of the master -
+  * a tower region over a clear lawn pad (auto-detected on the real HQ blocks), and
+  * an air-space region (y >= 234) holding the gangway and the ship, only where the HQ is empty at that height.
+World frame: ground top = world y 76 (a player stands at 77); local y = world y + 64; HQ-local x / z = world - 8192.
+Tower faces EAST: d = x - (tx-2) is the depth (0 back wall .. 4 front), l = z - (tz-2) the lateral index (0..4).
+  d=2: l=1 UP shaft (soul sand), l=3 DOWN shaft (magma).  Landings are open on d=3..4, l=1..3 at world y 77 / 181 / 237.
+"""
+import json, os
+import numpy as np
+from .world import World
+from . import build_common as C
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+GROUND = 76
+LAND_G, LAND_B = 77, 181                     # standing y of the ground landing and of the bolt-line deck (y180) landing
+YLO = 76
+HQ = 8192
+DECK_WARSHIP = 236                           # warships ride over the HQ interior (nothing built higher than y 229 under them)
+DECK_CARGO = 251                             # cargo ships hang over the Mega Building: roof deck y237, parapet y239 -> hull bottom y250 = 10 clear
+
+
+class Lv:
+    """vertical levels of one dock; the hull voxel y=0 sits at world deck-2 (gondola floor = deck floor)"""
+    def __init__(self, deck):
+        self.deck = deck; self.land = deck + 1; self.water_top = deck + 2; self.top = deck + 4
+        self.yhi = deck + 7; self.hull_y0 = deck - 2; self.hy0 = deck - 2; self.hy1 = deck - 2 + 36
+
+FRAME = "minecraft:polished_deepslate"
+TRIM = "minecraft:oxidized_copper"
+GLASS = "minecraft:tinted_glass"
+LAMP = "minecraft:sea_lantern"
+TILE = "minecraft:deepslate_tiles"
+AIR = "minecraft:air"
+WATER = "minecraft:water[level=0]"
+GATE = "minecraft:warped_fence_gate[facing=east,open=true,powered=false,in_wall=false]"
+
+CARGO_NAMES = ["CARGO-1 HAULER", "CARGO-2 HAULER", "CARGO-3 HAULER", "CARGO-4 HAULER"]
+WAR_NAMES = ["WARSHIP-1 LANCE", "WARSHIP-2 BASTION", "WARSHIP-3 TALON", "WARSHIP-4 AEGIS"]
+
+_HULL = None
+
+
+def hull():
+    global _HULL
+    if _HULL is None:
+        a = np.load(os.path.join(HERE, "airlander_vox.npz"))["arr"]
+        pal = json.load(open(os.path.join(HERE, "airlander_pal.json")))
+        _HULL = (a, [(n, dict(p)) for n, p in pal])
+    return _HULL
+
+
+# ------------------------------------------------------------------------------------------------------------------------------------
+# site detection on the HQ blocks
+# ------------------------------------------------------------------------------------------------------------------------------------
+def column_tops(arr, air_ids):
+    """arr (y,z,x) of palette ids -> highest non-air local y per column (-1 if none)"""
+    solid = ~np.isin(arr, list(air_ids))
+    top = solid.shape[0] - 1 - np.argmax(solid[::-1], axis=0)
+    return np.where(solid.any(axis=0), top, -1)
+
+
+def detect_sites(top, gt_local):
+    """top: (z,x) highest non-air local y of the HQ canvas (768x768).  A pad is 13x13 columns whose highest block is the ground layer (no tree,
+    lamp, bench or building); the ship footprint (55 x 92) must have nothing higher than world y 229 under it (spire included) and must not
+    touch another ship.  Returns the 8 sites (HQ-local tower centre + ship origin)."""
+    clear = (top <= gt_local)
+    S = np.pad((~clear).astype(np.int32).cumsum(0).cumsum(1), ((1, 0), (1, 0)))
+    n = top.shape[0]
+
+    def box_clear(x0, x1, z0, z1):
+        if x0 < 0 or z0 < 0 or x1 > n - 1 or z1 > n - 1:
+            return False
+        return S[z1 + 1, x1 + 1] - S[z0, x1 + 1] - S[z1 + 1, x0] + S[z0, x0] == 0
+
+    def hull_ok(tx, tz, limit):
+        hx0, hz0 = tx + 6, tz - 65
+        x0, x1, z0, z1 = hx0 + 4, hx0 + 58, hz0, hz0 + 91
+        x1c, z1c = min(x1, n - 1), min(z1, n - 1)
+        if x0 < 0 or z0 < 0 or z1 > n - 1:
+            return False
+        return bool((top[z0:z1c + 1, x0:x1c + 1] <= limit).all())
+
+    sites, used = [], []
+
+    def pick(role, name, tx_t, tz_t, xr, zr):
+        best = None
+        for tz in range(max(zr[0], 8), zr[1] + 1, 2):
+            for tx in range(xr[0], xr[1] + 1, 2):
+                if not box_clear(tx - 6, tx + 12, tz - 7, tz + 6) or not hull_ok(tx, tz, gt_local + ((239 if role == 'cargo' else 229) - GROUND)):
+                    continue
+                hx0, hz0 = tx + 6, tz - 65
+                hb = (hx0 + 4, hx0 + 58, hz0, hz0 + 91)
+                if any(not (hb[1] + 4 < u[0] or hb[0] - 4 > u[1] or hb[3] + 4 < u[2] or hb[2] - 4 > u[3]) for u in used):
+                    continue
+                d = (tx - tx_t) ** 2 + (tz - tz_t) ** 2
+                if best is None or d < best[0]:
+                    best = (d, tx, tz)
+        assert best, "no pad for " + name
+        _, tx, tz = best
+        hx0, hz0 = tx + 6, tz - 65
+        used.append((hx0 + 4, hx0 + 58, hz0, hz0 + 91))
+        sites.append(dict(role=role, name=name, tx=int(tx), tz=int(tz), hx0=int(hx0), hz0=int(hz0)))
+
+    for i, tz_t in enumerate((8300, 8420, 8540, 8660)):          # cargo: east perimeter, ships hang over the Mega Building's west roof edge
+        pick("cargo", CARGO_NAMES[i], 8925 - HQ, tz_t - HQ, (8896 - HQ, 8944 - HQ), (tz_t - HQ - 40, tz_t - HQ + 40))
+    pick("warship", WAR_NAMES[0], 8212 - HQ, 8430 - HQ, (8200 - HQ, 8240 - HQ), (8340 - HQ, 8520 - HQ))
+    pick("warship", WAR_NAMES[1], 8212 - HQ, 8700 - HQ, (8200 - HQ, 8240 - HQ), (8620 - HQ, 8800 - HQ))
+    pick("warship", WAR_NAMES[2], 8800 - HQ, 8560 - HQ, (8780 - HQ, 8850 - HQ), (8480 - HQ, 8640 - HQ))
+    pick("warship", WAR_NAMES[3], 8470 - HQ, 8925 - HQ, (8300 - HQ, 8640 - HQ), (8880 - HQ, 8933 - HQ))
+    return sites
+
+
+# ------------------------------------------------------------------------------------------------------------------------------------
+# tower region:  local x 0..10 = world tx-2..tx+8,  local z 0..5 = world tz-3..tz+2 (z0 = chute lane),  local y 0 = world 76
+# ------------------------------------------------------------------------------------------------------------------------------------
+TZ0 = 1                         # tower l=0 -> local z 1
+
+
+def build_tower(role, name, beam, lv, ground, post=None):
+    LAND_D, DECK_Y, WATER_TOP, TOP_Y = lv.land, lv.deck, lv.water_top, lv.top
+    W = World(11, lv.yhi - YLO + 1, 6)
+    wy = lambda y: y - YLO
+    zz = lambda l: l + TZ0
+    for xx in range(11):                                                         # ground layer (world 76): keep whatever the HQ has there
+        for zz_ in range(6):
+            W.set(xx, 0, zz_, ground(xx, zz_))
+    W.fill(0, 0, TZ0, 4, 0, TZ0 + 4, TILE)                                      # tower floor
+    for y in range(YLO + 1, TOP_Y + 1):
+        ly = wy(y)
+        for d in range(5):
+            for l in range(5):
+                if d in (0, 4) and l in (0, 4):
+                    b = TRIM if y % 8 == 0 else FRAME
+                elif d == 0 or l in (0, 4):
+                    b = LAMP if y % 12 == 0 else GLASS
+                elif d == 1:
+                    b = FRAME if l == 2 else (LAMP if y % 12 == 6 else GLASS)
+                elif d == 2:
+                    b = FRAME if l == 2 else WATER
+                elif d == 3:
+                    b = FRAME if l in (1, 3) else (AIR if l == 2 else GLASS)
+                else:
+                    b = GLASS
+                W.set(d, ly, zz(l), b)
+    for yl in (LAND_G, LAND_B, LAND_D):                                         # landings: open front d=3..4, l=1..3, floor under it, gates at the shafts
+        for d in (3, 4):
+            for l in (1, 2, 3):
+                W.set(d, wy(yl - 1), zz(l), TILE)
+                W.set(d, wy(yl), zz(l), AIR); W.set(d, wy(yl + 1), zz(l), AIR)
+        for l in (1, 3):
+            W.set(3, wy(yl), zz(l), GATE)
+        for l in (0, 4):
+            W.set(4, wy(yl), zz(l), FRAME); W.set(4, wy(yl + 1), zz(l), FRAME)
+        W.fill(4, wy(yl + 2), zz(1), 4, wy(yl + 2), zz(3), TRIM)
+    # shafts
+    W.set(2, wy(GROUND), zz(1), "minecraft:soul_sand"); W.set(2, wy(GROUND), zz(3), "minecraft:magma_block")
+    # a bubble column only forms from a scheduled tick (soul sand / magma notice the water above them); a freshly exported chunk has none, so the
+    # column blocks themselves are saved: drag=false pushes UP, drag=true drags DOWN
+    for y in range(LAND_G, WATER_TOP + 1):
+        W.set(2, wy(y), zz(1), "minecraft:bubble_column[drag=false]"); W.set(2, wy(y), zz(3), "minecraft:bubble_column[drag=true]")
+    for y in range(WATER_TOP + 1, TOP_Y):
+        W.set(2, wy(y), zz(1), AIR); W.set(2, wy(y), zz(3), AIR)
+    # cap, beacon marker (the beam takes the colour of the glass on top)
+    W.fill(0, wy(TOP_Y), TZ0, 4, wy(TOP_Y), TZ0 + 4, TILE)
+    W.fill(1, wy(TOP_Y), zz(1), 3, wy(TOP_Y), zz(3), "minecraft:iron_block")
+    W.set(2, wy(TOP_Y + 1), zz(2), "minecraft:beacon")
+    W.set(2, wy(TOP_Y + 2), zz(2), "minecraft:%s_stained_glass" % beam)
+    # ground apron in front of the entrance
+    W.fill(5, 0, zz(1), 7, 0, zz(3), TILE); W.set(7, 0, zz(2), LAMP)
+    # bolt-line level: enclosed balcony 4 long
+    for dx in range(5, 9):
+        for l in (1, 2, 3):
+            W.set(dx, wy(LAND_B - 1), zz(l), TILE); W.set(dx, wy(LAND_B + 2), zz(l), GLASS)
+        for l in (0, 4):
+            for y in (LAND_B, LAND_B + 1):
+                W.set(dx, wy(y), zz(l), GLASS)
+            W.set(dx, wy(LAND_B - 1), zz(l), FRAME)
+    for l in range(5):
+        for y in (LAND_B, LAND_B + 1):
+            W.set(9, wy(y), zz(l), GLASS)
+    # deck apron toward the gangway: floor y236, glass sides y237-238, roof y239 (same section as the gangway)
+    for dx in range(5, 11):
+        for l in (1, 2, 3):
+            W.set(dx, wy(DECK_Y), zz(l), TILE); W.set(dx, wy(DECK_Y + 3), zz(l), GLASS)
+            W.set(dx, wy(DECK_Y + 1), zz(l), AIR); W.set(dx, wy(DECK_Y + 2), zz(l), AIR)
+        for l in (0, 4):
+            W.set(dx, wy(DECK_Y), zz(l), FRAME); W.set(dx, wy(DECK_Y + 3), zz(l), FRAME)
+            W.set(dx, wy(DECK_Y + 1), zz(l), GLASS); W.set(dx, wy(DECK_Y + 2), zz(l), GLASS)
+        if dx % 4 == 1:
+            W.set(dx, wy(DECK_Y + 3), zz(2), LAMP)
+    # signs on the front: ground and deck
+    for y in (LAND_G + 1, LAND_D):
+        C.sign(W, 5, wy(y), zz(0), ["SKY DOCK", name, "bubble elevator", "UP: right shaft"], wall="east", wood="warped", color="yellow")
+    if post:                                                                   # BAT mail post on the ground apron (data-pack router, see mail/post_<code>)
+        px, pz = 7, zz(3)
+        C.cmdblock(W, px, 0, pz, "function riftbrek:mail/post_%s" % post.lower(), "repeating")
+        W.set(px, 1, pz, "minecraft:dispenser[facing=south,triggered=false]"); W.tile(px, 1, pz, dict(id="minecraft:dispenser", Items=[]))
+        W.set(px, 2, pz, "minecraft:polished_blackstone_bricks"); W.set(px, 3, pz, LAMP)
+        C.sign(W, px, 2, pz + 1, ["MAIL POST", post, "book title =", "destination code"], wall="south", wood="warped", color="yellow")
+    # cargo chute lane (local z 0 = world tz-3): hopper column from the deck to the ground, loaded from a barrel in the deck apron wall
+    if role == "cargo":
+        cx = 6
+        W.set(cx, wy(LAND_D), zz(0), "minecraft:barrel[facing=up,open=false]")       # CARGO IN barrel in the wall (reachable from the apron)
+        W.tile(cx, wy(LAND_D), zz(0), dict(id="minecraft:barrel", Items=[]))
+        W.set(cx, wy(DECK_Y), zz(0), "minecraft:hopper[facing=north,enabled=true]")  # barrel above -> hopper -> chute lane
+        W.tile(cx, wy(DECK_Y), zz(0), dict(id="minecraft:hopper", Items=[]))
+        for y in range(DECK_Y, GROUND - 1, -1):
+            W.set(cx, wy(y), 0, "minecraft:hopper[facing=down,enabled=true]")
+            W.tile(cx, wy(y), 0, dict(id="minecraft:hopper", Items=[]))
+    ensure_block_entities(W)
+    return W
+
+
+# ------------------------------------------------------------------------------------------------------------------------------------
+# ship region.  local x 0 = world tx+9, local y 0 = world 234, local z 0 = hz0.  hull voxel x -> local x-3 (hx0 = tx+6)
+# ------------------------------------------------------------------------------------------------------------------------------------
+SKIP = {"minecraft:repeating_command_block", "minecraft:command_block", "minecraft:chain_command_block"}
+
+
+def _st(n, p):
+    return n if not p else n + "[" + ",".join("%s=%s" % kv for kv in sorted(p.items())) + "]"
+
+
+def build_ship(role, name, lv):
+    a, pal = hull()
+    sy, sz, sx = a.shape
+    W = World(56, lv.hy1 - lv.hy0 + 1, 95)
+    LX = lambda i: i - 3
+    zc = 65
+    cargo = role == "cargo"
+    for y, z, x in zip(*np.nonzero(a)):
+        n, p = pal[a[y, z, x]]
+        if n in SKIP or n.endswith("banner"):
+            continue
+        short = n.split(":")[1]
+        if cargo and short == "white_concrete" and z % 14 in (0, 1):
+            n = "minecraft:yellow_concrete"
+        if not cargo:
+            if short == "white_concrete" and z % 12 in (0, 1):
+                n = "minecraft:obsidian"
+            elif short.startswith("smooth_quartz"):
+                n = "minecraft:" + short.replace("smooth_quartz", "dark_prismarine")
+        W.set(LX(x), y, z, _st(n, p))
+    # --- gangway: local x 0..13 (world tx+9..tx+22), floor y2 (=236), clear 2, glass walls z 63/67, roof y5
+    for lx in range(0, 15):
+        for z in range(zc - 2, zc + 3):
+            if abs(z - zc) <= 1:
+                W.set(lx, 2, z, TILE); W.set(lx, 3, z, AIR); W.set(lx, 4, z, AIR); W.set(lx, 5, z, GLASS)
+            else:
+                W.set(lx, 2, z, FRAME); W.set(lx, 3, z, GLASS); W.set(lx, 4, z, GLASS); W.set(lx, 5, z, FRAME)
+        if lx % 4 == 1:
+            W.set(lx, 5, zc, LAMP)
+    # --- boarding tunnel through the hull belly to the gondola door: hull x 17..28 -> local 14..25, door in the gondola glass at hull x 29 -> local 26
+    for lx in range(14, 26):
+        for z in range(zc - 2, zc + 3):
+            if abs(z - zc) <= 1:
+                W.set(lx, 2, z, TILE); W.set(lx, 3, z, AIR); W.set(lx, 4, z, AIR)
+                if W.get(lx, 5, z) == AIR:
+                    W.set(lx, 5, z, GLASS)
+            else:
+                W.set(lx, 2, z, FRAME)
+                for y in (3, 4):
+                    W.set(lx, y, z, GLASS)
+                W.set(lx, 5, z, GLASS if W.get(lx, 5, z) == AIR else W.get(lx, 5, z))
+    W.set(26, 3, zc, AIR); W.set(26, 4, zc, AIR)
+    # --- role extras
+    if cargo:
+        for (cx, cz) in ((26, 36), (26, 52), (36, 36), (36, 52)):               # freight pods under the keel flanks
+            for dx in range(3):
+                for dz in range(3):
+                    for dy in range(1, 4):
+                        lx, z = LX(cx + dx), cz + dz
+                        if W.get(lx, dy, z) == AIR:
+                            W.set(lx, dy, z, "minecraft:waxed_copper_block" if dy < 3 else "minecraft:barrel[facing=up,open=false]")
+        for (nx, ny, nz) in ((LX(16), 9, 40), (LX(46), 9, 40), (LX(31), 12, 6), (LX(31), 12, 88)):       # amber nav lights
+            W.set(nx, ny, nz, "minecraft:shroomlight")
+    else:
+        # broadsides: dispenser rows on both flanks of the envelope, TNT + fire charges, a button on top of each
+        solid = (W.a != 0)
+        for yrow in (12, 15):
+            for z in range(14, 80, 6):
+                xs = np.nonzero(solid[yrow, z, :])[0]
+                if len(xs) == 0:
+                    continue
+                for (x, face) in ((int(xs.min()) - 1, "west"), (int(xs.max()) + 1, "east")):
+                    if 0 <= x < W.sx and W.a[yrow, z, x] == 0:
+                        W.set(x, yrow, z, "minecraft:dispenser[facing=%s,triggered=false]" % face)
+                        W.tile(x, yrow, z, dict(id="minecraft:dispenser", Items=[dict(Slot=C.Byte(0), id="minecraft:tnt", count=64),
+                                                                             dict(Slot=C.Byte(1), id="minecraft:fire_charge", count=64)]))
+                        if W.a[yrow + 1, z, x] == 0:
+                            W.set(x, yrow + 1, z, "minecraft:stone_button[face=floor,facing=north,powered=false]")
+    ensure_block_entities(W)
+    return W
+
+
+BE_IDS = {"furnace", "smoker", "blast_furnace", "hopper", "barrel", "dispenser", "dropper", "chest", "shulker_box"}
+
+
+def ensure_block_entities(W):
+    """a hopper / furnace / barrel / dispenser saved without a block entity gets no ticker when its chunk loads"""
+    ids = {i: n.split(":")[1] for i, (n, p) in enumerate(W.palette) if n.split(":")[1] in BE_IDS}
+    for i, bid in ids.items():
+        for (y, z, x) in zip(*np.nonzero(W.a == i)):
+            if (int(x), int(y), int(z)) not in W.tile_pos:
+                W.tile(int(x), int(y), int(z), dict(id="minecraft:" + bid, Items=[]))
+
+
+def regions(top, gt_local, groundfn):
+    """returns (sites, [(name, World, (x, y, z) HQ-local position)])"""
+    sites = detect_sites(top, gt_local)
+    out = []
+    for i, s in enumerate(sites):
+        beam = "yellow" if s["role"] == "cargo" else ("red" if i % 2 == 0 else "purple")
+        lv = Lv(DECK_CARGO if s["role"] == "cargo" else DECK_WARSHIP)
+        gf = (lambda s_: (lambda xx, zz: groundfn(s_["tx"] - 2 + xx + HQ, s_["tz"] - 3 + zz + HQ)))(s)
+        code = ("CARGO%d" % (i + 1)) if s["role"] == "cargo" else ("WARSHIP%d" % (i - 3))
+        T = build_tower(s["role"], s["name"], beam, lv, gf, post=code)
+        px_, pz_ = s["tx"] - 2 + 7 + HQ, s["tz"] - 3 + 4 + HQ
+        s["post"] = dict(code=code, disp=[px_, GROUND + 1, pz_], cb=[px_, GROUND, pz_])
+        out.append(("Sky Dock %d tower - %s" % (i + 1, s["name"]), T, (s["tx"] - 2, YLO + 64, s["tz"] - 3)))
+        Sh = build_ship(s["role"], s["name"], lv)
+        out.append(("Sky Dock %d ship - %s" % (i + 1, s["name"]), Sh, (s["tx"] + 9, lv.hy0 + 64, s["hz0"])))
+        s["deck_y"] = lv.deck; s["land_y"] = lv.land
+        s["tower_box_world"] = [s["tx"] - 2 + HQ, YLO, s["tz"] - 3 + HQ, s["tx"] + 8 + HQ, lv.yhi, s["tz"] + 2 + HQ]
+        s["ship_box_world"] = [s["tx"] + 9 + HQ, lv.hy0, s["hz0"] + HQ, s["tx"] + 9 + 55 + HQ, lv.hy1, s["hz0"] + 94 + HQ]
+        s["beam"] = beam
+    return sites, out
+
+
+# ------------------------------------------------------------------------------------------------------------------------------------
+# CARGO BUS: from the bottom of every cargo chute, a hopper line through the 4-block STONE band under the lawn (world y 72..75) to the side of
+# the existing Sorter-A intake column (x 8752, z 8665).  Only natural stone cells are replaced, so nothing built is touched.
+# ------------------------------------------------------------------------------------------------------------------------------------
+SINK = (8752, 8665)                  # existing Sorter-A intake hopper column (world x, z); hoppers at every y from 39 to 77
+BUS_Y = (72, 75)
+DIRS = {"east": (1, 0), "west": (-1, 0), "south": (0, 1), "north": (0, -1)}
+
+
+CROSSABLE = {"minecraft:air", "minecraft:deepslate", "minecraft:deepslate_bricks", "minecraft:blackstone", "minecraft:polished_blackstone", "minecraft:cave_air"}
+
+
+def plan_bus(blk, origin, sources):
+    """blk: (y,z,x) array of block names (strings) covering the box; origin = world (x, y, z) of blk[0,0,0]; sources = chute foot (x, z) at y 75.
+    Cheapest route (Dijkstra): natural stone cells cost 1; the top row (y 75) of a highway tunnel or wall may be crossed at cost 4 per cell.
+    returns dict {(x, y, z): facing}"""
+    import heapq
+    ox, oy, oz = origin
+    Y, Z, X = blk.shape
+
+    def cost(x, y, z):
+        i, j, k = y - oy, z - oz, x - ox
+        if not (0 <= i < Y and 0 <= j < Z and 0 <= k < X) or not (BUS_Y[0] <= y <= BUS_Y[1]):
+            return None
+        n = blk[i, j, k]
+        if n == "minecraft:stone":
+            return 1
+        if y == 75 and n in CROSSABLE:
+            return 4
+        return None
+
+    def is_sink_side(x, y, z):
+        return BUS_Y[0] <= y <= BUS_Y[1] and any((x + dx, z + dz) == SINK for (dx, dz) in DIRS.values())
+
+    bus = {}
+    for (sx, sz) in sorted(sources, key=lambda s_: -(abs(s_[0] - SINK[0]) + abs(s_[1] - SINK[1]))):
+        start = (sx, 75, sz)
+        assert cost(*start) is not None, "chute foot is not buildable: %s" % (start,)
+        dist = {start: 0}; prev = {start: None}
+        pq = [(0, start)]; goal = join = None
+        while pq:
+            d, c = heapq.heappop(pq)
+            if d > dist.get(c, 1e9):
+                continue
+            x, y, z = c
+            if is_sink_side(x, y, z):
+                goal = c; break
+            for f, (dx, dz) in DIRS.items():                    # join an existing line from its side or back (never head-on)
+                n = (x + dx, y, z + dz)
+                if n in bus and c != start and (-DIRS[bus[n]][0], -DIRS[bus[n]][1]) != (dx, dz) and bus[n] != "down":
+                    goal, join = c, n; break
+            if goal:
+                break
+            for n in [(x + dx, y, z + dz) for (dx, dz) in DIRS.values()] + [(x, y - 1, z)]:
+                if n in bus:
+                    continue
+                w = cost(*n)
+                if w is None:
+                    continue
+                nd = d + w
+                if nd < dist.get(n, 1e9):
+                    dist[n] = nd; prev[n] = c; heapq.heappush(pq, (nd, n))
+        assert goal, "no route for chute at %s" % ((sx, sz),)
+        chain = []; c = goal
+        while c is not None:
+            chain.append(c); c = prev[c]
+        chain.reverse()
+        for i, c in enumerate(chain):
+            if i + 1 < len(chain):
+                n = chain[i + 1]
+                f = "down" if n[1] < c[1] else [k for k, (dx, dz) in DIRS.items() if (c[0] + dx, c[2] + dz) == (n[0], n[2])][0]
+            elif join is not None:
+                f = [k for k, (dx, dz) in DIRS.items() if (c[0] + dx, c[2] + dz) == (join[0], join[2])][0]
+            else:
+                f = [k for k, (dx, dz) in DIRS.items() if (c[0] + dx, c[2] + dz) == SINK][0]
+            bus[c] = f
+    return bus
+
+
+def bus_region(arr, pal, hq_tiles, sites):
+    """arr (y,z,x) / pal: the decoded HQ region (local y).  Returns (World, HQ-local position, bus dict, chute feet) - a 4-layer copy of the HQ blocks
+    with the hopper line written over natural stone only."""
+    srcs = [(s["tx"] + HQ + 4, s["tz"] + HQ - 3) for s in sites if s["role"] == "cargo"]
+    x0 = SINK[0] - 1; x1 = max(x for x, z in srcs) + 1
+    z0 = min(z for x, z in srcs) - 1; z1 = max(SINK[1], max(z for x, z in srcs)) + 1
+    ly = lambda y: y + 64
+    sub = arr[ly(71):ly(75) + 1, z0 - HQ:z1 - HQ + 1, x0 - HQ:x1 - HQ + 1]
+    names = np.array([n for n, p in pal])[sub]
+    bus = plan_bus(names, (x0, 71, z0), srcs)
+    W = World(x1 - x0 + 1, 4, z1 - z0 + 1)
+    layer = sub[1:]                                                   # y 72..75
+    remap = np.zeros(len(pal), np.uint16)
+    for i, (n, p) in enumerate(pal):
+        remap[i] = 0 if n == "minecraft:air" else W.B(_st(n, p))
+    W.a[:] = remap[layer]
+    for (x, y, z), f in bus.items():
+        W.set(x - x0, y - 72, z - z0, "minecraft:hopper[facing=%s,enabled=true]" % f)
+        W.tile(x - x0, y - 72, z - z0, dict(id="minecraft:hopper", Items=[]))
+    for t in hq_tiles:
+        wy_ = t["y"] - 64
+        if 72 <= wy_ <= 75 and x0 <= t["x"] + HQ <= x1 and z0 <= t["z"] + HQ <= z1 and (t["x"] + HQ - x0, wy_ - 72, t["z"] + HQ - z0) not in W.tile_pos:
+            d = dict(t); d["x"] = t["x"] + HQ - x0; d["y"] = wy_ - 72; d["z"] = t["z"] + HQ - z0
+            W.tile(d["x"], d["y"], d["z"], d)
+    return W, (x0 - HQ, 72 + 64, z0 - HQ), bus, srcs

@@ -33,5 +33,19 @@
   "z0": 652,
   "x1": 415,
   "z1": 712
+ },
+ {
+  "name": "sky dock cargo bus (north half)",
+  "x0": 556,
+  "z0": 90,
+  "x1": 750,
+  "z1": 285
+ },
+ {
+  "name": "sky dock cargo bus (south half)",
+  "x0": 556,
+  "z0": 286,
+  "x1": 750,
+  "z1": 478
  }
 ]

@@ -1,0 +1,11 @@
+PASS lava window Archivist #1: first button press fills the channel with lava  button=polished_blackstone_button before=false top=true bottom=true 
+PASS lava window Archivist #1: second press picks the lava up again  top=false bottom=false 
+PASS lava window Veil #2: first button press fills the channel with lava  button=polished_blackstone_button before=false top=true bottom=true 
+PASS lava window Veil #2: second press picks the lava up again  top=false bottom=false 
+PASS lava window Royal Citadel #3: first button press fills the channel with lava  button=polished_blackstone_button before=false top=true bottom=true 
+PASS lava window Royal Citadel #3: second press picks the lava up again  top=false bottom=false 
+PASS lava window Royal Citadel #5: first button press fills the channel with lava  button=polished_blackstone_button before=false top=true bottom=true 
+PASS lava window Royal Citadel #5: second press picks the lava up again  top=false bottom=false 
+PASS lava window Royal Citadel #6: first button press fills the channel with lava  button=polished_blackstone_button before=false top=true bottom=true 
+PASS lava window Royal Citadel #6: second press picks the lava up again  top=false bottom=false 
+SUMMARY 10/10

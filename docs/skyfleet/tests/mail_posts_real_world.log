@@ -1,0 +1,9 @@
+PASS book titled "VEIL" in ARCHIVIST mailbox -> arrived in VEIL mailbox: True
+PASS book titled "WARSHIP2" in CARGO3 mailbox -> arrived in WARSHIP2 mailbox: True
+PASS book titled "CITADEL" in SECURITY mailbox -> arrived in CITADEL mailbox: True
+PASS book titled "PLAZA" in NEXUS mailbox -> arrived in PLAZA mailbox: True
+PASS book titled "CARGO1" in WARSHIP4 mailbox -> arrived in CARGO1 mailbox: True
+PASS book titled "ABSTRACTERS" in UNSTABLES mailbox -> arrived in ABSTRACTERS mailbox: True
+PASS book titled "ARCHIVIST" in WILDCARDS mailbox -> arrived in ARCHIVIST mailbox: True
+PASS unknown code "NOSUCH" stays in the PLAZA mailbox: True
+SUMMARY 8/8

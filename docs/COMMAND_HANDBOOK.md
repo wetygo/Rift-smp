@@ -278,257 +278,430 @@ Macro functions take a compound argument. Use exact Minecraft names; the player 
 - C156. `riftbrek:launch/go`
 - C157. `riftbrek:launch/no_elytra`
 - C158. `riftbrek:launch/pad`
-- C159. `riftbrek:mail/move`
-- C160. `riftbrek:mail/room_1`
-- C161. `riftbrek:mail/room_10`
-- C162. `riftbrek:mail/room_10_slot_0`
-- C163. `riftbrek:mail/room_10_slot_1`
-- C164. `riftbrek:mail/room_10_slot_2`
-- C165. `riftbrek:mail/room_10_slot_3`
-- C166. `riftbrek:mail/room_10_slot_4`
-- C167. `riftbrek:mail/room_10_slot_5`
-- C168. `riftbrek:mail/room_10_slot_6`
-- C169. `riftbrek:mail/room_10_slot_7`
-- C170. `riftbrek:mail/room_10_slot_8`
-- C171. `riftbrek:mail/room_11`
-- C172. `riftbrek:mail/room_11_slot_0`
-- C173. `riftbrek:mail/room_11_slot_1`
-- C174. `riftbrek:mail/room_11_slot_2`
-- C175. `riftbrek:mail/room_11_slot_3`
-- C176. `riftbrek:mail/room_11_slot_4`
-- C177. `riftbrek:mail/room_11_slot_5`
-- C178. `riftbrek:mail/room_11_slot_6`
-- C179. `riftbrek:mail/room_11_slot_7`
-- C180. `riftbrek:mail/room_11_slot_8`
-- C181. `riftbrek:mail/room_12`
-- C182. `riftbrek:mail/room_12_slot_0`
-- C183. `riftbrek:mail/room_12_slot_1`
-- C184. `riftbrek:mail/room_12_slot_2`
-- C185. `riftbrek:mail/room_12_slot_3`
-- C186. `riftbrek:mail/room_12_slot_4`
-- C187. `riftbrek:mail/room_12_slot_5`
-- C188. `riftbrek:mail/room_12_slot_6`
-- C189. `riftbrek:mail/room_12_slot_7`
-- C190. `riftbrek:mail/room_12_slot_8`
-- C191. `riftbrek:mail/room_13`
-- C192. `riftbrek:mail/room_13_slot_0`
-- C193. `riftbrek:mail/room_13_slot_1`
-- C194. `riftbrek:mail/room_13_slot_2`
-- C195. `riftbrek:mail/room_13_slot_3`
-- C196. `riftbrek:mail/room_13_slot_4`
-- C197. `riftbrek:mail/room_13_slot_5`
-- C198. `riftbrek:mail/room_13_slot_6`
-- C199. `riftbrek:mail/room_13_slot_7`
-- C200. `riftbrek:mail/room_13_slot_8`
-- C201. `riftbrek:mail/room_14`
-- C202. `riftbrek:mail/room_14_slot_0`
-- C203. `riftbrek:mail/room_14_slot_1`
-- C204. `riftbrek:mail/room_14_slot_2`
-- C205. `riftbrek:mail/room_14_slot_3`
-- C206. `riftbrek:mail/room_14_slot_4`
-- C207. `riftbrek:mail/room_14_slot_5`
-- C208. `riftbrek:mail/room_14_slot_6`
-- C209. `riftbrek:mail/room_14_slot_7`
-- C210. `riftbrek:mail/room_14_slot_8`
-- C211. `riftbrek:mail/room_15`
-- C212. `riftbrek:mail/room_15_slot_0`
-- C213. `riftbrek:mail/room_15_slot_1`
-- C214. `riftbrek:mail/room_15_slot_2`
-- C215. `riftbrek:mail/room_15_slot_3`
-- C216. `riftbrek:mail/room_15_slot_4`
-- C217. `riftbrek:mail/room_15_slot_5`
-- C218. `riftbrek:mail/room_15_slot_6`
-- C219. `riftbrek:mail/room_15_slot_7`
-- C220. `riftbrek:mail/room_15_slot_8`
-- C221. `riftbrek:mail/room_16`
-- C222. `riftbrek:mail/room_16_slot_0`
-- C223. `riftbrek:mail/room_16_slot_1`
-- C224. `riftbrek:mail/room_16_slot_2`
-- C225. `riftbrek:mail/room_16_slot_3`
-- C226. `riftbrek:mail/room_16_slot_4`
-- C227. `riftbrek:mail/room_16_slot_5`
-- C228. `riftbrek:mail/room_16_slot_6`
-- C229. `riftbrek:mail/room_16_slot_7`
-- C230. `riftbrek:mail/room_16_slot_8`
-- C231. `riftbrek:mail/room_17`
-- C232. `riftbrek:mail/room_17_slot_0`
-- C233. `riftbrek:mail/room_17_slot_1`
-- C234. `riftbrek:mail/room_17_slot_2`
-- C235. `riftbrek:mail/room_17_slot_3`
-- C236. `riftbrek:mail/room_17_slot_4`
-- C237. `riftbrek:mail/room_17_slot_5`
-- C238. `riftbrek:mail/room_17_slot_6`
-- C239. `riftbrek:mail/room_17_slot_7`
-- C240. `riftbrek:mail/room_17_slot_8`
-- C241. `riftbrek:mail/room_18`
-- C242. `riftbrek:mail/room_18_slot_0`
-- C243. `riftbrek:mail/room_18_slot_1`
-- C244. `riftbrek:mail/room_18_slot_2`
-- C245. `riftbrek:mail/room_18_slot_3`
-- C246. `riftbrek:mail/room_18_slot_4`
-- C247. `riftbrek:mail/room_18_slot_5`
-- C248. `riftbrek:mail/room_18_slot_6`
-- C249. `riftbrek:mail/room_18_slot_7`
-- C250. `riftbrek:mail/room_18_slot_8`
-- C251. `riftbrek:mail/room_19`
-- C252. `riftbrek:mail/room_19_slot_0`
-- C253. `riftbrek:mail/room_19_slot_1`
-- C254. `riftbrek:mail/room_19_slot_2`
-- C255. `riftbrek:mail/room_19_slot_3`
-- C256. `riftbrek:mail/room_19_slot_4`
-- C257. `riftbrek:mail/room_19_slot_5`
-- C258. `riftbrek:mail/room_19_slot_6`
-- C259. `riftbrek:mail/room_19_slot_7`
-- C260. `riftbrek:mail/room_19_slot_8`
-- C261. `riftbrek:mail/room_1_slot_0`
-- C262. `riftbrek:mail/room_1_slot_1`
-- C263. `riftbrek:mail/room_1_slot_2`
-- C264. `riftbrek:mail/room_1_slot_3`
-- C265. `riftbrek:mail/room_1_slot_4`
-- C266. `riftbrek:mail/room_1_slot_5`
-- C267. `riftbrek:mail/room_1_slot_6`
-- C268. `riftbrek:mail/room_1_slot_7`
-- C269. `riftbrek:mail/room_1_slot_8`
-- C270. `riftbrek:mail/room_2`
-- C271. `riftbrek:mail/room_20`
-- C272. `riftbrek:mail/room_20_slot_0`
-- C273. `riftbrek:mail/room_20_slot_1`
-- C274. `riftbrek:mail/room_20_slot_2`
-- C275. `riftbrek:mail/room_20_slot_3`
-- C276. `riftbrek:mail/room_20_slot_4`
-- C277. `riftbrek:mail/room_20_slot_5`
-- C278. `riftbrek:mail/room_20_slot_6`
-- C279. `riftbrek:mail/room_20_slot_7`
-- C280. `riftbrek:mail/room_20_slot_8`
-- C281. `riftbrek:mail/room_21`
-- C282. `riftbrek:mail/room_21_slot_0`
-- C283. `riftbrek:mail/room_21_slot_1`
-- C284. `riftbrek:mail/room_21_slot_2`
-- C285. `riftbrek:mail/room_21_slot_3`
-- C286. `riftbrek:mail/room_21_slot_4`
-- C287. `riftbrek:mail/room_21_slot_5`
-- C288. `riftbrek:mail/room_21_slot_6`
-- C289. `riftbrek:mail/room_21_slot_7`
-- C290. `riftbrek:mail/room_21_slot_8`
-- C291. `riftbrek:mail/room_22`
-- C292. `riftbrek:mail/room_22_slot_0`
-- C293. `riftbrek:mail/room_22_slot_1`
-- C294. `riftbrek:mail/room_22_slot_2`
-- C295. `riftbrek:mail/room_22_slot_3`
-- C296. `riftbrek:mail/room_22_slot_4`
-- C297. `riftbrek:mail/room_22_slot_5`
-- C298. `riftbrek:mail/room_22_slot_6`
-- C299. `riftbrek:mail/room_22_slot_7`
-- C300. `riftbrek:mail/room_22_slot_8`
-- C301. `riftbrek:mail/room_2_slot_0`
-- C302. `riftbrek:mail/room_2_slot_1`
-- C303. `riftbrek:mail/room_2_slot_2`
-- C304. `riftbrek:mail/room_2_slot_3`
-- C305. `riftbrek:mail/room_2_slot_4`
-- C306. `riftbrek:mail/room_2_slot_5`
-- C307. `riftbrek:mail/room_2_slot_6`
-- C308. `riftbrek:mail/room_2_slot_7`
-- C309. `riftbrek:mail/room_2_slot_8`
-- C310. `riftbrek:mail/room_3`
-- C311. `riftbrek:mail/room_3_slot_0`
-- C312. `riftbrek:mail/room_3_slot_1`
-- C313. `riftbrek:mail/room_3_slot_2`
-- C314. `riftbrek:mail/room_3_slot_3`
-- C315. `riftbrek:mail/room_3_slot_4`
-- C316. `riftbrek:mail/room_3_slot_5`
-- C317. `riftbrek:mail/room_3_slot_6`
-- C318. `riftbrek:mail/room_3_slot_7`
-- C319. `riftbrek:mail/room_3_slot_8`
-- C320. `riftbrek:mail/room_4`
-- C321. `riftbrek:mail/room_4_slot_0`
-- C322. `riftbrek:mail/room_4_slot_1`
-- C323. `riftbrek:mail/room_4_slot_2`
-- C324. `riftbrek:mail/room_4_slot_3`
-- C325. `riftbrek:mail/room_4_slot_4`
-- C326. `riftbrek:mail/room_4_slot_5`
-- C327. `riftbrek:mail/room_4_slot_6`
-- C328. `riftbrek:mail/room_4_slot_7`
-- C329. `riftbrek:mail/room_4_slot_8`
-- C330. `riftbrek:mail/room_5`
-- C331. `riftbrek:mail/room_5_slot_0`
-- C332. `riftbrek:mail/room_5_slot_1`
-- C333. `riftbrek:mail/room_5_slot_2`
-- C334. `riftbrek:mail/room_5_slot_3`
-- C335. `riftbrek:mail/room_5_slot_4`
-- C336. `riftbrek:mail/room_5_slot_5`
-- C337. `riftbrek:mail/room_5_slot_6`
-- C338. `riftbrek:mail/room_5_slot_7`
-- C339. `riftbrek:mail/room_5_slot_8`
-- C340. `riftbrek:mail/room_6`
-- C341. `riftbrek:mail/room_6_slot_0`
-- C342. `riftbrek:mail/room_6_slot_1`
-- C343. `riftbrek:mail/room_6_slot_2`
-- C344. `riftbrek:mail/room_6_slot_3`
-- C345. `riftbrek:mail/room_6_slot_4`
-- C346. `riftbrek:mail/room_6_slot_5`
-- C347. `riftbrek:mail/room_6_slot_6`
-- C348. `riftbrek:mail/room_6_slot_7`
-- C349. `riftbrek:mail/room_6_slot_8`
-- C350. `riftbrek:mail/room_7`
-- C351. `riftbrek:mail/room_7_slot_0`
-- C352. `riftbrek:mail/room_7_slot_1`
-- C353. `riftbrek:mail/room_7_slot_2`
-- C354. `riftbrek:mail/room_7_slot_3`
-- C355. `riftbrek:mail/room_7_slot_4`
-- C356. `riftbrek:mail/room_7_slot_5`
-- C357. `riftbrek:mail/room_7_slot_6`
-- C358. `riftbrek:mail/room_7_slot_7`
-- C359. `riftbrek:mail/room_7_slot_8`
-- C360. `riftbrek:mail/room_8`
-- C361. `riftbrek:mail/room_8_slot_0`
-- C362. `riftbrek:mail/room_8_slot_1`
-- C363. `riftbrek:mail/room_8_slot_2`
-- C364. `riftbrek:mail/room_8_slot_3`
-- C365. `riftbrek:mail/room_8_slot_4`
-- C366. `riftbrek:mail/room_8_slot_5`
-- C367. `riftbrek:mail/room_8_slot_6`
-- C368. `riftbrek:mail/room_8_slot_7`
-- C369. `riftbrek:mail/room_8_slot_8`
-- C370. `riftbrek:mail/room_9`
-- C371. `riftbrek:mail/room_9_slot_0`
-- C372. `riftbrek:mail/room_9_slot_1`
-- C373. `riftbrek:mail/room_9_slot_2`
-- C374. `riftbrek:mail/room_9_slot_3`
-- C375. `riftbrek:mail/room_9_slot_4`
-- C376. `riftbrek:mail/room_9_slot_5`
-- C377. `riftbrek:mail/room_9_slot_6`
-- C378. `riftbrek:mail/room_9_slot_7`
-- C379. `riftbrek:mail/room_9_slot_8`
-- C380. `riftbrek:privacy/room_1`
-- C381. `riftbrek:privacy/room_10`
-- C382. `riftbrek:privacy/room_11`
-- C383. `riftbrek:privacy/room_12`
-- C384. `riftbrek:privacy/room_13`
-- C385. `riftbrek:privacy/room_14`
-- C386. `riftbrek:privacy/room_15`
-- C387. `riftbrek:privacy/room_16`
-- C388. `riftbrek:privacy/room_17`
-- C389. `riftbrek:privacy/room_18`
-- C390. `riftbrek:privacy/room_19`
-- C391. `riftbrek:privacy/room_2`
-- C392. `riftbrek:privacy/room_20`
-- C393. `riftbrek:privacy/room_21`
-- C394. `riftbrek:privacy/room_22`
-- C395. `riftbrek:privacy/room_3`
-- C396. `riftbrek:privacy/room_4`
-- C397. `riftbrek:privacy/room_5`
-- C398. `riftbrek:privacy/room_6`
-- C399. `riftbrek:privacy/room_7`
-- C400. `riftbrek:privacy/room_8`
-- C401. `riftbrek:privacy/room_9`
-- C402. `riftbrek:storage/sort_a`
-- C403. `riftbrek:storage/sort_b`
-- C404. `riftbrek:zone/cbs_eject`
-- C405. `riftbrek:zone/cbs_hit`
-- C406. `riftbrek:zone/chunkban`
-- C407. `riftbrek:zone/lockdown_siren`
-- C408. `riftbrek:zone/visible`
-- C409. `riftbrek:zone/visible_wide`
+- C159. `riftbrek:mail/forceload`
+- C160. `riftbrek:mail/move`
+- C161. `riftbrek:mail/post_abstracters`
+- C162. `riftbrek:mail/post_abstracters_slot_0`
+- C163. `riftbrek:mail/post_abstracters_slot_1`
+- C164. `riftbrek:mail/post_abstracters_slot_2`
+- C165. `riftbrek:mail/post_abstracters_slot_3`
+- C166. `riftbrek:mail/post_abstracters_slot_4`
+- C167. `riftbrek:mail/post_abstracters_slot_5`
+- C168. `riftbrek:mail/post_abstracters_slot_6`
+- C169. `riftbrek:mail/post_abstracters_slot_7`
+- C170. `riftbrek:mail/post_abstracters_slot_8`
+- C171. `riftbrek:mail/post_archivist`
+- C172. `riftbrek:mail/post_archivist_slot_0`
+- C173. `riftbrek:mail/post_archivist_slot_1`
+- C174. `riftbrek:mail/post_archivist_slot_2`
+- C175. `riftbrek:mail/post_archivist_slot_3`
+- C176. `riftbrek:mail/post_archivist_slot_4`
+- C177. `riftbrek:mail/post_archivist_slot_5`
+- C178. `riftbrek:mail/post_archivist_slot_6`
+- C179. `riftbrek:mail/post_archivist_slot_7`
+- C180. `riftbrek:mail/post_archivist_slot_8`
+- C181. `riftbrek:mail/post_cargo1`
+- C182. `riftbrek:mail/post_cargo1_slot_0`
+- C183. `riftbrek:mail/post_cargo1_slot_1`
+- C184. `riftbrek:mail/post_cargo1_slot_2`
+- C185. `riftbrek:mail/post_cargo1_slot_3`
+- C186. `riftbrek:mail/post_cargo1_slot_4`
+- C187. `riftbrek:mail/post_cargo1_slot_5`
+- C188. `riftbrek:mail/post_cargo1_slot_6`
+- C189. `riftbrek:mail/post_cargo1_slot_7`
+- C190. `riftbrek:mail/post_cargo1_slot_8`
+- C191. `riftbrek:mail/post_cargo2`
+- C192. `riftbrek:mail/post_cargo2_slot_0`
+- C193. `riftbrek:mail/post_cargo2_slot_1`
+- C194. `riftbrek:mail/post_cargo2_slot_2`
+- C195. `riftbrek:mail/post_cargo2_slot_3`
+- C196. `riftbrek:mail/post_cargo2_slot_4`
+- C197. `riftbrek:mail/post_cargo2_slot_5`
+- C198. `riftbrek:mail/post_cargo2_slot_6`
+- C199. `riftbrek:mail/post_cargo2_slot_7`
+- C200. `riftbrek:mail/post_cargo2_slot_8`
+- C201. `riftbrek:mail/post_cargo3`
+- C202. `riftbrek:mail/post_cargo3_slot_0`
+- C203. `riftbrek:mail/post_cargo3_slot_1`
+- C204. `riftbrek:mail/post_cargo3_slot_2`
+- C205. `riftbrek:mail/post_cargo3_slot_3`
+- C206. `riftbrek:mail/post_cargo3_slot_4`
+- C207. `riftbrek:mail/post_cargo3_slot_5`
+- C208. `riftbrek:mail/post_cargo3_slot_6`
+- C209. `riftbrek:mail/post_cargo3_slot_7`
+- C210. `riftbrek:mail/post_cargo3_slot_8`
+- C211. `riftbrek:mail/post_cargo4`
+- C212. `riftbrek:mail/post_cargo4_slot_0`
+- C213. `riftbrek:mail/post_cargo4_slot_1`
+- C214. `riftbrek:mail/post_cargo4_slot_2`
+- C215. `riftbrek:mail/post_cargo4_slot_3`
+- C216. `riftbrek:mail/post_cargo4_slot_4`
+- C217. `riftbrek:mail/post_cargo4_slot_5`
+- C218. `riftbrek:mail/post_cargo4_slot_6`
+- C219. `riftbrek:mail/post_cargo4_slot_7`
+- C220. `riftbrek:mail/post_cargo4_slot_8`
+- C221. `riftbrek:mail/post_citadel`
+- C222. `riftbrek:mail/post_citadel_slot_0`
+- C223. `riftbrek:mail/post_citadel_slot_1`
+- C224. `riftbrek:mail/post_citadel_slot_2`
+- C225. `riftbrek:mail/post_citadel_slot_3`
+- C226. `riftbrek:mail/post_citadel_slot_4`
+- C227. `riftbrek:mail/post_citadel_slot_5`
+- C228. `riftbrek:mail/post_citadel_slot_6`
+- C229. `riftbrek:mail/post_citadel_slot_7`
+- C230. `riftbrek:mail/post_citadel_slot_8`
+- C231. `riftbrek:mail/post_nexus`
+- C232. `riftbrek:mail/post_nexus_slot_0`
+- C233. `riftbrek:mail/post_nexus_slot_1`
+- C234. `riftbrek:mail/post_nexus_slot_2`
+- C235. `riftbrek:mail/post_nexus_slot_3`
+- C236. `riftbrek:mail/post_nexus_slot_4`
+- C237. `riftbrek:mail/post_nexus_slot_5`
+- C238. `riftbrek:mail/post_nexus_slot_6`
+- C239. `riftbrek:mail/post_nexus_slot_7`
+- C240. `riftbrek:mail/post_nexus_slot_8`
+- C241. `riftbrek:mail/post_plaza`
+- C242. `riftbrek:mail/post_plaza_slot_0`
+- C243. `riftbrek:mail/post_plaza_slot_1`
+- C244. `riftbrek:mail/post_plaza_slot_2`
+- C245. `riftbrek:mail/post_plaza_slot_3`
+- C246. `riftbrek:mail/post_plaza_slot_4`
+- C247. `riftbrek:mail/post_plaza_slot_5`
+- C248. `riftbrek:mail/post_plaza_slot_6`
+- C249. `riftbrek:mail/post_plaza_slot_7`
+- C250. `riftbrek:mail/post_plaza_slot_8`
+- C251. `riftbrek:mail/post_security`
+- C252. `riftbrek:mail/post_security_slot_0`
+- C253. `riftbrek:mail/post_security_slot_1`
+- C254. `riftbrek:mail/post_security_slot_2`
+- C255. `riftbrek:mail/post_security_slot_3`
+- C256. `riftbrek:mail/post_security_slot_4`
+- C257. `riftbrek:mail/post_security_slot_5`
+- C258. `riftbrek:mail/post_security_slot_6`
+- C259. `riftbrek:mail/post_security_slot_7`
+- C260. `riftbrek:mail/post_security_slot_8`
+- C261. `riftbrek:mail/post_unstables`
+- C262. `riftbrek:mail/post_unstables_slot_0`
+- C263. `riftbrek:mail/post_unstables_slot_1`
+- C264. `riftbrek:mail/post_unstables_slot_2`
+- C265. `riftbrek:mail/post_unstables_slot_3`
+- C266. `riftbrek:mail/post_unstables_slot_4`
+- C267. `riftbrek:mail/post_unstables_slot_5`
+- C268. `riftbrek:mail/post_unstables_slot_6`
+- C269. `riftbrek:mail/post_unstables_slot_7`
+- C270. `riftbrek:mail/post_unstables_slot_8`
+- C271. `riftbrek:mail/post_veil`
+- C272. `riftbrek:mail/post_veil_slot_0`
+- C273. `riftbrek:mail/post_veil_slot_1`
+- C274. `riftbrek:mail/post_veil_slot_2`
+- C275. `riftbrek:mail/post_veil_slot_3`
+- C276. `riftbrek:mail/post_veil_slot_4`
+- C277. `riftbrek:mail/post_veil_slot_5`
+- C278. `riftbrek:mail/post_veil_slot_6`
+- C279. `riftbrek:mail/post_veil_slot_7`
+- C280. `riftbrek:mail/post_veil_slot_8`
+- C281. `riftbrek:mail/post_warship1`
+- C282. `riftbrek:mail/post_warship1_slot_0`
+- C283. `riftbrek:mail/post_warship1_slot_1`
+- C284. `riftbrek:mail/post_warship1_slot_2`
+- C285. `riftbrek:mail/post_warship1_slot_3`
+- C286. `riftbrek:mail/post_warship1_slot_4`
+- C287. `riftbrek:mail/post_warship1_slot_5`
+- C288. `riftbrek:mail/post_warship1_slot_6`
+- C289. `riftbrek:mail/post_warship1_slot_7`
+- C290. `riftbrek:mail/post_warship1_slot_8`
+- C291. `riftbrek:mail/post_warship2`
+- C292. `riftbrek:mail/post_warship2_slot_0`
+- C293. `riftbrek:mail/post_warship2_slot_1`
+- C294. `riftbrek:mail/post_warship2_slot_2`
+- C295. `riftbrek:mail/post_warship2_slot_3`
+- C296. `riftbrek:mail/post_warship2_slot_4`
+- C297. `riftbrek:mail/post_warship2_slot_5`
+- C298. `riftbrek:mail/post_warship2_slot_6`
+- C299. `riftbrek:mail/post_warship2_slot_7`
+- C300. `riftbrek:mail/post_warship2_slot_8`
+- C301. `riftbrek:mail/post_warship3`
+- C302. `riftbrek:mail/post_warship3_slot_0`
+- C303. `riftbrek:mail/post_warship3_slot_1`
+- C304. `riftbrek:mail/post_warship3_slot_2`
+- C305. `riftbrek:mail/post_warship3_slot_3`
+- C306. `riftbrek:mail/post_warship3_slot_4`
+- C307. `riftbrek:mail/post_warship3_slot_5`
+- C308. `riftbrek:mail/post_warship3_slot_6`
+- C309. `riftbrek:mail/post_warship3_slot_7`
+- C310. `riftbrek:mail/post_warship3_slot_8`
+- C311. `riftbrek:mail/post_warship4`
+- C312. `riftbrek:mail/post_warship4_slot_0`
+- C313. `riftbrek:mail/post_warship4_slot_1`
+- C314. `riftbrek:mail/post_warship4_slot_2`
+- C315. `riftbrek:mail/post_warship4_slot_3`
+- C316. `riftbrek:mail/post_warship4_slot_4`
+- C317. `riftbrek:mail/post_warship4_slot_5`
+- C318. `riftbrek:mail/post_warship4_slot_6`
+- C319. `riftbrek:mail/post_warship4_slot_7`
+- C320. `riftbrek:mail/post_warship4_slot_8`
+- C321. `riftbrek:mail/post_wildcards`
+- C322. `riftbrek:mail/post_wildcards_slot_0`
+- C323. `riftbrek:mail/post_wildcards_slot_1`
+- C324. `riftbrek:mail/post_wildcards_slot_2`
+- C325. `riftbrek:mail/post_wildcards_slot_3`
+- C326. `riftbrek:mail/post_wildcards_slot_4`
+- C327. `riftbrek:mail/post_wildcards_slot_5`
+- C328. `riftbrek:mail/post_wildcards_slot_6`
+- C329. `riftbrek:mail/post_wildcards_slot_7`
+- C330. `riftbrek:mail/post_wildcards_slot_8`
+- C331. `riftbrek:mail/room_1`
+- C332. `riftbrek:mail/room_10`
+- C333. `riftbrek:mail/room_10_slot_0`
+- C334. `riftbrek:mail/room_10_slot_1`
+- C335. `riftbrek:mail/room_10_slot_2`
+- C336. `riftbrek:mail/room_10_slot_3`
+- C337. `riftbrek:mail/room_10_slot_4`
+- C338. `riftbrek:mail/room_10_slot_5`
+- C339. `riftbrek:mail/room_10_slot_6`
+- C340. `riftbrek:mail/room_10_slot_7`
+- C341. `riftbrek:mail/room_10_slot_8`
+- C342. `riftbrek:mail/room_11`
+- C343. `riftbrek:mail/room_11_slot_0`
+- C344. `riftbrek:mail/room_11_slot_1`
+- C345. `riftbrek:mail/room_11_slot_2`
+- C346. `riftbrek:mail/room_11_slot_3`
+- C347. `riftbrek:mail/room_11_slot_4`
+- C348. `riftbrek:mail/room_11_slot_5`
+- C349. `riftbrek:mail/room_11_slot_6`
+- C350. `riftbrek:mail/room_11_slot_7`
+- C351. `riftbrek:mail/room_11_slot_8`
+- C352. `riftbrek:mail/room_12`
+- C353. `riftbrek:mail/room_12_slot_0`
+- C354. `riftbrek:mail/room_12_slot_1`
+- C355. `riftbrek:mail/room_12_slot_2`
+- C356. `riftbrek:mail/room_12_slot_3`
+- C357. `riftbrek:mail/room_12_slot_4`
+- C358. `riftbrek:mail/room_12_slot_5`
+- C359. `riftbrek:mail/room_12_slot_6`
+- C360. `riftbrek:mail/room_12_slot_7`
+- C361. `riftbrek:mail/room_12_slot_8`
+- C362. `riftbrek:mail/room_13`
+- C363. `riftbrek:mail/room_13_slot_0`
+- C364. `riftbrek:mail/room_13_slot_1`
+- C365. `riftbrek:mail/room_13_slot_2`
+- C366. `riftbrek:mail/room_13_slot_3`
+- C367. `riftbrek:mail/room_13_slot_4`
+- C368. `riftbrek:mail/room_13_slot_5`
+- C369. `riftbrek:mail/room_13_slot_6`
+- C370. `riftbrek:mail/room_13_slot_7`
+- C371. `riftbrek:mail/room_13_slot_8`
+- C372. `riftbrek:mail/room_14`
+- C373. `riftbrek:mail/room_14_slot_0`
+- C374. `riftbrek:mail/room_14_slot_1`
+- C375. `riftbrek:mail/room_14_slot_2`
+- C376. `riftbrek:mail/room_14_slot_3`
+- C377. `riftbrek:mail/room_14_slot_4`
+- C378. `riftbrek:mail/room_14_slot_5`
+- C379. `riftbrek:mail/room_14_slot_6`
+- C380. `riftbrek:mail/room_14_slot_7`
+- C381. `riftbrek:mail/room_14_slot_8`
+- C382. `riftbrek:mail/room_15`
+- C383. `riftbrek:mail/room_15_slot_0`
+- C384. `riftbrek:mail/room_15_slot_1`
+- C385. `riftbrek:mail/room_15_slot_2`
+- C386. `riftbrek:mail/room_15_slot_3`
+- C387. `riftbrek:mail/room_15_slot_4`
+- C388. `riftbrek:mail/room_15_slot_5`
+- C389. `riftbrek:mail/room_15_slot_6`
+- C390. `riftbrek:mail/room_15_slot_7`
+- C391. `riftbrek:mail/room_15_slot_8`
+- C392. `riftbrek:mail/room_16`
+- C393. `riftbrek:mail/room_16_slot_0`
+- C394. `riftbrek:mail/room_16_slot_1`
+- C395. `riftbrek:mail/room_16_slot_2`
+- C396. `riftbrek:mail/room_16_slot_3`
+- C397. `riftbrek:mail/room_16_slot_4`
+- C398. `riftbrek:mail/room_16_slot_5`
+- C399. `riftbrek:mail/room_16_slot_6`
+- C400. `riftbrek:mail/room_16_slot_7`
+- C401. `riftbrek:mail/room_16_slot_8`
+- C402. `riftbrek:mail/room_17`
+- C403. `riftbrek:mail/room_17_slot_0`
+- C404. `riftbrek:mail/room_17_slot_1`
+- C405. `riftbrek:mail/room_17_slot_2`
+- C406. `riftbrek:mail/room_17_slot_3`
+- C407. `riftbrek:mail/room_17_slot_4`
+- C408. `riftbrek:mail/room_17_slot_5`
+- C409. `riftbrek:mail/room_17_slot_6`
+- C410. `riftbrek:mail/room_17_slot_7`
+- C411. `riftbrek:mail/room_17_slot_8`
+- C412. `riftbrek:mail/room_18`
+- C413. `riftbrek:mail/room_18_slot_0`
+- C414. `riftbrek:mail/room_18_slot_1`
+- C415. `riftbrek:mail/room_18_slot_2`
+- C416. `riftbrek:mail/room_18_slot_3`
+- C417. `riftbrek:mail/room_18_slot_4`
+- C418. `riftbrek:mail/room_18_slot_5`
+- C419. `riftbrek:mail/room_18_slot_6`
+- C420. `riftbrek:mail/room_18_slot_7`
+- C421. `riftbrek:mail/room_18_slot_8`
+- C422. `riftbrek:mail/room_19`
+- C423. `riftbrek:mail/room_19_slot_0`
+- C424. `riftbrek:mail/room_19_slot_1`
+- C425. `riftbrek:mail/room_19_slot_2`
+- C426. `riftbrek:mail/room_19_slot_3`
+- C427. `riftbrek:mail/room_19_slot_4`
+- C428. `riftbrek:mail/room_19_slot_5`
+- C429. `riftbrek:mail/room_19_slot_6`
+- C430. `riftbrek:mail/room_19_slot_7`
+- C431. `riftbrek:mail/room_19_slot_8`
+- C432. `riftbrek:mail/room_1_slot_0`
+- C433. `riftbrek:mail/room_1_slot_1`
+- C434. `riftbrek:mail/room_1_slot_2`
+- C435. `riftbrek:mail/room_1_slot_3`
+- C436. `riftbrek:mail/room_1_slot_4`
+- C437. `riftbrek:mail/room_1_slot_5`
+- C438. `riftbrek:mail/room_1_slot_6`
+- C439. `riftbrek:mail/room_1_slot_7`
+- C440. `riftbrek:mail/room_1_slot_8`
+- C441. `riftbrek:mail/room_2`
+- C442. `riftbrek:mail/room_20`
+- C443. `riftbrek:mail/room_20_slot_0`
+- C444. `riftbrek:mail/room_20_slot_1`
+- C445. `riftbrek:mail/room_20_slot_2`
+- C446. `riftbrek:mail/room_20_slot_3`
+- C447. `riftbrek:mail/room_20_slot_4`
+- C448. `riftbrek:mail/room_20_slot_5`
+- C449. `riftbrek:mail/room_20_slot_6`
+- C450. `riftbrek:mail/room_20_slot_7`
+- C451. `riftbrek:mail/room_20_slot_8`
+- C452. `riftbrek:mail/room_21`
+- C453. `riftbrek:mail/room_21_slot_0`
+- C454. `riftbrek:mail/room_21_slot_1`
+- C455. `riftbrek:mail/room_21_slot_2`
+- C456. `riftbrek:mail/room_21_slot_3`
+- C457. `riftbrek:mail/room_21_slot_4`
+- C458. `riftbrek:mail/room_21_slot_5`
+- C459. `riftbrek:mail/room_21_slot_6`
+- C460. `riftbrek:mail/room_21_slot_7`
+- C461. `riftbrek:mail/room_21_slot_8`
+- C462. `riftbrek:mail/room_22`
+- C463. `riftbrek:mail/room_22_slot_0`
+- C464. `riftbrek:mail/room_22_slot_1`
+- C465. `riftbrek:mail/room_22_slot_2`
+- C466. `riftbrek:mail/room_22_slot_3`
+- C467. `riftbrek:mail/room_22_slot_4`
+- C468. `riftbrek:mail/room_22_slot_5`
+- C469. `riftbrek:mail/room_22_slot_6`
+- C470. `riftbrek:mail/room_22_slot_7`
+- C471. `riftbrek:mail/room_22_slot_8`
+- C472. `riftbrek:mail/room_2_slot_0`
+- C473. `riftbrek:mail/room_2_slot_1`
+- C474. `riftbrek:mail/room_2_slot_2`
+- C475. `riftbrek:mail/room_2_slot_3`
+- C476. `riftbrek:mail/room_2_slot_4`
+- C477. `riftbrek:mail/room_2_slot_5`
+- C478. `riftbrek:mail/room_2_slot_6`
+- C479. `riftbrek:mail/room_2_slot_7`
+- C480. `riftbrek:mail/room_2_slot_8`
+- C481. `riftbrek:mail/room_3`
+- C482. `riftbrek:mail/room_3_slot_0`
+- C483. `riftbrek:mail/room_3_slot_1`
+- C484. `riftbrek:mail/room_3_slot_2`
+- C485. `riftbrek:mail/room_3_slot_3`
+- C486. `riftbrek:mail/room_3_slot_4`
+- C487. `riftbrek:mail/room_3_slot_5`
+- C488. `riftbrek:mail/room_3_slot_6`
+- C489. `riftbrek:mail/room_3_slot_7`
+- C490. `riftbrek:mail/room_3_slot_8`
+- C491. `riftbrek:mail/room_4`
+- C492. `riftbrek:mail/room_4_slot_0`
+- C493. `riftbrek:mail/room_4_slot_1`
+- C494. `riftbrek:mail/room_4_slot_2`
+- C495. `riftbrek:mail/room_4_slot_3`
+- C496. `riftbrek:mail/room_4_slot_4`
+- C497. `riftbrek:mail/room_4_slot_5`
+- C498. `riftbrek:mail/room_4_slot_6`
+- C499. `riftbrek:mail/room_4_slot_7`
+- C500. `riftbrek:mail/room_4_slot_8`
+- C501. `riftbrek:mail/room_5`
+- C502. `riftbrek:mail/room_5_slot_0`
+- C503. `riftbrek:mail/room_5_slot_1`
+- C504. `riftbrek:mail/room_5_slot_2`
+- C505. `riftbrek:mail/room_5_slot_3`
+- C506. `riftbrek:mail/room_5_slot_4`
+- C507. `riftbrek:mail/room_5_slot_5`
+- C508. `riftbrek:mail/room_5_slot_6`
+- C509. `riftbrek:mail/room_5_slot_7`
+- C510. `riftbrek:mail/room_5_slot_8`
+- C511. `riftbrek:mail/room_6`
+- C512. `riftbrek:mail/room_6_slot_0`
+- C513. `riftbrek:mail/room_6_slot_1`
+- C514. `riftbrek:mail/room_6_slot_2`
+- C515. `riftbrek:mail/room_6_slot_3`
+- C516. `riftbrek:mail/room_6_slot_4`
+- C517. `riftbrek:mail/room_6_slot_5`
+- C518. `riftbrek:mail/room_6_slot_6`
+- C519. `riftbrek:mail/room_6_slot_7`
+- C520. `riftbrek:mail/room_6_slot_8`
+- C521. `riftbrek:mail/room_7`
+- C522. `riftbrek:mail/room_7_slot_0`
+- C523. `riftbrek:mail/room_7_slot_1`
+- C524. `riftbrek:mail/room_7_slot_2`
+- C525. `riftbrek:mail/room_7_slot_3`
+- C526. `riftbrek:mail/room_7_slot_4`
+- C527. `riftbrek:mail/room_7_slot_5`
+- C528. `riftbrek:mail/room_7_slot_6`
+- C529. `riftbrek:mail/room_7_slot_7`
+- C530. `riftbrek:mail/room_7_slot_8`
+- C531. `riftbrek:mail/room_8`
+- C532. `riftbrek:mail/room_8_slot_0`
+- C533. `riftbrek:mail/room_8_slot_1`
+- C534. `riftbrek:mail/room_8_slot_2`
+- C535. `riftbrek:mail/room_8_slot_3`
+- C536. `riftbrek:mail/room_8_slot_4`
+- C537. `riftbrek:mail/room_8_slot_5`
+- C538. `riftbrek:mail/room_8_slot_6`
+- C539. `riftbrek:mail/room_8_slot_7`
+- C540. `riftbrek:mail/room_8_slot_8`
+- C541. `riftbrek:mail/room_9`
+- C542. `riftbrek:mail/room_9_slot_0`
+- C543. `riftbrek:mail/room_9_slot_1`
+- C544. `riftbrek:mail/room_9_slot_2`
+- C545. `riftbrek:mail/room_9_slot_3`
+- C546. `riftbrek:mail/room_9_slot_4`
+- C547. `riftbrek:mail/room_9_slot_5`
+- C548. `riftbrek:mail/room_9_slot_6`
+- C549. `riftbrek:mail/room_9_slot_7`
+- C550. `riftbrek:mail/room_9_slot_8`
+- C551. `riftbrek:privacy/lava_all_off`
+- C552. `riftbrek:privacy/lava_all_on`
+- C553. `riftbrek:privacy/room_1`
+- C554. `riftbrek:privacy/room_10`
+- C555. `riftbrek:privacy/room_11`
+- C556. `riftbrek:privacy/room_12`
+- C557. `riftbrek:privacy/room_13`
+- C558. `riftbrek:privacy/room_14`
+- C559. `riftbrek:privacy/room_15`
+- C560. `riftbrek:privacy/room_16`
+- C561. `riftbrek:privacy/room_17`
+- C562. `riftbrek:privacy/room_18`
+- C563. `riftbrek:privacy/room_19`
+- C564. `riftbrek:privacy/room_2`
+- C565. `riftbrek:privacy/room_20`
+- C566. `riftbrek:privacy/room_21`
+- C567. `riftbrek:privacy/room_22`
+- C568. `riftbrek:privacy/room_3`
+- C569. `riftbrek:privacy/room_4`
+- C570. `riftbrek:privacy/room_5`
+- C571. `riftbrek:privacy/room_6`
+- C572. `riftbrek:privacy/room_7`
+- C573. `riftbrek:privacy/room_8`
+- C574. `riftbrek:privacy/room_9`
+- C575. `riftbrek:storage/sort_a`
+- C576. `riftbrek:storage/sort_b`
+- C577. `riftbrek:zone/cbs_eject`
+- C578. `riftbrek:zone/cbs_hit`
+- C579. `riftbrek:zone/chunkban`
+- C580. `riftbrek:zone/lockdown_siren`
+- C581. `riftbrek:zone/visible`
+- C582. `riftbrek:zone/visible_wide`
 
 ## 5. Full function index (what is public vs internal)
 
@@ -752,7 +925,178 @@ Macro functions take a compound argument. Use exact Minecraft names; the player 
 | `riftbrek:log/entry_register` | internal - do not call by hand |
 | `riftbrek:log/entry_revoke` | internal - do not call by hand |
 | `riftbrek:log/entry_royal` | internal - do not call by hand |
+| `riftbrek:mail/forceload` | command-block only |
 | `riftbrek:mail/move` | command-block only |
+| `riftbrek:mail/post_abstracters` | command-block only |
+| `riftbrek:mail/post_abstracters_slot_0` | command-block only |
+| `riftbrek:mail/post_abstracters_slot_1` | command-block only |
+| `riftbrek:mail/post_abstracters_slot_2` | command-block only |
+| `riftbrek:mail/post_abstracters_slot_3` | command-block only |
+| `riftbrek:mail/post_abstracters_slot_4` | command-block only |
+| `riftbrek:mail/post_abstracters_slot_5` | command-block only |
+| `riftbrek:mail/post_abstracters_slot_6` | command-block only |
+| `riftbrek:mail/post_abstracters_slot_7` | command-block only |
+| `riftbrek:mail/post_abstracters_slot_8` | command-block only |
+| `riftbrek:mail/post_archivist` | command-block only |
+| `riftbrek:mail/post_archivist_slot_0` | command-block only |
+| `riftbrek:mail/post_archivist_slot_1` | command-block only |
+| `riftbrek:mail/post_archivist_slot_2` | command-block only |
+| `riftbrek:mail/post_archivist_slot_3` | command-block only |
+| `riftbrek:mail/post_archivist_slot_4` | command-block only |
+| `riftbrek:mail/post_archivist_slot_5` | command-block only |
+| `riftbrek:mail/post_archivist_slot_6` | command-block only |
+| `riftbrek:mail/post_archivist_slot_7` | command-block only |
+| `riftbrek:mail/post_archivist_slot_8` | command-block only |
+| `riftbrek:mail/post_cargo1` | command-block only |
+| `riftbrek:mail/post_cargo1_slot_0` | command-block only |
+| `riftbrek:mail/post_cargo1_slot_1` | command-block only |
+| `riftbrek:mail/post_cargo1_slot_2` | command-block only |
+| `riftbrek:mail/post_cargo1_slot_3` | command-block only |
+| `riftbrek:mail/post_cargo1_slot_4` | command-block only |
+| `riftbrek:mail/post_cargo1_slot_5` | command-block only |
+| `riftbrek:mail/post_cargo1_slot_6` | command-block only |
+| `riftbrek:mail/post_cargo1_slot_7` | command-block only |
+| `riftbrek:mail/post_cargo1_slot_8` | command-block only |
+| `riftbrek:mail/post_cargo2` | command-block only |
+| `riftbrek:mail/post_cargo2_slot_0` | command-block only |
+| `riftbrek:mail/post_cargo2_slot_1` | command-block only |
+| `riftbrek:mail/post_cargo2_slot_2` | command-block only |
+| `riftbrek:mail/post_cargo2_slot_3` | command-block only |
+| `riftbrek:mail/post_cargo2_slot_4` | command-block only |
+| `riftbrek:mail/post_cargo2_slot_5` | command-block only |
+| `riftbrek:mail/post_cargo2_slot_6` | command-block only |
+| `riftbrek:mail/post_cargo2_slot_7` | command-block only |
+| `riftbrek:mail/post_cargo2_slot_8` | command-block only |
+| `riftbrek:mail/post_cargo3` | command-block only |
+| `riftbrek:mail/post_cargo3_slot_0` | command-block only |
+| `riftbrek:mail/post_cargo3_slot_1` | command-block only |
+| `riftbrek:mail/post_cargo3_slot_2` | command-block only |
+| `riftbrek:mail/post_cargo3_slot_3` | command-block only |
+| `riftbrek:mail/post_cargo3_slot_4` | command-block only |
+| `riftbrek:mail/post_cargo3_slot_5` | command-block only |
+| `riftbrek:mail/post_cargo3_slot_6` | command-block only |
+| `riftbrek:mail/post_cargo3_slot_7` | command-block only |
+| `riftbrek:mail/post_cargo3_slot_8` | command-block only |
+| `riftbrek:mail/post_cargo4` | command-block only |
+| `riftbrek:mail/post_cargo4_slot_0` | command-block only |
+| `riftbrek:mail/post_cargo4_slot_1` | command-block only |
+| `riftbrek:mail/post_cargo4_slot_2` | command-block only |
+| `riftbrek:mail/post_cargo4_slot_3` | command-block only |
+| `riftbrek:mail/post_cargo4_slot_4` | command-block only |
+| `riftbrek:mail/post_cargo4_slot_5` | command-block only |
+| `riftbrek:mail/post_cargo4_slot_6` | command-block only |
+| `riftbrek:mail/post_cargo4_slot_7` | command-block only |
+| `riftbrek:mail/post_cargo4_slot_8` | command-block only |
+| `riftbrek:mail/post_citadel` | command-block only |
+| `riftbrek:mail/post_citadel_slot_0` | command-block only |
+| `riftbrek:mail/post_citadel_slot_1` | command-block only |
+| `riftbrek:mail/post_citadel_slot_2` | command-block only |
+| `riftbrek:mail/post_citadel_slot_3` | command-block only |
+| `riftbrek:mail/post_citadel_slot_4` | command-block only |
+| `riftbrek:mail/post_citadel_slot_5` | command-block only |
+| `riftbrek:mail/post_citadel_slot_6` | command-block only |
+| `riftbrek:mail/post_citadel_slot_7` | command-block only |
+| `riftbrek:mail/post_citadel_slot_8` | command-block only |
+| `riftbrek:mail/post_nexus` | command-block only |
+| `riftbrek:mail/post_nexus_slot_0` | command-block only |
+| `riftbrek:mail/post_nexus_slot_1` | command-block only |
+| `riftbrek:mail/post_nexus_slot_2` | command-block only |
+| `riftbrek:mail/post_nexus_slot_3` | command-block only |
+| `riftbrek:mail/post_nexus_slot_4` | command-block only |
+| `riftbrek:mail/post_nexus_slot_5` | command-block only |
+| `riftbrek:mail/post_nexus_slot_6` | command-block only |
+| `riftbrek:mail/post_nexus_slot_7` | command-block only |
+| `riftbrek:mail/post_nexus_slot_8` | command-block only |
+| `riftbrek:mail/post_plaza` | command-block only |
+| `riftbrek:mail/post_plaza_slot_0` | command-block only |
+| `riftbrek:mail/post_plaza_slot_1` | command-block only |
+| `riftbrek:mail/post_plaza_slot_2` | command-block only |
+| `riftbrek:mail/post_plaza_slot_3` | command-block only |
+| `riftbrek:mail/post_plaza_slot_4` | command-block only |
+| `riftbrek:mail/post_plaza_slot_5` | command-block only |
+| `riftbrek:mail/post_plaza_slot_6` | command-block only |
+| `riftbrek:mail/post_plaza_slot_7` | command-block only |
+| `riftbrek:mail/post_plaza_slot_8` | command-block only |
+| `riftbrek:mail/post_security` | command-block only |
+| `riftbrek:mail/post_security_slot_0` | command-block only |
+| `riftbrek:mail/post_security_slot_1` | command-block only |
+| `riftbrek:mail/post_security_slot_2` | command-block only |
+| `riftbrek:mail/post_security_slot_3` | command-block only |
+| `riftbrek:mail/post_security_slot_4` | command-block only |
+| `riftbrek:mail/post_security_slot_5` | command-block only |
+| `riftbrek:mail/post_security_slot_6` | command-block only |
+| `riftbrek:mail/post_security_slot_7` | command-block only |
+| `riftbrek:mail/post_security_slot_8` | command-block only |
+| `riftbrek:mail/post_unstables` | command-block only |
+| `riftbrek:mail/post_unstables_slot_0` | command-block only |
+| `riftbrek:mail/post_unstables_slot_1` | command-block only |
+| `riftbrek:mail/post_unstables_slot_2` | command-block only |
+| `riftbrek:mail/post_unstables_slot_3` | command-block only |
+| `riftbrek:mail/post_unstables_slot_4` | command-block only |
+| `riftbrek:mail/post_unstables_slot_5` | command-block only |
+| `riftbrek:mail/post_unstables_slot_6` | command-block only |
+| `riftbrek:mail/post_unstables_slot_7` | command-block only |
+| `riftbrek:mail/post_unstables_slot_8` | command-block only |
+| `riftbrek:mail/post_veil` | command-block only |
+| `riftbrek:mail/post_veil_slot_0` | command-block only |
+| `riftbrek:mail/post_veil_slot_1` | command-block only |
+| `riftbrek:mail/post_veil_slot_2` | command-block only |
+| `riftbrek:mail/post_veil_slot_3` | command-block only |
+| `riftbrek:mail/post_veil_slot_4` | command-block only |
+| `riftbrek:mail/post_veil_slot_5` | command-block only |
+| `riftbrek:mail/post_veil_slot_6` | command-block only |
+| `riftbrek:mail/post_veil_slot_7` | command-block only |
+| `riftbrek:mail/post_veil_slot_8` | command-block only |
+| `riftbrek:mail/post_warship1` | command-block only |
+| `riftbrek:mail/post_warship1_slot_0` | command-block only |
+| `riftbrek:mail/post_warship1_slot_1` | command-block only |
+| `riftbrek:mail/post_warship1_slot_2` | command-block only |
+| `riftbrek:mail/post_warship1_slot_3` | command-block only |
+| `riftbrek:mail/post_warship1_slot_4` | command-block only |
+| `riftbrek:mail/post_warship1_slot_5` | command-block only |
+| `riftbrek:mail/post_warship1_slot_6` | command-block only |
+| `riftbrek:mail/post_warship1_slot_7` | command-block only |
+| `riftbrek:mail/post_warship1_slot_8` | command-block only |
+| `riftbrek:mail/post_warship2` | command-block only |
+| `riftbrek:mail/post_warship2_slot_0` | command-block only |
+| `riftbrek:mail/post_warship2_slot_1` | command-block only |
+| `riftbrek:mail/post_warship2_slot_2` | command-block only |
+| `riftbrek:mail/post_warship2_slot_3` | command-block only |
+| `riftbrek:mail/post_warship2_slot_4` | command-block only |
+| `riftbrek:mail/post_warship2_slot_5` | command-block only |
+| `riftbrek:mail/post_warship2_slot_6` | command-block only |
+| `riftbrek:mail/post_warship2_slot_7` | command-block only |
+| `riftbrek:mail/post_warship2_slot_8` | command-block only |
+| `riftbrek:mail/post_warship3` | command-block only |
+| `riftbrek:mail/post_warship3_slot_0` | command-block only |
+| `riftbrek:mail/post_warship3_slot_1` | command-block only |
+| `riftbrek:mail/post_warship3_slot_2` | command-block only |
+| `riftbrek:mail/post_warship3_slot_3` | command-block only |
+| `riftbrek:mail/post_warship3_slot_4` | command-block only |
+| `riftbrek:mail/post_warship3_slot_5` | command-block only |
+| `riftbrek:mail/post_warship3_slot_6` | command-block only |
+| `riftbrek:mail/post_warship3_slot_7` | command-block only |
+| `riftbrek:mail/post_warship3_slot_8` | command-block only |
+| `riftbrek:mail/post_warship4` | command-block only |
+| `riftbrek:mail/post_warship4_slot_0` | command-block only |
+| `riftbrek:mail/post_warship4_slot_1` | command-block only |
+| `riftbrek:mail/post_warship4_slot_2` | command-block only |
+| `riftbrek:mail/post_warship4_slot_3` | command-block only |
+| `riftbrek:mail/post_warship4_slot_4` | command-block only |
+| `riftbrek:mail/post_warship4_slot_5` | command-block only |
+| `riftbrek:mail/post_warship4_slot_6` | command-block only |
+| `riftbrek:mail/post_warship4_slot_7` | command-block only |
+| `riftbrek:mail/post_warship4_slot_8` | command-block only |
+| `riftbrek:mail/post_wildcards` | command-block only |
+| `riftbrek:mail/post_wildcards_slot_0` | command-block only |
+| `riftbrek:mail/post_wildcards_slot_1` | command-block only |
+| `riftbrek:mail/post_wildcards_slot_2` | command-block only |
+| `riftbrek:mail/post_wildcards_slot_3` | command-block only |
+| `riftbrek:mail/post_wildcards_slot_4` | command-block only |
+| `riftbrek:mail/post_wildcards_slot_5` | command-block only |
+| `riftbrek:mail/post_wildcards_slot_6` | command-block only |
+| `riftbrek:mail/post_wildcards_slot_7` | command-block only |
+| `riftbrek:mail/post_wildcards_slot_8` | command-block only |
 | `riftbrek:mail/room_1` | command-block only |
 | `riftbrek:mail/room_10` | command-block only |
 | `riftbrek:mail/room_10_slot_0` | command-block only |
@@ -1101,6 +1445,8 @@ Macro functions take a compound argument. Use exact Minecraft names; the player 
 | `riftbrek:paste/zone_9_off` | internal - do not call by hand |
 | `riftbrek:paste/zone_9_on` | internal - do not call by hand |
 | `riftbrek:paste/zone_9_tp` | internal - do not call by hand |
+| `riftbrek:privacy/lava_all_off` | command-block only |
+| `riftbrek:privacy/lava_all_on` | command-block only |
 | `riftbrek:privacy/room_1` | command-block only |
 | `riftbrek:privacy/room_10` | command-block only |
 | `riftbrek:privacy/room_11` | command-block only |

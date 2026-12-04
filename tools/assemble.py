@@ -23,6 +23,9 @@ RULES = [
     (r"Gemini-TNT", "Gemini TNT Storage v1.4.1/v1.2.2", "hykn55", "Storage Tech", False),
     (r"Brewer.*Chunkloading", "Brewer Chunkloading + Storage", "Nyx_9841", "Storage Tech", False),
     (r"Chronostasis", "Chronostasis Station", "Nyx_9841", "Storage Tech", False),
+    (r"CLM.*Small", "CLM Chunk Loader (Small)", "Wildezz", "Wildezz", True),
+    (r"CLM.*Medium", "CLM Chunk Loader (Medium)", "Wildezz", "Wildezz", True),
+    (r"CLM.*Large", "CLM Chunk Loader (Large)", "Wildezz", "Wildezz", True),
 ]
 GAP = 10
 X0, Z0, ROW_W = 800, 16, 1100
@@ -118,6 +121,59 @@ def main(master, srcdir, report=None):
     total += int(np.count_nonzero(deck.a))
     lanes = [dict(rail_z=[LZA + 4, LZA + 15], x0=0, x1=1887, y=VY)]
     print("  bolt line (HQ + mega part)", lanes, flush=True)
+    # --- SKY FLEET: 8 Airlander-10 docks (4 cargo + 4 warship) with bubble-elevator mooring towers.  Two extra regions per dock, placed only into
+    #     air above clear lawn pads that are auto-detected on the HQ blocks (nothing furnished is touched).
+    import validate as _V
+    from riftbrek import build_skyfleet as SF
+    _pal, _arr = _V.decode_region(hq_region)
+    _air = [i for i, (n_, p_) in enumerate(_pal) if n_ in ("minecraft:air", "minecraft:cave_air", "minecraft:void_air", "minecraft:light")]
+    _top = SF.column_tops(_arr, _air)
+    _gl = _arr[L.GROUND_TOP]
+    _gnd = lambda xw, zw: (lambda e: SF._st(e[0], e[1]))(_pal[int(_gl[zw - 8192, xw - 8192])])
+    sites, fleet = SF.regions(_top, L.GROUND_TOP, _gnd)
+    for (nm_, W_, pos_) in fleet:
+        regions[nm_] = annex.pack_region(dict(arr=W_.a, pal=W_.palette, size=(W_.sx, W_.sy, W_.sz), tiles=W_.tiles, ents=[]), pos_)
+        total += int(np.count_nonzero(W_.a))
+    busW, buspos, bus, feet = SF.bus_region(_arr, _pal, hq_region["TileEntities"], sites)
+    # --- BAT lava privacy windows: only SAFE windows (nothing flammable within 3 blocks on the room side), wall material + air only
+    from riftbrek import build_bat as BAT
+    _names_all = np.array([n_ for n_, p_ in _pal])
+    lava = []
+    for (bn, bx, limit) in (("Archivist", (8232, 8407, 8322, 8465), 2), ("Veil", (8232, 8359, 8492, 8619), 2), ("Unstables", (8744, 8887, 8322, 8449), 2),
+                            ("Royal Citadel", (8478, 8672, 8364, 8560), 6), ("Security control room", (8616, 8666, 8840, 8890), 2)):
+        x0_, x1_, z0_, z1_ = bx[0] - 2, bx[1] + 2, bx[2] - 2, bx[3] + 2
+        ytop = 150 if bn == "Royal Citadel" else 100
+        sub_ = _arr[77 + 64:ytop + 64 + 1, z0_ - 8192:z1_ - 8192 + 1, x0_ - 8192:x1_ - 8192 + 1]
+        wins_ = BAT.spread(BAT.find_windows(_names_all[sub_], (x0_, 77, z0_), ((bx[0] + bx[1]) // 2, (bx[2] + bx[3]) // 2)), limit)
+        for k_, w_ in enumerate(wins_):
+            cells = w_["channel"] + w_["inner"] + [w_["disp"], w_["btn"], w_["wall_block"]]
+            bb = (min(c[0] for c in cells) - 2, max(c[0] for c in cells) + 2, min(c[1] for c in cells) - 2, max(c[1] for c in cells) + 2,
+                  min(c[2] for c in cells) - 2, max(c[2] for c in cells) + 2)
+            Wl_, pos_ = BAT.apply(_arr, _pal, hq_region["TileEntities"], bb, [w_])
+            regions["BAT lava window - %s %d" % (bn, k_ + 1)] = annex.pack_region(dict(arr=Wl_.a, pal=Wl_.palette, size=(Wl_.sx, Wl_.sy, Wl_.sz), tiles=Wl_.tiles, ents=[]), pos_)
+            total += int(np.count_nonzero(Wl_.a))
+            lava.append(dict(building=bn, n=k_ + 1, disp=list(w_["disp"]), button=list(w_["btn"]), facing=w_["facing"], channel=[list(c) for c in w_["channel"]]))
+        print("  lava windows %-22s %d" % (bn, len(wins_)), flush=True)
+    json.dump(lava, open(os.path.join(os.path.dirname(os.path.abspath(master)), "..", "docs", "lava_windows.json"), "w"), indent=1)
+    # --- BAT mail posts: 9 on the lawns by the wings / plaza (the 8 dock posts are part of the dock towers)
+    posts = [s_["post"] for s_ in sites]
+    for (code, label, bx) in (("ARCHIVIST", "The Archivist", (8232, 8407, 8322, 8465)), ("VEIL", "Veil", (8232, 8359, 8492, 8619)),
+                              ("WILDCARDS", "Wildcards", (8232, 8375, 8662, 8789)), ("UNSTABLES", "The Unstables", (8744, 8887, 8322, 8449)),
+                              ("ABSTRACTERS", "Abstracters", (8752, 8895, 8492, 8619)), ("CITADEL", "Royal Citadel", (8478, 8672, 8364, 8560)),
+                              ("NEXUS", "Storage Nexus", (8732, 8923, 8642, 8801)), ("SECURITY", "Security", (8616, 8666, 8840, 8890)),
+                              ("PLAZA", "Central Plaza", None)):
+        px_, pz_ = BAT.kiosk_site(_top, L.GROUND_TOP, bx, (8575, 8600))
+        Wp_, pos_, post_ = BAT.post_region(_arr, _pal, hq_region["TileEntities"], px_, pz_, code, label)
+        regions["BAT mail post - " + label] = annex.pack_region(dict(arr=Wp_.a, pal=Wp_.palette, size=(Wp_.sx, Wp_.sy, Wp_.sz), tiles=Wp_.tiles, ents=[]), pos_)
+        total += int(np.count_nonzero(Wp_.a)); posts.append(post_)
+    json.dump(posts, open(os.path.join(os.path.dirname(os.path.abspath(master)), "..", "docs", "mail_posts.json"), "w"), indent=1)
+    print("  mail posts:", [(p_["code"], p_["disp"][0], p_["disp"][2]) for p_ in posts], flush=True)
+    del _arr, _names_all
+    regions["Sky Fleet cargo bus (hopper line to Sorter A)"] = annex.pack_region(dict(arr=busW.a, pal=busW.palette, size=(busW.sx, busW.sy, busW.sz), tiles=busW.tiles, ents=[]), buspos)
+    total += int(np.count_nonzero(busW.a))
+    print("  cargo bus: %d hoppers, chute feet %s" % (len(bus), feet), flush=True)
+    json.dump(dict(sites=sites, bus_hoppers=len(bus), chute_feet=feet, sink=list(SF.SINK)), open(os.path.join(os.path.dirname(os.path.abspath(master)), "..", "docs", "skyfleet_info.json"), "w"), indent=1)
+    print("  sky fleet:", [(s_["name"], s_["tx"] + 8192, s_["tz"] + 8192) for s_ in sites], flush=True)
     # --- my own halls in free rectangles of the plateau ---------------------------------------------------------------------------------------------
     occ = np.zeros((pd, pw), dtype=bool)
     for (p, px, pz) in placements:

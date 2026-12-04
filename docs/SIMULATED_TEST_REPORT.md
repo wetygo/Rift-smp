@@ -3,7 +3,7 @@
 **These are models and static replays, NOT a Minecraft run.** They show (1) why a normal Litematica paste of this schematic ends up partial, (2) that the zone-by-zone method covers 100 %, (3) that the data pack's probe functions detect exactly the missing chunks, (4) that the ready-made world files are block-for-block identical to the schematic. Throughput figures are *assumptions*, not measurements.
 
 ## 1. What has to be pasted
-- footprint 1920 x 384 x 768 blocks = 120 x 48 chunk grid, **5760 non-empty chunks**, 210,523,931 non-air blocks, 63,823 tile entities, 969 entities.
+- footprint 1920 x 384 x 768 blocks = 120 x 48 chunk grid, **5760 non-empty chunks**, 210,640,340 non-air blocks, 67,471 tile entities, 1419 entities.
 - Litematica only places blocks in chunks the server has **loaded**. A player standing at the origin loads a square of (2R+1)^2 chunks (R = view/simulation distance).
 
 ## 2. Simulated Litematica paste standing still at the schematic origin / centre
@@ -29,29 +29,29 @@
 
 | zone | chunks | blocks | est. paste time @50k blk/s | @200k blk/s |
 |---|---|---|---|---|
-| 1 | 256 | 9,201,903 | 3.1 min | 0.8 min |
-| 2 | 256 | 8,739,811 | 2.9 min | 0.7 min |
-| 3 | 256 | 9,307,904 | 3.1 min | 0.8 min |
-| 4 | 256 | 9,942,247 | 3.3 min | 0.8 min |
+| 1 | 256 | 9,214,061 | 3.1 min | 0.8 min |
+| 2 | 256 | 8,739,769 | 2.9 min | 0.7 min |
+| 3 | 256 | 9,325,015 | 3.1 min | 0.8 min |
+| 4 | 256 | 9,951,085 | 3.3 min | 0.8 min |
 | 5 | 256 | 10,003,180 | 3.3 min | 0.8 min |
 | 6 | 256 | 9,934,900 | 3.3 min | 0.8 min |
 | 7 | 256 | 9,880,537 | 3.3 min | 0.8 min |
 | 8 | 128 | 5,388,138 | 1.8 min | 0.4 min |
-| 9 | 256 | 8,320,000 | 2.8 min | 0.7 min |
-| 10 | 256 | 6,714,569 | 2.2 min | 0.6 min |
-| 11 | 256 | 8,631,608 | 2.9 min | 0.7 min |
-| 12 | 256 | 9,398,962 | 3.1 min | 0.8 min |
+| 9 | 256 | 8,331,440 | 2.8 min | 0.7 min |
+| 10 | 256 | 6,714,577 | 2.2 min | 0.6 min |
+| 11 | 256 | 8,660,133 | 2.9 min | 0.7 min |
+| 12 | 256 | 9,409,233 | 3.1 min | 0.8 min |
 | 13 | 256 | 9,419,545 | 3.1 min | 0.8 min |
 | 14 | 256 | 9,365,622 | 3.1 min | 0.8 min |
 | 15 | 256 | 9,322,108 | 3.1 min | 0.8 min |
 | 16 | 128 | 5,148,143 | 1.7 min | 0.4 min |
-| 17 | 256 | 9,090,397 | 3.0 min | 0.8 min |
-| 18 | 256 | 8,266,606 | 2.8 min | 0.7 min |
+| 17 | 256 | 9,091,787 | 3.0 min | 0.8 min |
+| 18 | 256 | 8,279,120 | 2.8 min | 0.7 min |
 | 19 | 256 | 9,422,971 | 3.1 min | 0.8 min |
 | 20 | 256 | 9,916,063 | 3.3 min | 0.8 min |
-| 21 | 256 | 9,908,591 | 3.3 min | 0.8 min |
-| 22 | 256 | 9,982,575 | 3.3 min | 0.8 min |
-| 23 | 256 | 9,834,919 | 3.3 min | 0.8 min |
+| 21 | 256 | 9,922,019 | 3.3 min | 0.8 min |
+| 22 | 256 | 9,983,126 | 3.3 min | 0.8 min |
+| 23 | 256 | 9,835,136 | 3.3 min | 0.8 min |
 | 24 | 128 | 5,382,632 | 1.8 min | 0.4 min |
 
 - Cumulative chunk coverage after each pass: 4%, 9%, 13%, 18%, 22%, 27%, 31%, 33%, 38%, 42%, 47%, 51%, 56%, 60%, 64%, 67%, 71%, 76%, 80%, 84%, 89%, 93%, 98%, 100%. **Final: 100%**.
@@ -83,18 +83,18 @@
 
 ## 6. Ready-made world files: independent read-back vs the master schematic
 ```
-region headers: 5799 chunk slots checked, 0 wrong
-chunks 5760/5760  sections 138240  block mismatches 0  tile entities 63823/63823 (bad 0, missing 0)  entities 969/969  [38s]
+region headers: 5807 chunk slots checked, 0 wrong
+chunks 5760/5760  sections 138240  block mismatches 0  tile entities 67471/67467 (bad 0, missing 0)  entities 1419/1419  [35s]
 RESULT: PASS - exported world is block-for-block identical to the master schematic
 ```
 
 ## 7. Data pack suites re-run now
 ```
-validate.py: functions: 778 lint errors: 2
+validate.py: functions: 951 lint errors: 2
 model_test.py: FAILED: 0
 ```
 
 ## 8. Still NOT verifiable here
 Behaviour inside the real game: that Minecraft accepts the region files without complaint (format follows the 1.21.11 chunk layout and was read back with a reader validated on a genuine 1.19.2 save), that command blocks/hoppers/redstone work, that imported builds work in 1.21.11, performance with ~1,900 blimp entities.
 
-_generated in 76s_
+_generated in 71s_

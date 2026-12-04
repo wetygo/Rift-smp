@@ -32,7 +32,8 @@ def add(P):
         "# macro: dx,dy,dz = destination dispenser relative to the sending room's mail command block, s = slot",
         "$item replace block ~$(dx) ~$(dy) ~$(dz) container.$(s) from block ~ ~1 ~ container.$(s)",
         "$item replace block ~ ~1 ~ container.$(s) with minecraft:air",
-        '$execute positioned ~$(dx) ~$(dy) ~$(dz) run title @a[distance=..8] actionbar {"text":"You have mail in your dispenser","color":"gold"}'])
+        '$execute positioned ~$(dx) ~$(dy) ~$(dz) run title @a[distance=..8] actionbar {"text":"You have mail in your dispenser","color":"gold"}',
+        "$execute positioned ~$(dx) ~$(dy) ~$(dz) run playsound minecraft:block.note_block.chime master @a[distance=..16] ~ ~ ~ 1 1.2"])
     for src in rooms:
         sx, sy, sz = src["mail_cb"]
         P.fn(f"mail/room_{src['n']}", [f"# room {src['n']} mailbox (command block under the dispenser): books titled with another room's number are forwarded there"] +

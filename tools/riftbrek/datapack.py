@@ -391,8 +391,12 @@ def build(root):
         "scoreboard players set #GLOBAL rb_lock 1",
         'tellraw @a {"text":"RIFTBREK LOCKDOWN: secure facilities closed by staff.","color":"red"}',
         'title @a title {"text":"LOCKDOWN","color":"red","bold":true}',
-        "execute as @a at @s run playsound minecraft:block.bell.use master @s ~ ~ ~ 1 0.6"])
+        "execute as @a at @s run playsound minecraft:block.bell.use master @s ~ ~ ~ 1 0.6",
+        "function riftbrek:privacy/lava_all_on"])
+    P.fn("privacy/lava_all_on", ["# filled in by tools/lava_functions.py once the world is built (every BAT lava privacy window: lava into the channel)"])
+    P.fn("privacy/lava_all_off", ["# filled in by tools/lava_functions.py once the world is built (every BAT lava privacy window: channel back to air)"])
     P.fn("admin/lockdown_off", [
+        "function riftbrek:privacy/lava_all_off",
         "scoreboard players set #GLOBAL rb_lock 0",
         'tellraw @a {"text":"RIFTBREK LOCKDOWN LIFTED.","color":"green"}'])
     P.fn("admin/incident", [

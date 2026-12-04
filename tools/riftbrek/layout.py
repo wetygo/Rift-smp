@@ -122,6 +122,8 @@ FORCELOAD = [
     ("industry hall B7", 48, 470, 262, 610),
     ("synthesis hall B11", 200, 280, 330, 330),
     ("checkpoint / chunk-ban square", 352, 652, 415, 712),
+    ("sky dock cargo bus (north half)", 556, 90, 750, 285),
+    ("sky dock cargo bus (south half)", 556, 286, 750, 478),
 ]
 SYNTH = [  # (name, entity loot table, label)
     ("iron", "minecraft:entities/iron_golem", "IRON"),

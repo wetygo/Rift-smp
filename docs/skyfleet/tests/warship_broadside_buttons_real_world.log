@@ -1,0 +1,4 @@
+button: stone_button | primed TNT entity present: true | fireball present: false 
+[06:15:02] [Server thread/INFO]: 8234, 246, 8385 has the following block data: [{count: 63, Slot: 0b, id: "minecraft:tnt"}, {count: 64, Slot: 1b, id: "minecraft:fire_charge"}]
+button: stone_button | primed TNT entity present: true | fireball present: false 
+[06:15:09] [Server thread/INFO]: 8234, 246, 8385 has the following block data: [{count: 62, Slot: 0b, id: "minecraft:tnt"}, {count: 64, Slot: 1b, id: "minecraft:fire_charge"}]

@@ -1,0 +1,14 @@
+16408 palette entries across all regions checked against 1.21.11 blocks + state properties: **0 problems**
+
+## 2. Data-pack commands vs the real command grammar
+68587 command lines checked: **1 rejected**
+- riftbrek:setup/gamerules:3: `gamerule minecraft:command_block_output false`
+
+## 3. Item / entity / effect / particle / sound ids
+- ids in data-pack commands not found in the 1.21.11 registries: **4**
+  - `minecraft:command_block_output` in riftbrek:setup/gamerules
+  - `minecraft:custom_data` in riftbrek:id/check, riftbrek:id/give
+  - `minecraft:dyed_color` in riftbrek:pandora/become_navi
+  - `minecraft:overworld` in riftbrek:admin/verify_do, riftbrek:lockdown/curse_all_do
+- item ids inside tile entities / entities of the schematic not in the registry: **0**
+- entity types in the schematic not in the registry: **0**

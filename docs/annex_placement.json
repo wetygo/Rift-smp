@@ -555,12 +555,69 @@
   "warn": {}
  },
  {
+  "name": "CLM Chunk Loader (Large)",
+  "file": "CLM (Large).litematic",
+  "author": "Wildezz",
+  "community": "Wildezz",
+  "purple": true,
+  "x": 1068,
+  "y": 141,
+  "z": 617,
+  "size": [
+   53,
+   17,
+   19
+  ],
+  "dv": 4556,
+  "tiles": 753,
+  "ents": 222,
+  "warn": {}
+ },
+ {
+  "name": "CLM Chunk Loader (Medium)",
+  "file": "CLM (Medium).litematic",
+  "author": "Wildezz",
+  "community": "Wildezz",
+  "purple": true,
+  "x": 1131,
+  "y": 141,
+  "z": 617,
+  "size": [
+   41,
+   17,
+   19
+  ],
+  "dv": 4556,
+  "tiles": 563,
+  "ents": 150,
+  "warn": {}
+ },
+ {
+  "name": "CLM Chunk Loader (Small)",
+  "file": "CLM (Small).litematic",
+  "author": "Wildezz",
+  "community": "Wildezz",
+  "purple": true,
+  "x": 1182,
+  "y": 141,
+  "z": 617,
+  "size": [
+   29,
+   17,
+   19
+  ],
+  "dv": 4556,
+  "tiles": 369,
+  "ents": 78,
+  "warn": {}
+ },
+ {
   "name": "2D 1728 Furnace Array",
   "file": "2D 1728 Furnace Array.litematic",
   "author": "Wildezz",
   "community": "Wildezz",
   "purple": true,
-  "x": 1068,
+  "x": 1221,
   "y": 141,
   "z": 617,
   "size": [
@@ -579,7 +636,7 @@
   "author": "SandCaribou1890 / Pando_UwU / Kvil",
   "community": "Wave Bolt (Storage Tech)",
   "purple": false,
-  "x": 1094,
+  "x": 1247,
   "y": 141,
   "z": 617,
   "size": [
@@ -598,7 +655,7 @@
   "author": "SandCaribou1890 / Pando_UwU / Kvil",
   "community": "Wave Bolt (Storage Tech)",
   "purple": false,
-  "x": 1142,
+  "x": 1295,
   "y": 141,
   "z": 617,
   "size": [
@@ -617,7 +674,7 @@
   "author": "SandCaribou1890 / Pando_UwU / Kvil",
   "community": "Wave Bolt (Storage Tech)",
   "purple": false,
-  "x": 1190,
+  "x": 1343,
   "y": 141,
   "z": 617,
   "size": [
@@ -636,7 +693,7 @@
   "author": "SandCaribou1890 / Pando_UwU / Kvil",
   "community": "Wave Bolt (Storage Tech)",
   "purple": false,
-  "x": 1208,
+  "x": 1361,
   "y": 141,
   "z": 617,
   "size": [
@@ -655,7 +712,7 @@
   "author": "SandCaribou1890 / Pando_UwU / Kvil",
   "community": "Wave Bolt (Storage Tech)",
   "purple": false,
-  "x": 1230,
+  "x": 1383,
   "y": 141,
   "z": 617,
   "size": [
@@ -674,7 +731,7 @@
   "author": "SandCaribou1890 / Pando_UwU / Kvil",
   "community": "Wave Bolt (Storage Tech)",
   "purple": false,
-  "x": 1248,
+  "x": 1401,
   "y": 141,
   "z": 617,
   "size": [
@@ -693,7 +750,7 @@
   "author": "SandCaribou1890 / Pando_UwU / Kvil",
   "community": "Wave Bolt (Storage Tech)",
   "purple": false,
-  "x": 1270,
+  "x": 1423,
   "y": 141,
   "z": 617,
   "size": [
@@ -712,7 +769,7 @@
   "author": "SandCaribou1890 / Pando_UwU / Kvil",
   "community": "Wave Bolt (Storage Tech)",
   "purple": false,
-  "x": 1291,
+  "x": 1444,
   "y": 141,
   "z": 617,
   "size": [
@@ -731,7 +788,7 @@
   "author": "SandCaribou1890 / Pando_UwU / Kvil",
   "community": "Wave Bolt (Storage Tech)",
   "purple": false,
-  "x": 1312,
+  "x": 1465,
   "y": 141,
   "z": 617,
   "size": [
@@ -750,7 +807,7 @@
   "author": "SandCaribou1890 / Pando_UwU / Kvil",
   "community": "Wave Bolt (Storage Tech)",
   "purple": false,
-  "x": 1331,
+  "x": 1484,
   "y": 141,
   "z": 617,
   "size": [
@@ -769,7 +826,7 @@
   "author": "SandCaribou1890 / Pando_UwU / Kvil",
   "community": "Wave Bolt (Storage Tech)",
   "purple": false,
-  "x": 1350,
+  "x": 1503,
   "y": 141,
   "z": 617,
   "size": [
@@ -788,7 +845,7 @@
   "author": "SandCaribou1890 / Pando_UwU / Kvil",
   "community": "Wave Bolt (Storage Tech)",
   "purple": false,
-  "x": 1370,
+  "x": 1523,
   "y": 141,
   "z": 617,
   "size": [
@@ -807,7 +864,7 @@
   "author": "SandCaribou1890 / Pando_UwU / Kvil",
   "community": "Wave Bolt (Storage Tech)",
   "purple": false,
-  "x": 1389,
+  "x": 1542,
   "y": 141,
   "z": 617,
   "size": [
@@ -826,7 +883,7 @@
   "author": "SandCaribou1890 / Pando_UwU / Kvil",
   "community": "Wave Bolt (Storage Tech)",
   "purple": false,
-  "x": 1404,
+  "x": 1557,
   "y": 141,
   "z": 617,
   "size": [
@@ -845,7 +902,7 @@
   "author": "SandCaribou1890 / Pando_UwU / Kvil",
   "community": "Wave Bolt (Storage Tech)",
   "purple": false,
-  "x": 1420,
+  "x": 1573,
   "y": 141,
   "z": 617,
   "size": [
@@ -864,7 +921,7 @@
   "author": "SandCaribou1890 / Pando_UwU / Kvil",
   "community": "Wave Bolt (Storage Tech)",
   "purple": false,
-  "x": 1439,
+  "x": 1592,
   "y": 141,
   "z": 617,
   "size": [
@@ -883,7 +940,7 @@
   "author": "SandCaribou1890 / Pando_UwU / Kvil",
   "community": "Wave Bolt (Storage Tech)",
   "purple": false,
-  "x": 1458,
+  "x": 1611,
   "y": 141,
   "z": 617,
   "size": [
@@ -902,7 +959,7 @@
   "author": "SandCaribou1890 / Pando_UwU / Kvil",
   "community": "Wave Bolt (Storage Tech)",
   "purple": false,
-  "x": 1478,
+  "x": 1631,
   "y": 141,
   "z": 617,
   "size": [
@@ -921,7 +978,7 @@
   "author": "SandCaribou1890 / Pando_UwU / Kvil",
   "community": "Wave Bolt (Storage Tech)",
   "purple": false,
-  "x": 1497,
+  "x": 1650,
   "y": 141,
   "z": 617,
   "size": [
@@ -940,7 +997,7 @@
   "author": "SandCaribou1890 / Pando_UwU / Kvil",
   "community": "Wave Bolt (Storage Tech)",
   "purple": false,
-  "x": 1512,
+  "x": 1665,
   "y": 141,
   "z": 617,
   "size": [

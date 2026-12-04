@@ -1,0 +1,17 @@
+PASS bubble elevator CARGO-1 HAULER: item rises in the UP shaft  y79 -> y254.2 (landing y252)
+PASS bubble elevator CARGO-1 HAULER: item sinks in the DOWN shaft  y250 -> y77.0
+PASS bubble elevator CARGO-2 HAULER: item rises in the UP shaft  y79 -> y253.8 (landing y252)
+PASS bubble elevator CARGO-2 HAULER: item sinks in the DOWN shaft  y250 -> y77.0
+PASS bubble elevator CARGO-3 HAULER: item rises in the UP shaft  y79 -> y254.4 (landing y252)
+PASS bubble elevator CARGO-3 HAULER: item sinks in the DOWN shaft  y250 -> y77.0
+PASS bubble elevator CARGO-4 HAULER: item rises in the UP shaft  y79 -> y254.0 (landing y252)
+PASS bubble elevator CARGO-4 HAULER: item sinks in the DOWN shaft  y250 -> y77.0
+PASS bubble elevator WARSHIP-1 LANCE: item rises in the UP shaft  y79 -> y239.1 (landing y237)
+PASS bubble elevator WARSHIP-1 LANCE: item sinks in the DOWN shaft  y235 -> y77.0
+PASS bubble elevator WARSHIP-2 BASTION: item rises in the UP shaft  y79 -> y238.9 (landing y237)
+PASS bubble elevator WARSHIP-2 BASTION: item sinks in the DOWN shaft  y235 -> y77.0
+PASS bubble elevator WARSHIP-3 TALON: item rises in the UP shaft  y79 -> y239.5 (landing y237)
+PASS bubble elevator WARSHIP-3 TALON: item sinks in the DOWN shaft  y235 -> y77.0
+PASS bubble elevator WARSHIP-4 AEGIS: item rises in the UP shaft  y79 -> y238.8 (landing y237)
+PASS bubble elevator WARSHIP-4 AEGIS: item sinks in the DOWN shaft  y235 -> y77.0
+SUMMARY 16/16

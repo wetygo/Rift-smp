@@ -24,6 +24,6 @@ Run with `tools/audit_live.py`, `tools/haven_livetest.py` and `tools/scan_ticks.
 - Sorter hall B, the B7 industry crop plots / smelters, the B8 rail + ice transit and the B11 synthesis hall are command-block / vanilla builds that were checked earlier but not re-run in this audit.
 - Nothing was tried with a real player.
 
-**Removed on request:** the Wildezz Full Dam, the three CLM chunk-loader builds, and the Airlander 10 / blimp (docks, ship, `blimp/*` and `admin/blimp_*` functions; the terminal building remains as the Transit Terminal).
+**Removed on request (later restored, see `docs/SKYFLEET.md`):** the Wildezz Full Dam (now on its own pad), the three CLM chunk-loader builds (back in the Mega Building) and the Airlander 10 (8 static real-block ships on sky docks; the old moving display-entity blimp and its `blimp/*` functions stay removed).
 
 **Decoration:** every partitioned room in the wings and the ward now has a type (bedroom, kitchen, library, armory, forge, lab, workshop, shop, classroom, guardroom, ward, stable, storage, office, lounge, hall, dining) with matching working furniture (beds, furnaces / smokers / blast furnaces, brewing stands, anvils, grindstones, looms, stonecutters, bookshelves, lecterns, enchanting tables ...), carpet and lanterns; the ward avenues have benches and flower planters.

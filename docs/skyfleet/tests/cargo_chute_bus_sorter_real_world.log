@@ -1,0 +1,9 @@
+put 5 x redstone into the CARGO IN barrel of CARGO-1 HAULER at (8928,252,8298)
+put 5 x emerald into the CARGO IN barrel of CARGO-2 HAULER at (8928,252,8424)
+put 5 x copper_ingot into the CARGO IN barrel of CARGO-3 HAULER at (8928,252,8538)
+put 5 x quartz into the CARGO IN barrel of CARGO-4 HAULER at (8934,252,8636)
+PASS redstone from CARGO-1 HAULER arrived in Sorter A category chest(s) at [(8774, 38, 8666)]
+PASS emerald from CARGO-2 HAULER arrived in Sorter A category chest(s) at [(8776, 38, 8666)]
+PASS copper_ingot from CARGO-3 HAULER arrived in Sorter A category chest(s) at [(8770, 38, 8666)]
+PASS quartz from CARGO-4 HAULER arrived in Sorter A category chest(s) at [(8774, 38, 8666)]
+SUMMARY 4/4

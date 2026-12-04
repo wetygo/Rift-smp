@@ -33,24 +33,27 @@ All builds below are extra regions of the MASTER `.litematic`, on a grass platea
 | Gemini TNT Storage v1.4.1/v1.2.2 | hykn55 | Storage Tech | 945, 141, 617 | 23 x 31 x 28 | 3700 | no (original colours) |
 | Wave Bolt - 4 Hexit Bolt Station v1.0.6 | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 978, 141, 617 | 35 x 12 x 27 | 3953 | no (original colours) |
 | Wave Bolt - 4 Hexit Bolt Station v1.0.6 | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1023, 141, 617 | 35 x 12 x 27 | 3953 | no (original colours) |
-| 2D 1728 Furnace Array | Wildezz | Wildezz | 1068, 141, 617 | 16 x 2 x 16 | 4671 | yes |
-| Wave Bolt - Diagonal Bolt | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1094, 141, 617 | 38 x 4 x 12 | 3953 | no (original colours) |
-| Wave Bolt - Diagonal Bolt | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1142, 141, 617 | 38 x 4 x 12 | 3953 | no (original colours) |
-| Wave Bolt - 4 Hexit Subnet Transition v1.0.4 | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1190, 141, 617 | 8 x 4 x 11 | 3953 | no (original colours) |
-| Wave Bolt - Corner Bolt | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1208, 141, 617 | 12 x 3 x 11 | 3953 | no (original colours) |
-| Wave Bolt - 4 Hexit Subnet Transition v1.0.4 | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1230, 141, 617 | 8 x 4 x 11 | 3953 | no (original colours) |
-| Wave Bolt - Corner Bolt | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1248, 141, 617 | 12 x 3 x 11 | 3953 | no (original colours) |
-| Wave Bolt - Diagonal Bolt Flying Machine Kvil v1.0.0 | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1270, 141, 617 | 11 x 5 x 10 | 3953 | no (original colours) |
-| Wave Bolt - Diagonal Bolt Flying Machine Kvil v1.0.0 | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1291, 141, 617 | 11 x 5 x 10 | 3953 | no (original colours) |
-| Wave Bolt - 6w Floor Placer v1.0.0 | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1312, 141, 617 | 9 x 3 x 5 | 3953 | no (original colours) |
-| Wave Bolt - Block Pusher (downwards) v1.0.0 | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1331, 141, 617 | 9 x 4 x 5 | 3953 | no (original colours) |
-| Wave Bolt - Bolt 6w Lane Splitter v1.0.1 | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1350, 141, 617 | 10 x 2 x 5 | 3953 | no (original colours) |
-| Wave Bolt - Bolt Block Puller (simpler) v1.0.0 | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1370, 141, 617 | 9 x 3 x 5 | 3953 | no (original colours) |
-| Wave Bolt - Diagonal Rail Curver Kvil | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1389, 141, 617 | 5 x 3 x 5 | 3953 | no (original colours) |
-| Wave Bolt - Rail Curver | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1404, 141, 617 | 6 x 4 x 5 | 3120 | no (original colours) |
-| Wave Bolt - 6w Floor Placer v1.0.0 | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1420, 141, 617 | 9 x 3 x 5 | 3953 | no (original colours) |
-| Wave Bolt - Block Pusher (downwards) v1.0.0 | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1439, 141, 617 | 9 x 4 x 5 | 3953 | no (original colours) |
-| Wave Bolt - Bolt 6w Lane Splitter v1.0.1 | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1458, 141, 617 | 10 x 2 x 5 | 3953 | no (original colours) |
-| Wave Bolt - Bolt Block Puller (simpler) v1.0.0 | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1478, 141, 617 | 9 x 3 x 5 | 3953 | no (original colours) |
-| Wave Bolt - Diagonal Rail Curver Kvil | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1497, 141, 617 | 5 x 3 x 5 | 3953 | no (original colours) |
-| Wave Bolt - Rail Curver | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1512, 141, 617 | 6 x 4 x 5 | 3120 | no (original colours) |
+| CLM Chunk Loader (Large) | Wildezz | Wildezz | 1068, 141, 617 | 53 x 17 x 19 | 4556 | yes |
+| CLM Chunk Loader (Medium) | Wildezz | Wildezz | 1131, 141, 617 | 41 x 17 x 19 | 4556 | yes |
+| CLM Chunk Loader (Small) | Wildezz | Wildezz | 1182, 141, 617 | 29 x 17 x 19 | 4556 | yes |
+| 2D 1728 Furnace Array | Wildezz | Wildezz | 1221, 141, 617 | 16 x 2 x 16 | 4671 | yes |
+| Wave Bolt - Diagonal Bolt | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1247, 141, 617 | 38 x 4 x 12 | 3953 | no (original colours) |
+| Wave Bolt - Diagonal Bolt | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1295, 141, 617 | 38 x 4 x 12 | 3953 | no (original colours) |
+| Wave Bolt - 4 Hexit Subnet Transition v1.0.4 | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1343, 141, 617 | 8 x 4 x 11 | 3953 | no (original colours) |
+| Wave Bolt - Corner Bolt | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1361, 141, 617 | 12 x 3 x 11 | 3953 | no (original colours) |
+| Wave Bolt - 4 Hexit Subnet Transition v1.0.4 | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1383, 141, 617 | 8 x 4 x 11 | 3953 | no (original colours) |
+| Wave Bolt - Corner Bolt | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1401, 141, 617 | 12 x 3 x 11 | 3953 | no (original colours) |
+| Wave Bolt - Diagonal Bolt Flying Machine Kvil v1.0.0 | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1423, 141, 617 | 11 x 5 x 10 | 3953 | no (original colours) |
+| Wave Bolt - Diagonal Bolt Flying Machine Kvil v1.0.0 | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1444, 141, 617 | 11 x 5 x 10 | 3953 | no (original colours) |
+| Wave Bolt - 6w Floor Placer v1.0.0 | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1465, 141, 617 | 9 x 3 x 5 | 3953 | no (original colours) |
+| Wave Bolt - Block Pusher (downwards) v1.0.0 | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1484, 141, 617 | 9 x 4 x 5 | 3953 | no (original colours) |
+| Wave Bolt - Bolt 6w Lane Splitter v1.0.1 | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1503, 141, 617 | 10 x 2 x 5 | 3953 | no (original colours) |
+| Wave Bolt - Bolt Block Puller (simpler) v1.0.0 | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1523, 141, 617 | 9 x 3 x 5 | 3953 | no (original colours) |
+| Wave Bolt - Diagonal Rail Curver Kvil | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1542, 141, 617 | 5 x 3 x 5 | 3953 | no (original colours) |
+| Wave Bolt - Rail Curver | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1557, 141, 617 | 6 x 4 x 5 | 3120 | no (original colours) |
+| Wave Bolt - 6w Floor Placer v1.0.0 | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1573, 141, 617 | 9 x 3 x 5 | 3953 | no (original colours) |
+| Wave Bolt - Block Pusher (downwards) v1.0.0 | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1592, 141, 617 | 9 x 4 x 5 | 3953 | no (original colours) |
+| Wave Bolt - Bolt 6w Lane Splitter v1.0.1 | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1611, 141, 617 | 10 x 2 x 5 | 3953 | no (original colours) |
+| Wave Bolt - Bolt Block Puller (simpler) v1.0.0 | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1631, 141, 617 | 9 x 3 x 5 | 3953 | no (original colours) |
+| Wave Bolt - Diagonal Rail Curver Kvil | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1650, 141, 617 | 5 x 3 x 5 | 3953 | no (original colours) |
+| Wave Bolt - Rail Curver | SandCaribou1890 / Pando_UwU / Kvil | Wave Bolt (Storage Tech) | 1665, 141, 617 | 6 x 4 x 5 | 3120 | no (original colours) |
