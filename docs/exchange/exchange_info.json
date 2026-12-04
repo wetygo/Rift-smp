@@ -1,0 +1,1389 @@
+{
+ "dest": [
+  [
+   "courtyard bench",
+   8439,
+   77,
+   8673
+  ],
+  [
+   "gate",
+   8441,
+   77,
+   8638
+  ],
+  [
+   "promenade N",
+   8441,
+   77,
+   8660
+  ],
+  [
+   "promenade S",
+   8441,
+   77,
+   8725
+  ],
+  [
+   "suite G01 bed",
+   8446,
+   77,
+   8646
+  ],
+  [
+   "suite G01 storage",
+   8449,
+   77,
+   8646
+  ],
+  [
+   "suite G01 desk",
+   8448,
+   77,
+   8646
+  ],
+  [
+   "suite G02 bed",
+   8453,
+   77,
+   8646
+  ],
+  [
+   "suite G02 storage",
+   8456,
+   77,
+   8646
+  ],
+  [
+   "suite G02 desk",
+   8455,
+   77,
+   8646
+  ],
+  [
+   "suite G03 bed",
+   8460,
+   77,
+   8646
+  ],
+  [
+   "suite G03 storage",
+   8463,
+   77,
+   8646
+  ],
+  [
+   "suite G03 desk",
+   8462,
+   77,
+   8646
+  ],
+  [
+   "suite G04 bed",
+   8467,
+   77,
+   8646
+  ],
+  [
+   "suite G04 storage",
+   8470,
+   77,
+   8646
+  ],
+  [
+   "suite G04 desk",
+   8469,
+   77,
+   8646
+  ],
+  [
+   "suite G05 bed",
+   8474,
+   77,
+   8646
+  ],
+  [
+   "suite G05 storage",
+   8477,
+   77,
+   8646
+  ],
+  [
+   "suite G05 desk",
+   8476,
+   77,
+   8646
+  ],
+  [
+   "suite G06 bed",
+   8446,
+   77,
+   8664
+  ],
+  [
+   "suite G06 storage",
+   8449,
+   77,
+   8664
+  ],
+  [
+   "suite G06 desk",
+   8448,
+   77,
+   8664
+  ],
+  [
+   "suite G07 bed",
+   8453,
+   77,
+   8664
+  ],
+  [
+   "suite G07 storage",
+   8456,
+   77,
+   8664
+  ],
+  [
+   "suite G07 desk",
+   8455,
+   77,
+   8664
+  ],
+  [
+   "suite G08 bed",
+   8460,
+   77,
+   8664
+  ],
+  [
+   "suite G08 storage",
+   8463,
+   77,
+   8664
+  ],
+  [
+   "suite G08 desk",
+   8462,
+   77,
+   8664
+  ],
+  [
+   "suite G09 bed",
+   8467,
+   77,
+   8664
+  ],
+  [
+   "suite G09 storage",
+   8470,
+   77,
+   8664
+  ],
+  [
+   "suite G09 desk",
+   8469,
+   77,
+   8664
+  ],
+  [
+   "suite G10 bed",
+   8474,
+   77,
+   8664
+  ],
+  [
+   "suite G10 storage",
+   8477,
+   77,
+   8664
+  ],
+  [
+   "suite G10 desk",
+   8476,
+   77,
+   8664
+  ],
+  [
+   "suite U01 bed",
+   8446,
+   82,
+   8646
+  ],
+  [
+   "suite U01 storage",
+   8449,
+   82,
+   8646
+  ],
+  [
+   "suite U01 desk",
+   8448,
+   82,
+   8646
+  ],
+  [
+   "suite U02 bed",
+   8453,
+   82,
+   8646
+  ],
+  [
+   "suite U02 storage",
+   8456,
+   82,
+   8646
+  ],
+  [
+   "suite U02 desk",
+   8455,
+   82,
+   8646
+  ],
+  [
+   "suite U03 bed",
+   8460,
+   82,
+   8646
+  ],
+  [
+   "suite U03 storage",
+   8463,
+   82,
+   8646
+  ],
+  [
+   "suite U03 desk",
+   8462,
+   82,
+   8646
+  ],
+  [
+   "suite U04 bed",
+   8467,
+   82,
+   8646
+  ],
+  [
+   "suite U04 storage",
+   8470,
+   82,
+   8646
+  ],
+  [
+   "suite U04 desk",
+   8469,
+   82,
+   8646
+  ],
+  [
+   "suite U05 bed",
+   8474,
+   82,
+   8646
+  ],
+  [
+   "suite U05 storage",
+   8477,
+   82,
+   8646
+  ],
+  [
+   "suite U05 desk",
+   8476,
+   82,
+   8646
+  ],
+  [
+   "suite U06 bed",
+   8446,
+   82,
+   8664
+  ],
+  [
+   "suite U06 storage",
+   8449,
+   82,
+   8664
+  ],
+  [
+   "suite U06 desk",
+   8448,
+   82,
+   8664
+  ],
+  [
+   "suite U07 bed",
+   8453,
+   82,
+   8664
+  ],
+  [
+   "suite U07 storage",
+   8456,
+   82,
+   8664
+  ],
+  [
+   "suite U07 desk",
+   8455,
+   82,
+   8664
+  ],
+  [
+   "suite U08 bed",
+   8460,
+   82,
+   8664
+  ],
+  [
+   "suite U08 storage",
+   8463,
+   82,
+   8664
+  ],
+  [
+   "suite U08 desk",
+   8462,
+   82,
+   8664
+  ],
+  [
+   "suite U09 bed",
+   8467,
+   82,
+   8664
+  ],
+  [
+   "suite U09 storage",
+   8470,
+   82,
+   8664
+  ],
+  [
+   "suite U09 desk",
+   8469,
+   82,
+   8664
+  ],
+  [
+   "suite U10 bed",
+   8474,
+   82,
+   8664
+  ],
+  [
+   "suite U10 storage",
+   8477,
+   82,
+   8664
+  ],
+  [
+   "suite U10 desk",
+   8476,
+   82,
+   8664
+  ],
+  [
+   "roof hatch ladder foot",
+   8445,
+   82,
+   8655
+  ],
+  [
+   "quarters main entrance",
+   8443,
+   77,
+   8654
+  ],
+  [
+   "quarters ground corridor west",
+   8446,
+   77,
+   8655
+  ],
+  [
+   "quarters ground corridor east",
+   8473,
+   77,
+   8655
+  ],
+  [
+   "quarters fire door outside",
+   8480,
+   77,
+   8655
+  ],
+  [
+   "quarters upper corridor west",
+   8446,
+   82,
+   8655
+  ],
+  [
+   "quarters upper corridor east",
+   8477,
+   82,
+   8655
+  ],
+  [
+   "quarters east stair foot",
+   8473,
+   77,
+   8654
+  ],
+  [
+   "quarters east stair head",
+   8478,
+   82,
+   8655
+  ],
+  [
+   "quarters west stair foot",
+   8451,
+   77,
+   8656
+  ],
+  [
+   "quarters west stair head",
+   8445,
+   82,
+   8656
+  ],
+  [
+   "dining bench A",
+   8409,
+   77,
+   8652
+  ],
+  [
+   "dining bench B",
+   8420,
+   77,
+   8654
+  ],
+  [
+   "commons entrance inside",
+   8414,
+   77,
+   8664
+  ],
+  [
+   "commons entrance outside",
+   8414,
+   77,
+   8668
+  ],
+  [
+   "kitchen service door outside",
+   8439,
+   77,
+   8660
+  ],
+  [
+   "kitchen smoker stand",
+   8436,
+   77,
+   8648
+  ],
+  [
+   "kitchen fuel stand",
+   8436,
+   77,
+   8649
+  ],
+  [
+   "kitchen counter",
+   8430,
+   77,
+   8646
+  ],
+  [
+   "kitchen island W",
+   8429,
+   77,
+   8655
+  ],
+  [
+   "kitchen island E",
+   8435,
+   77,
+   8656
+  ],
+  [
+   "kitchen food store",
+   8432,
+   77,
+   8664
+  ],
+  [
+   "stair A foot",
+   8405,
+   77,
+   8645
+  ],
+  [
+   "stair B foot",
+   8405,
+   77,
+   8664
+  ],
+  [
+   "stair A head",
+   8412,
+   83,
+   8645
+  ],
+  [
+   "stair B head",
+   8412,
+   83,
+   8664
+  ],
+  [
+   "ops dispatch",
+   8414,
+   83,
+   8646
+  ],
+  [
+   "ops logistics",
+   8419,
+   83,
+   8646
+  ],
+  [
+   "ops engineering",
+   8424,
+   83,
+   8646
+  ],
+  [
+   "ops quartermaster",
+   8429,
+   83,
+   8646
+  ],
+  [
+   "ops medical",
+   8434,
+   83,
+   8646
+  ],
+  [
+   "roof hatch ladder foot",
+   8405,
+   83,
+   8655
+  ],
+  [
+   "ops central lectern",
+   8423,
+   83,
+   8654
+  ],
+  [
+   "ops map west",
+   8415,
+   83,
+   8655
+  ],
+  [
+   "ops map east",
+   8432,
+   83,
+   8655
+  ],
+  [
+   "ops stairs A head",
+   8413,
+   83,
+   8646
+  ],
+  [
+   "ops stairs B head",
+   8413,
+   83,
+   8664
+  ],
+  [
+   "ops roof hatch",
+   8406,
+   83,
+   8655
+  ],
+  [
+   "foundry line 1 stand",
+   8448,
+   77,
+   8682
+  ],
+  [
+   "foundry line 1 rear",
+   8448,
+   77,
+   8680
+  ],
+  [
+   "foundry line 2 stand",
+   8454,
+   77,
+   8682
+  ],
+  [
+   "foundry line 2 rear",
+   8454,
+   77,
+   8680
+  ],
+  [
+   "foundry line 3 stand",
+   8460,
+   77,
+   8682
+  ],
+  [
+   "foundry line 3 rear",
+   8460,
+   77,
+   8680
+  ],
+  [
+   "foundry line 4 stand",
+   8466,
+   77,
+   8682
+  ],
+  [
+   "foundry line 4 rear",
+   8466,
+   77,
+   8680
+  ],
+  [
+   "starter stock",
+   8448,
+   77,
+   8696
+  ],
+  [
+   "workshop island 52 S",
+   8453,
+   77,
+   8696
+  ],
+  [
+   "workshop island 52 N",
+   8453,
+   77,
+   8692
+  ],
+  [
+   "workshop island 62 S",
+   8463,
+   77,
+   8696
+  ],
+  [
+   "workshop island 62 N",
+   8463,
+   77,
+   8692
+  ],
+  [
+   "workshop island 72 S",
+   8473,
+   77,
+   8696
+  ],
+  [
+   "workshop island 72 N",
+   8473,
+   77,
+   8692
+  ],
+  [
+   "workshop bench",
+   8451,
+   77,
+   8704
+  ],
+  [
+   "workshop barrels",
+   8462,
+   77,
+   8704
+  ],
+  [
+   "foundry main door outside",
+   8445,
+   77,
+   8692
+  ],
+  [
+   "foundry loading door outside",
+   8482,
+   77,
+   8692
+  ],
+  [
+   "foundry service door outside",
+   8445,
+   77,
+   8679
+  ],
+  [
+   "foundry maintenance aisle W",
+   8447,
+   77,
+   8679
+  ],
+  [
+   "foundry maintenance aisle E",
+   8479,
+   77,
+   8680
+  ],
+  [
+   "roof hatch ladder foot",
+   8480,
+   77,
+   8679
+  ],
+  [
+   "greenhouse door outside",
+   8426,
+   77,
+   8676
+  ],
+  [
+   "greenhouse aisle N",
+   8426,
+   77,
+   8682
+  ],
+  [
+   "greenhouse aisle S",
+   8426,
+   77,
+   8720
+  ],
+  [
+   "greenhouse side door outside",
+   8438,
+   77,
+   8700
+  ],
+  [
+   "greenhouse seed barrels",
+   8418,
+   77,
+   8681
+  ],
+  [
+   "greenhouse west bed path",
+   8424,
+   77,
+   8700
+  ],
+  [
+   "greenhouse east bed path",
+   8428,
+   77,
+   8700
+  ],
+  [
+   "greenhouse west farm lane",
+   8420,
+   77,
+   8693
+  ],
+  [
+   "greenhouse east farm lane",
+   8433,
+   77,
+   8707
+  ],
+  [
+   "greenhouse composter W",
+   8419,
+   77,
+   8681
+  ]
+ ],
+ "machines": [
+  {
+   "name": "kitchen smoker",
+   "kind": "smoker",
+   "furnace": [
+    8437,
+    79,
+    8648
+   ],
+   "feed": [
+    8437,
+    81,
+    8648
+   ],
+   "fuel": [
+    8437,
+    80,
+    8649
+   ],
+   "out": [
+    8437,
+    77,
+    8648
+   ],
+   "stand": [
+    8436,
+    77,
+    8648
+   ],
+   "recipe": [
+    "minecraft:beef",
+    "minecraft:cooked_beef"
+   ]
+  },
+  {
+   "name": "foundry line 1 IRON",
+   "kind": "blast_furnace",
+   "furnace": [
+    8448,
+    79,
+    8681
+   ],
+   "feed": [
+    8448,
+    81,
+    8681
+   ],
+   "fuel": [
+    8449,
+    80,
+    8681
+   ],
+   "out": [
+    8448,
+    77,
+    8681
+   ],
+   "stand": [
+    8448,
+    77,
+    8682
+   ],
+   "recipe": [
+    "minecraft:raw_iron",
+    "minecraft:iron_ingot"
+   ]
+  },
+  {
+   "name": "foundry line 2 COPPER",
+   "kind": "blast_furnace",
+   "furnace": [
+    8454,
+    79,
+    8681
+   ],
+   "feed": [
+    8454,
+    81,
+    8681
+   ],
+   "fuel": [
+    8455,
+    80,
+    8681
+   ],
+   "out": [
+    8454,
+    77,
+    8681
+   ],
+   "stand": [
+    8454,
+    77,
+    8682
+   ],
+   "recipe": [
+    "minecraft:raw_copper",
+    "minecraft:copper_ingot"
+   ]
+  },
+  {
+   "name": "foundry line 3 GLASS",
+   "kind": "furnace",
+   "furnace": [
+    8460,
+    79,
+    8681
+   ],
+   "feed": [
+    8460,
+    81,
+    8681
+   ],
+   "fuel": [
+    8461,
+    80,
+    8681
+   ],
+   "out": [
+    8460,
+    77,
+    8681
+   ],
+   "stand": [
+    8460,
+    77,
+    8682
+   ],
+   "recipe": [
+    "minecraft:sand",
+    "minecraft:glass"
+   ]
+  },
+  {
+   "name": "foundry line 4 BRICK",
+   "kind": "furnace",
+   "furnace": [
+    8466,
+    79,
+    8681
+   ],
+   "feed": [
+    8466,
+    81,
+    8681
+   ],
+   "fuel": [
+    8467,
+    80,
+    8681
+   ],
+   "out": [
+    8466,
+    77,
+    8681
+   ],
+   "stand": [
+    8466,
+    77,
+    8682
+   ],
+   "recipe": [
+    "minecraft:clay_ball",
+    "minecraft:brick"
+   ]
+  },
+  {
+   "name": "greenhouse",
+   "kind": "farm",
+   "crops": [
+    "wheat",
+    "carrots",
+    "potatoes",
+    "beetroots"
+   ]
+  }
+ ],
+ "signs": [
+  [
+   8441,
+   83,
+   8638,
+   [
+    "VANGUARD EXCHANGE",
+    "crew - commons - foundry",
+    "greenhouse"
+   ]
+  ],
+  [
+   8447,
+   80,
+   8654,
+   [
+    "SUITE G01",
+    "crew quarters"
+   ]
+  ],
+  [
+   8454,
+   80,
+   8654,
+   [
+    "SUITE G02",
+    "crew quarters"
+   ]
+  ],
+  [
+   8461,
+   80,
+   8654,
+   [
+    "SUITE G03",
+    "crew quarters"
+   ]
+  ],
+  [
+   8468,
+   80,
+   8654,
+   [
+    "SUITE G04",
+    "crew quarters"
+   ]
+  ],
+  [
+   8473,
+   80,
+   8654,
+   [
+    "SUITE G05",
+    "crew quarters"
+   ]
+  ],
+  [
+   8445,
+   80,
+   8656,
+   [
+    "SUITE G06",
+    "crew quarters"
+   ]
+  ],
+  [
+   8454,
+   80,
+   8656,
+   [
+    "SUITE G07",
+    "crew quarters"
+   ]
+  ],
+  [
+   8461,
+   80,
+   8656,
+   [
+    "SUITE G08",
+    "crew quarters"
+   ]
+  ],
+  [
+   8468,
+   80,
+   8656,
+   [
+    "SUITE G09",
+    "crew quarters"
+   ]
+  ],
+  [
+   8475,
+   80,
+   8656,
+   [
+    "SUITE G10",
+    "crew quarters"
+   ]
+  ],
+  [
+   8447,
+   85,
+   8654,
+   [
+    "SUITE U01",
+    "crew quarters"
+   ]
+  ],
+  [
+   8454,
+   85,
+   8654,
+   [
+    "SUITE U02",
+    "crew quarters"
+   ]
+  ],
+  [
+   8461,
+   85,
+   8654,
+   [
+    "SUITE U03",
+    "crew quarters"
+   ]
+  ],
+  [
+   8468,
+   85,
+   8654,
+   [
+    "SUITE U04",
+    "crew quarters"
+   ]
+  ],
+  [
+   8473,
+   85,
+   8654,
+   [
+    "SUITE U05",
+    "crew quarters"
+   ]
+  ],
+  [
+   8445,
+   85,
+   8656,
+   [
+    "SUITE U06",
+    "crew quarters"
+   ]
+  ],
+  [
+   8454,
+   85,
+   8656,
+   [
+    "SUITE U07",
+    "crew quarters"
+   ]
+  ],
+  [
+   8461,
+   85,
+   8656,
+   [
+    "SUITE U08",
+    "crew quarters"
+   ]
+  ],
+  [
+   8468,
+   85,
+   8656,
+   [
+    "SUITE U09",
+    "crew quarters"
+   ]
+  ],
+  [
+   8475,
+   85,
+   8656,
+   [
+    "SUITE U10",
+    "crew quarters"
+   ]
+  ],
+  [
+   8443,
+   80,
+   8653,
+   [
+    "CREW QUARTERS",
+    "20 suites, 2 decks"
+   ]
+  ],
+  [
+   8443,
+   80,
+   8657,
+   [
+    "CREW QUARTERS",
+    "main entrance"
+   ]
+  ],
+  [
+   8414,
+   80,
+   8667,
+   [
+    "DINING HALL"
+   ]
+  ],
+  [
+   8416,
+   80,
+   8667,
+   [
+    "COMMONS",
+    "mess hall - kitchen",
+    "operations above"
+   ]
+  ],
+  [
+   8439,
+   80,
+   8660,
+   [
+    "KITCHEN",
+    "service door"
+   ]
+  ],
+  [
+   8436,
+   79,
+   8647,
+   [
+    "KITCHEN LINE",
+    "smoker",
+    "top: raw food",
+    "bottom: cooked"
+   ]
+  ],
+  [
+   8436,
+   79,
+   8650,
+   [
+    "FUEL",
+    "coal / charcoal",
+    "side barrel"
+   ]
+  ],
+  [
+   8414,
+   85,
+   8645,
+   [
+    "DISPATCH"
+   ]
+  ],
+  [
+   8419,
+   85,
+   8645,
+   [
+    "LOGISTICS"
+   ]
+  ],
+  [
+   8424,
+   85,
+   8645,
+   [
+    "ENGINEERING"
+   ]
+  ],
+  [
+   8429,
+   85,
+   8645,
+   [
+    "QUARTERMASTER"
+   ]
+  ],
+  [
+   8434,
+   85,
+   8645,
+   [
+    "MEDICAL"
+   ]
+  ],
+  [
+   8405,
+   84,
+   8658,
+   [
+    "OPERATIONS",
+    "dispatch - logistics",
+    "engineering - medical"
+   ]
+  ],
+  [
+   8447,
+   79,
+   8682,
+   [
+    "LINE 1  IRON",
+    "blast furnace",
+    "TOP: raw iron",
+    "BOTTOM: output"
+   ]
+  ],
+  [
+   8453,
+   79,
+   8682,
+   [
+    "LINE 2  COPPER",
+    "blast furnace",
+    "TOP: raw copper",
+    "BOTTOM: output"
+   ]
+  ],
+  [
+   8459,
+   79,
+   8682,
+   [
+    "LINE 3  GLASS",
+    "furnace",
+    "TOP: sand",
+    "BOTTOM: output"
+   ]
+  ],
+  [
+   8465,
+   79,
+   8682,
+   [
+    "LINE 4  BRICK",
+    "furnace",
+    "TOP: clay balls",
+    "BOTTOM: output"
+   ]
+  ],
+  [
+   8453,
+   79,
+   8704,
+   [
+    "WORKSHOP",
+    "bench - anvil - grind",
+    "smith - stone - loom"
+   ]
+  ],
+  [
+   8445,
+   80,
+   8691,
+   [
+    "FOUNDRY",
+    "and workshop"
+   ]
+  ],
+  [
+   8445,
+   80,
+   8694,
+   [
+    "FOUNDRY",
+    "main door"
+   ]
+  ],
+  [
+   8445,
+   79,
+   8680,
+   [
+    "SERVICE",
+    "maintenance aisle"
+   ]
+  ],
+  [
+   8426,
+   81,
+   8677,
+   [
+    "GREENHOUSE",
+    "crops and hydroponics"
+   ]
+  ]
+ ]
+}

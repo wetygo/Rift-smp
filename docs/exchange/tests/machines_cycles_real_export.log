@@ -1,0 +1,27 @@
+kitchen smoker stand OK
+  loaded kitchen smoker feed {"minecraft:beef":5} fuel {}
+foundry line 1 IRON stand OK
+  loaded foundry line 1 IRON feed {"minecraft:raw_iron":5} fuel {}
+foundry line 2 COPPER stand OK
+  loaded foundry line 2 COPPER feed {"minecraft:raw_copper":5} fuel {}
+foundry line 3 GLASS stand OK
+  loaded foundry line 3 GLASS feed {"minecraft:sand":5} fuel {}
+foundry line 4 BRICK stand OK
+  loaded foundry line 4 BRICK feed {"minecraft:clay_ball":5} fuel {}
+  t+13s smoker:7 IRON:5 COPPER:4 GLASS:1 BRICK:1
+  t+26s smoker:8 IRON:7 COPPER:6 GLASS:2 BRICK:2
+  t+39s smoker:8 IRON:8 COPPER:8 GLASS:4 BRICK:3
+  t+52s smoker:8 IRON:8 COPPER:8 GLASS:5 BRICK:5
+  t+65s smoker:8 IRON:8 COPPER:8 GLASS:6 BRICK:6
+  t+78s smoker:8 IRON:8 COPPER:8 GLASS:8 BRICK:7
+  t+91s smoker:8 IRON:8 COPPER:8 GLASS:8 BRICK:8
+PASS kitchen smoker {"cooked_beef":8} lit seen true feed left {}
+PASS foundry line 1 IRON {"iron_ingot":8} lit seen true feed left {}
+PASS foundry line 2 COPPER {"copper_ingot":8} lit seen true feed left {}
+PASS foundry line 3 GLASS {"glass":8} lit seen true feed left {}
+PASS foundry line 4 BRICK {"brick":8} lit seen true feed left {}
+PASS kitchen smoker cycle 2 {"cooked_beef":4}
+PASS foundry line 1 IRON cycle 2 {"iron_ingot":4}
+PASS foundry line 2 COPPER cycle 2 {"copper_ingot":4}
+PASS foundry line 3 GLASS cycle 2 {"glass":4}
+PASS foundry line 4 BRICK cycle 2 {"brick":4}

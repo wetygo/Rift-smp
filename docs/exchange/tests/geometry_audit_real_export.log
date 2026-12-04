@@ -1,0 +1,9 @@
+seed standable: True  reachable standable cells: 21671
+destinations reached on foot: 135 / 135
+  stairs quarters east stair          up OK  down OK
+  stairs quarters west stair          up OK  down OK
+  stairs stair A                      up OK  down OK
+  stairs stair B                      up OK  down OK
+walkable Exchange cells (reachable from the gate): 6889  dark under a roof: 0 []
+Exchange-placed cells: 18165; real export differs from the staging copy in 0 of them
+RESULT PASS | destinations 135 / 135 | stairs [('quarters east stair', True, True), ('quarters west stair', True, True), ('stair A', True, True), ('stair B', True, True)]

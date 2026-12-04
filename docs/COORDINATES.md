@@ -30,6 +30,9 @@ Wall top / rail y 104. NW corner rail `-2728 104 -616`.
 | Wildcards wing (+ Redstone Haven X 8262..8324, Z 8757..8782) | X 8232..8375, Z 8662..8789 |
 | Storage Nexus (6 floors) | X 8732..8923, Z 8642..8801 |
 
+## Vanguard Exchange (crew district, inside the HQ) - see docs/EXCHANGE.md
+Arrive `8441 77 8638`. Commons 8404..8438 x 8644..8666 (kitchen smoker `8436 77 8648`), Crew Quarters 8444..8479 x 8644..8666 (20 suites), Foundry 8446..8481 x 8678..8706 (4 lines, stand cells `8448/8454/8460/8466 77 8682`), Greenhouse 8416..8436 x 8678..8722.
+
 ## Outer ward (X 7808..10111, Z 7808..9343)
 | place | coordinates |
 |---|---|

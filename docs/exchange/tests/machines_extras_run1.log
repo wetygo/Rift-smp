@@ -1,0 +1,20 @@
+  go 8436,77,8648 ok
+PASS full-output stall: kitchen smoker  barrel cobble 1728 result in barrel 0, held in hopper+furnace 3
+PASS full-output recovery: kitchen smoker  took 1728 cobble, output now {"cooked_beef":3}
+  go 8460,77,8682 ok
+PASS full-output stall: foundry line 3 GLASS  barrel cobble 1728 result in barrel 0, held in hopper+furnace 3
+PASS full-output recovery: foundry line 3 GLASS  took 1728 cobble, output now {"glass":3}
+  go 8460,77,8682 ok
+PASS fuel-out: glass line stops when the fuel is gone  made 2, feed left 6
+PASS fuel-out: adding coal resumes the line  output {"glass":8}
+  go 8446,77,8646 FAIL timeout
+FAIL bed: survival player can sleep (suite G01) and the night is skipped  Cannot read properties of null (reading 'name') | [04:18:17] [Server thread/INFO]: The time is 14798
+PASS bed: upstairs suite U05  sleep accepted
+  go 8446,77,8646 ok
+PASS suite storage: containers open, items can be stored and taken back (G01)  3 containers opened (stock taken 0), store/retrieve round trip true
+PASS greenhouse: farmland is fully moist and planted  446 farmland, 56/56 sampled moist (server-side), 442 planted {"carrots":70,"beetroots":70,"wheat":151,"potatoes":151}
+PASS greenhouse: crops are mature on arrival (server-side sample)  67/67 sampled crops at full age
+PASS greenhouse: crop harvested by hand in survival (drops picked up)  wheat -> wheat:1,wheat_seeds:2
+PASS greenhouse: replanted crops grow on the moist farmland (random ticks)  wheat age 7, carrots age 7, potatoes age 7, beetroots age 3
+SUMMARY 12/13
+FIN

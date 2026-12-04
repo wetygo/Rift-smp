@@ -1253,9 +1253,10 @@ execute unless score #c rb_p matches 2 run data modify storage riftbrek:paste mi
 scoreboard players set #c rb_p 0
 $execute positioned $(x) 76 $(z) if block ~248 ~ ~440 minecraft:purple_concrete run scoreboard players add #c rb_p 1
 $execute positioned $(x) -44 $(z) if block ~244 ~ ~436 minecraft:deepslate_bricks run scoreboard players add #c rb_p 1
+$execute positioned $(x) 84 $(z) if block ~247 ~ ~447 minecraft:polished_blackstone_bricks run scoreboard players add #c rb_p 1
 scoreboard players add #TOT rb_p 1
-execute if score #c rb_p matches 2 run scoreboard players add #OK rb_p 1
-execute unless score #c rb_p matches 2 run data modify storage riftbrek:paste miss append value {c:"15,27"}
+execute if score #c rb_p matches 3 run scoreboard players add #OK rb_p 1
+execute unless score #c rb_p matches 3 run data modify storage riftbrek:paste miss append value {c:"15,27"}
 scoreboard players set #c rb_p 0
 $execute positioned $(x) 76 $(z) if block ~8 ~ ~456 minecraft:grass_block run scoreboard players add #c rb_p 1
 $execute positioned $(x) -44 $(z) if block ~8 ~ ~456 minecraft:deepslate run scoreboard players add #c rb_p 1
@@ -1335,22 +1336,25 @@ scoreboard players add #TOT rb_p 1
 execute if score #c rb_p matches 2 run scoreboard players add #OK rb_p 1
 execute unless score #c rb_p matches 2 run data modify storage riftbrek:paste miss append value {c:"12,28"}
 scoreboard players set #c rb_p 0
-$execute positioned $(x) 76 $(z) if block ~216 ~ ~456 minecraft:grass_block run scoreboard players add #c rb_p 1
+$execute positioned $(x) 76 $(z) if block ~216 ~ ~456 minecraft:deepslate_tiles run scoreboard players add #c rb_p 1
+$execute positioned $(x) 89 $(z) if block ~212 ~ ~463 minecraft:polished_blackstone_bricks run scoreboard players add #c rb_p 1
 scoreboard players add #TOT rb_p 1
-execute if score #c rb_p matches 1 run scoreboard players add #OK rb_p 1
-execute unless score #c rb_p matches 1 run data modify storage riftbrek:paste miss append value {c:"13,28"}
+execute if score #c rb_p matches 2 run scoreboard players add #OK rb_p 1
+execute unless score #c rb_p matches 2 run data modify storage riftbrek:paste miss append value {c:"13,28"}
 scoreboard players set #c rb_p 0
-$execute positioned $(x) 76 $(z) if block ~232 ~ ~456 minecraft:grass_block run scoreboard players add #c rb_p 1
+$execute positioned $(x) 76 $(z) if block ~232 ~ ~456 minecraft:deepslate_tiles run scoreboard players add #c rb_p 1
 $execute positioned $(x) -44 $(z) if block ~232 ~ ~456 minecraft:deepslate_bricks run scoreboard players add #c rb_p 1
+$execute positioned $(x) 89 $(z) if block ~239 ~ ~452 minecraft:polished_blackstone_bricks run scoreboard players add #c rb_p 1
 scoreboard players add #TOT rb_p 1
-execute if score #c rb_p matches 2 run scoreboard players add #OK rb_p 1
-execute unless score #c rb_p matches 2 run data modify storage riftbrek:paste miss append value {c:"14,28"}
+execute if score #c rb_p matches 3 run scoreboard players add #OK rb_p 1
+execute unless score #c rb_p matches 3 run data modify storage riftbrek:paste miss append value {c:"14,28"}
 scoreboard players set #c rb_p 0
-$execute positioned $(x) 76 $(z) if block ~248 ~ ~456 minecraft:grass_block run scoreboard players add #c rb_p 1
+$execute positioned $(x) 76 $(z) if block ~248 ~ ~456 minecraft:polished_blackstone_bricks run scoreboard players add #c rb_p 1
 $execute positioned $(x) -44 $(z) if block ~244 ~ ~452 minecraft:deepslate_bricks run scoreboard players add #c rb_p 1
+$execute positioned $(x) 89 $(z) if block ~241 ~ ~452 minecraft:polished_blackstone_bricks run scoreboard players add #c rb_p 1
 scoreboard players add #TOT rb_p 1
-execute if score #c rb_p matches 2 run scoreboard players add #OK rb_p 1
-execute unless score #c rb_p matches 2 run data modify storage riftbrek:paste miss append value {c:"15,28"}
+execute if score #c rb_p matches 3 run scoreboard players add #OK rb_p 1
+execute unless score #c rb_p matches 3 run data modify storage riftbrek:paste miss append value {c:"15,28"}
 scoreboard players set #c rb_p 0
 $execute positioned $(x) 76 $(z) if block ~8 ~ ~472 minecraft:grass_block run scoreboard players add #c rb_p 1
 $execute positioned $(x) -44 $(z) if block ~8 ~ ~472 minecraft:deepslate run scoreboard players add #c rb_p 1
@@ -1442,23 +1446,26 @@ scoreboard players add #TOT rb_p 1
 execute if score #c rb_p matches 2 run scoreboard players add #OK rb_p 1
 execute unless score #c rb_p matches 2 run data modify storage riftbrek:paste miss append value {c:"12,29"}
 scoreboard players set #c rb_p 0
-$execute positioned $(x) 76 $(z) if block ~216 ~ ~472 minecraft:grass_block run scoreboard players add #c rb_p 1
+$execute positioned $(x) 76 $(z) if block ~216 ~ ~472 minecraft:deepslate_tiles run scoreboard players add #c rb_p 1
 $execute positioned $(x) -44 $(z) if block ~216 ~ ~472 minecraft:deepslate_bricks run scoreboard players add #c rb_p 1
+$execute positioned $(x) 89 $(z) if block ~221 ~ ~474 minecraft:polished_blackstone_bricks run scoreboard players add #c rb_p 1
 scoreboard players add #TOT rb_p 1
-execute if score #c rb_p matches 2 run scoreboard players add #OK rb_p 1
-execute unless score #c rb_p matches 2 run data modify storage riftbrek:paste miss append value {c:"13,29"}
+execute if score #c rb_p matches 3 run scoreboard players add #OK rb_p 1
+execute unless score #c rb_p matches 3 run data modify storage riftbrek:paste miss append value {c:"13,29"}
 scoreboard players set #c rb_p 0
-$execute positioned $(x) 76 $(z) if block ~232 ~ ~472 minecraft:grass_block run scoreboard players add #c rb_p 1
+$execute positioned $(x) 76 $(z) if block ~232 ~ ~472 minecraft:deepslate_tiles run scoreboard players add #c rb_p 1
 $execute positioned $(x) -44 $(z) if block ~232 ~ ~472 minecraft:deepslate_bricks run scoreboard players add #c rb_p 1
+$execute positioned $(x) 89 $(z) if block ~239 ~ ~474 minecraft:polished_blackstone_bricks run scoreboard players add #c rb_p 1
 scoreboard players add #TOT rb_p 1
-execute if score #c rb_p matches 2 run scoreboard players add #OK rb_p 1
-execute unless score #c rb_p matches 2 run data modify storage riftbrek:paste miss append value {c:"14,29"}
+execute if score #c rb_p matches 3 run scoreboard players add #OK rb_p 1
+execute unless score #c rb_p matches 3 run data modify storage riftbrek:paste miss append value {c:"14,29"}
 scoreboard players set #c rb_p 0
-$execute positioned $(x) 76 $(z) if block ~248 ~ ~472 minecraft:grass_block run scoreboard players add #c rb_p 1
+$execute positioned $(x) 76 $(z) if block ~248 ~ ~472 minecraft:polished_blackstone_bricks run scoreboard players add #c rb_p 1
 $execute positioned $(x) -44 $(z) if block ~248 ~ ~472 minecraft:deepslate_bricks run scoreboard players add #c rb_p 1
+$execute positioned $(x) 89 $(z) if block ~246 ~ ~474 minecraft:polished_blackstone_bricks run scoreboard players add #c rb_p 1
 scoreboard players add #TOT rb_p 1
-execute if score #c rb_p matches 2 run scoreboard players add #OK rb_p 1
-execute unless score #c rb_p matches 2 run data modify storage riftbrek:paste miss append value {c:"15,29"}
+execute if score #c rb_p matches 3 run scoreboard players add #OK rb_p 1
+execute unless score #c rb_p matches 3 run data modify storage riftbrek:paste miss append value {c:"15,29"}
 scoreboard players set #c rb_p 0
 $execute positioned $(x) 76 $(z) if block ~8 ~ ~488 minecraft:grass_block run scoreboard players add #c rb_p 1
 $execute positioned $(x) -44 $(z) if block ~8 ~ ~488 minecraft:deepslate run scoreboard players add #c rb_p 1
@@ -1554,17 +1561,19 @@ scoreboard players add #TOT rb_p 1
 execute if score #c rb_p matches 2 run scoreboard players add #OK rb_p 1
 execute unless score #c rb_p matches 2 run data modify storage riftbrek:paste miss append value {c:"13,30"}
 scoreboard players set #c rb_p 0
-$execute positioned $(x) 76 $(z) if block ~232 ~ ~488 minecraft:grass_block run scoreboard players add #c rb_p 1
+$execute positioned $(x) 76 $(z) if block ~232 ~ ~488 minecraft:polished_blackstone_bricks run scoreboard players add #c rb_p 1
 $execute positioned $(x) -44 $(z) if block ~232 ~ ~488 minecraft:deepslate_bricks run scoreboard players add #c rb_p 1
+$execute positioned $(x) 86 $(z) if block ~229 ~ ~492 minecraft:waxed_weathered_cut_copper run scoreboard players add #c rb_p 1
 scoreboard players add #TOT rb_p 1
-execute if score #c rb_p matches 2 run scoreboard players add #OK rb_p 1
-execute unless score #c rb_p matches 2 run data modify storage riftbrek:paste miss append value {c:"14,30"}
+execute if score #c rb_p matches 3 run scoreboard players add #OK rb_p 1
+execute unless score #c rb_p matches 3 run data modify storage riftbrek:paste miss append value {c:"14,30"}
 scoreboard players set #c rb_p 0
-$execute positioned $(x) 76 $(z) if block ~248 ~ ~488 minecraft:grass_block run scoreboard players add #c rb_p 1
+$execute positioned $(x) 76 $(z) if block ~248 ~ ~488 minecraft:polished_blackstone_bricks run scoreboard players add #c rb_p 1
 $execute positioned $(x) -44 $(z) if block ~244 ~ ~484 minecraft:deepslate_bricks run scoreboard players add #c rb_p 1
+$execute positioned $(x) 85 $(z) if block ~254 ~ ~495 minecraft:polished_blackstone_bricks run scoreboard players add #c rb_p 1
 scoreboard players add #TOT rb_p 1
-execute if score #c rb_p matches 2 run scoreboard players add #OK rb_p 1
-execute unless score #c rb_p matches 2 run data modify storage riftbrek:paste miss append value {c:"15,30"}
+execute if score #c rb_p matches 3 run scoreboard players add #OK rb_p 1
+execute unless score #c rb_p matches 3 run data modify storage riftbrek:paste miss append value {c:"15,30"}
 scoreboard players set #c rb_p 0
 $execute positioned $(x) 76 $(z) if block ~8 ~ ~504 minecraft:grass_block run scoreboard players add #c rb_p 1
 $execute positioned $(x) -44 $(z) if block ~8 ~ ~504 minecraft:deepslate run scoreboard players add #c rb_p 1
@@ -1648,26 +1657,29 @@ execute unless score #c rb_p matches 3 run data modify storage riftbrek:paste mi
 scoreboard players set #c rb_p 0
 $execute positioned $(x) 76 $(z) if block ~200 ~ ~504 minecraft:grass_block run scoreboard players add #c rb_p 1
 $execute positioned $(x) -44 $(z) if block ~196 ~ ~500 minecraft:deepslate_bricks run scoreboard players add #c rb_p 1
+$execute positioned $(x) 84 $(z) if block ~195 ~ ~510 minecraft:cherry_log run scoreboard players add #c rb_p 1
 scoreboard players add #TOT rb_p 1
-execute if score #c rb_p matches 2 run scoreboard players add #OK rb_p 1
-execute unless score #c rb_p matches 2 run data modify storage riftbrek:paste miss append value {c:"12,31"}
+execute if score #c rb_p matches 3 run scoreboard players add #OK rb_p 1
+execute unless score #c rb_p matches 3 run data modify storage riftbrek:paste miss append value {c:"12,31"}
 scoreboard players set #c rb_p 0
 $execute positioned $(x) 76 $(z) if block ~216 ~ ~504 minecraft:grass_block run scoreboard players add #c rb_p 1
+$execute positioned $(x) 82 $(z) if block ~208 ~ ~508 minecraft:oak_log run scoreboard players add #c rb_p 1
 scoreboard players add #TOT rb_p 1
-execute if score #c rb_p matches 1 run scoreboard players add #OK rb_p 1
-execute unless score #c rb_p matches 1 run data modify storage riftbrek:paste miss append value {c:"13,31"}
+execute if score #c rb_p matches 2 run scoreboard players add #OK rb_p 1
+execute unless score #c rb_p matches 2 run data modify storage riftbrek:paste miss append value {c:"13,31"}
 scoreboard players set #c rb_p 0
-$execute positioned $(x) 76 $(z) if block ~232 ~ ~504 minecraft:grass_block run scoreboard players add #c rb_p 1
+$execute positioned $(x) 76 $(z) if block ~232 ~ ~504 minecraft:polished_blackstone_bricks run scoreboard players add #c rb_p 1
 $execute positioned $(x) -44 $(z) if block ~232 ~ ~504 minecraft:deepslate_bricks run scoreboard players add #c rb_p 1
 scoreboard players add #TOT rb_p 1
 execute if score #c rb_p matches 2 run scoreboard players add #OK rb_p 1
 execute unless score #c rb_p matches 2 run data modify storage riftbrek:paste miss append value {c:"14,31"}
 scoreboard players set #c rb_p 0
-$execute positioned $(x) 76 $(z) if block ~248 ~ ~504 minecraft:grass_block run scoreboard players add #c rb_p 1
+$execute positioned $(x) 76 $(z) if block ~248 ~ ~504 minecraft:polished_blackstone_bricks run scoreboard players add #c rb_p 1
 $execute positioned $(x) -44 $(z) if block ~244 ~ ~500 minecraft:deepslate_bricks run scoreboard players add #c rb_p 1
+$execute positioned $(x) 85 $(z) if block ~254 ~ ~511 minecraft:polished_blackstone_bricks run scoreboard players add #c rb_p 1
 scoreboard players add #TOT rb_p 1
-execute if score #c rb_p matches 2 run scoreboard players add #OK rb_p 1
-execute unless score #c rb_p matches 2 run data modify storage riftbrek:paste miss append value {c:"15,31"}
+execute if score #c rb_p matches 3 run scoreboard players add #OK rb_p 1
+execute unless score #c rb_p matches 3 run data modify storage riftbrek:paste miss append value {c:"15,31"}
 tellraw @s [{"text":"[PASTE zone 9] chunks OK: ","color":"light_purple"},{"score":{"name":"#OK","objective":"rb_p"},"color":"white"},{"text":" / "},{"score":{"name":"#TOT","objective":"rb_p"},"color":"white"}]
 execute unless score #OK rb_p = #TOT rb_p run tellraw @s [{"text":"  MISSING chunk(cx,cz): ","color":"red"},{"nbt":"miss[].c","storage":"riftbrek:paste","separator":"  ","color":"gray"}]
 execute if score #OK rb_p = #TOT rb_p run tellraw @s {"text":"  zone 9 COMPLETE","color":"green"}

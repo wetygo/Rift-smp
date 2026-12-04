@@ -50,6 +50,8 @@ def build_world():
     LIV.finish(W, lv, rng); log("living quarters finished + central stair shaft")
     log("walkable shells: doors %d stairwells %d" % C.walkable_shells(W))
     n = HW.carve(W, 8192, 8192); HW.distribution_centre(W); log("ICE BOAT HIGHWAY Distribution Centre + %d tunnel blocks" % n)
+    from . import build_exchange as EX
+    EX.build(W, 208, 448); log("VANGUARD EXCHANGE (crew quarters, commons, foundry, greenhouse) at world X 8400 Z 8640: %d walk destinations, %d machine records" % (len(EX.DEST), len(EX.MACH)))
     # tunnel / room ceilings sit at ground level: repaint the visible ones back to grass (not under buildings)
     gi = {W.B("minecraft:deepslate_tiles"), W.B("minecraft:deepslate_bricks")}
     grass = W.B("minecraft:grass_block[snowy=false]")

@@ -1,6 +1,6 @@
-== build: 2026-12-02T05:37Z   (static analysis / model tests only - NOT run in Minecraft)
+== build: 2026-12-04T03:51Z   (static analysis / model tests only - NOT run in Minecraft)
 == validate
-shape/palette/tiles: ((384, 768, 768), 274, 739)
+shape/palette/tiles: ((384, 768, 768), 358, 934)
 datapack lint errors: 2
    DP: riftbrek:pandora/leave:6: bad tellraw JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
    DP: riftbrek:pandora/become_navi:13: bad tellraw JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
@@ -32,7 +32,7 @@ schematic errors: 38  gate rows: 0
    SC: unsupported wall banner at 386,211,320 (behind=minecraft:air)
    SC: unsupported wall banner at 387,211,320 (behind=minecraft:air)
    SC: unsupported wall banner at 386,213,320 (behind=minecraft:orange_carpet)
-{'ladder': 3513, 'hopper': 603, 'chest': 15123, 'dispenser': 42, 'iron_door': 8, 'furnace': 1517, 'crafter': 6, 'command_blocks_ok': 161}
+{'ladder': 3529, 'hopper': 618, 'chest': 15145, 'dispenser': 42, 'iron_door': 8, 'furnace': 1521, 'crafter': 6, 'command_blocks_ok': 161}
 consistency errors: 1 {'sorters': 2, 'doors': 0, 'farms': 4, 'pulses': 6}
    CS: launch pads: expected 5, found 0
 annex regions checked: 79  errors: 3

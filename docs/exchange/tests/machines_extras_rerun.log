@@ -1,0 +1,9 @@
+PASS bed: survival player can sleep (suite G01) and the night is skipped  sleep accepted | [04:25:26] [Server thread/INFO]: The time is 102
+PASS bed: upstairs suite U05  sleep accepted
+  go 8446,77,8646 ok
+PASS suite storage: containers open, items can be stored and taken back (G01)  3 containers opened (stock taken 0), store/retrieve round trip true
+PASS greenhouse: farmland is fully moist and planted  446 farmland, 56/56 sampled moist (server-side), 442 planted {"carrots":70,"beetroots":70,"wheat":151,"potatoes":151}
+PASS greenhouse: crops are mature on arrival (server-side sample)  67/67 sampled crops at full age
+PASS greenhouse: crop harvested by hand in survival (drops picked up)  wheat -> wheat:1,wheat_seeds:3
+PASS greenhouse: replanted crops grow on the moist farmland (random ticks)  wheat age 7, carrots age 7, potatoes age 7, beetroots age 3
+SUMMARY 7/7
