@@ -30,7 +30,7 @@ class Lv:
         self.yhi = deck + 7; self.hull_y0 = deck - 2; self.hy0 = deck - 2; self.hy1 = deck - 2 + 36
 
 FRAME = "minecraft:polished_deepslate"
-TRIM = "minecraft:oxidized_copper"
+TRIM = "minecraft:purple_concrete"
 GLASS = "minecraft:tinted_glass"
 LAMP = "minecraft:sea_lantern"
 TILE = "minecraft:deepslate_tiles"
@@ -194,13 +194,13 @@ def build_tower(role, name, beam, lv, ground, post=None):
             W.set(dx, wy(DECK_Y + 3), zz(2), LAMP)
     # signs on the front: ground and deck
     for y in (LAND_G + 1, LAND_D):
-        C.sign(W, 5, wy(y), zz(0), ["SKY DOCK", name, "bubble elevator", "UP: right shaft"], wall="east", wood="warped", color="yellow")
+        C.sign(W, 5, wy(y), zz(0), ["SKY DOCK", name, "bubble elevator", "UP: right shaft"], wall="east", wood="warped", color="light_blue")
     if post:                                                                   # BAT mail post on the ground apron (data-pack router, see mail/post_<code>)
         px, pz = 7, zz(3)
         C.cmdblock(W, px, 0, pz, "function riftbrek:mail/post_%s" % post.lower(), "repeating")
         W.set(px, 1, pz, "minecraft:dispenser[facing=south,triggered=false]"); W.tile(px, 1, pz, dict(id="minecraft:dispenser", Items=[]))
         W.set(px, 2, pz, "minecraft:polished_blackstone_bricks"); W.set(px, 3, pz, LAMP)
-        C.sign(W, px, 2, pz + 1, ["MAIL POST", post, "book title =", "destination code"], wall="south", wood="warped", color="yellow")
+        C.sign(W, px, 2, pz + 1, ["MAIL POST", post, "book title =", "destination code"], wall="south", wood="warped", color="light_blue")
     # cargo chute lane (local z 0 = world tz-3): hopper column from the deck to the ground, loaded from a barrel in the deck apron wall
     if role == "cargo":
         cx = 6
@@ -218,6 +218,19 @@ def build_tower(role, name, beam, lv, ground, post=None):
 # ------------------------------------------------------------------------------------------------------------------------------------
 # ship region.  local x 0 = world tx+9, local y 0 = world 234, local z 0 = hz0.  hull voxel x -> local x-3 (hx0 = tx+6)
 # ------------------------------------------------------------------------------------------------------------------------------------
+def livery(short, props, y, z):
+    """brand livery: purple upper hull, black belly, light-blue bands every 16 blocks along the ship, light-blue gondola (the original lettering stays black)"""
+    if short == "white_concrete":
+        if z % 16 in (0, 1):
+            return "light_blue_concrete"
+        return "purple_concrete" if y >= 12 else "black_concrete"
+    if short == "smooth_quartz":
+        return "light_blue_concrete"
+    if short in ("smooth_quartz_slab", "smooth_quartz_stairs"):
+        return short.replace("smooth_quartz", "purpur")
+    return short
+
+
 SKIP = set()                         # nothing of the original ship is dropped any more (banners, the WC sign, the cabin furniture, the empty command blocks all stay)
 BOX0 = (-28, -14, -88)               # world coordinates of hull voxel (x 0, y 0, z 0) in the supplied Airlander 10 world save
 
@@ -238,7 +251,7 @@ def build_ship(role, name, lv):
         if n in SKIP:
             continue
         short = n.split(":")[1]
-        # the hull is the supplied Airlander 10 exactly: no recolouring.  Role equipment is only ever ADDED in air cells around it (below).
+        n = "minecraft:" + livery(short, p, int(y), int(z))                    # brand colours: purple / light blue / black (same shapes, only the block colours)
         W.set(LX(x), y, z, _st(n, p))
     # --- the original block entities of the supplied world (banners, the WC sign, command blocks, furnaces, shulker boxes)
     tes = json.load(open(os.path.join(HERE, "airlander_tes.json")))
@@ -287,7 +300,7 @@ def build_ship(role, name, lv):
                     for dy in range(1, 4):
                         lx, z = LX(cx + dx), cz + dz
                         if W.get(lx, dy, z) == AIR:
-                            W.set(lx, dy, z, "minecraft:waxed_copper_block" if dy < 3 else "minecraft:barrel[facing=up,open=false]")
+                            W.set(lx, dy, z, "minecraft:black_concrete" if dy < 3 else "minecraft:barrel[facing=up,open=false]")
         solid = (W.a != 0)
         for zrow in (12, 78):                                                    # amber nav lights hugging both flanks + yellow marker rails
             for yrow in (9, 20):
@@ -295,14 +308,14 @@ def build_ship(role, name, lv):
                 if len(xs):
                     for x in (int(xs.min()) - 1, int(xs.max()) + 1):
                         if 0 <= x < W.sx and W.a[yrow, zrow, x] == 0:
-                            W.set(x, yrow, zrow, "minecraft:shroomlight")
+                            W.set(x, yrow, zrow, "minecraft:sea_lantern")
         for z in range(10, 84, 8):
             for yrow in (9,):
                 xs = np.nonzero(solid[yrow, z, :])[0]
                 if len(xs):
                     for x in (int(xs.min()) - 1, int(xs.max()) + 1):
                         if 0 <= x < W.sx and W.a[yrow, z, x] == 0:
-                            W.set(x, yrow, z, "minecraft:yellow_stained_glass")
+                            W.set(x, yrow, z, "minecraft:light_blue_stained_glass")
     else:
         solid = (W.a != 0)
         for yrow in (10, 17):                                                    # dark-prismarine + obsidian armour belts hugging the envelope (added, nothing replaced)
@@ -311,7 +324,7 @@ def build_ship(role, name, lv):
                 if len(xs):
                     for x in (int(xs.min()) - 1, int(xs.max()) + 1):
                         if 0 <= x < W.sx and W.a[yrow, z, x] == 0:
-                            W.set(x, yrow, z, "minecraft:dark_prismarine" if z % 2 else "minecraft:obsidian")
+                            W.set(x, yrow, z, "minecraft:crying_obsidian" if z % 2 else "minecraft:obsidian")
         # broadsides: dispenser rows on both flanks of the envelope, TNT + fire charges, a button on top of each
         solid = (W.a != 0)
         for yrow in (12, 15):
@@ -346,7 +359,7 @@ def regions(top, gt_local, groundfn):
     sites = detect_sites(top, gt_local)
     out = []
     for i, s in enumerate(sites):
-        beam = "yellow" if s["role"] == "cargo" else ("red" if i % 2 == 0 else "purple")
+        beam = "light_blue" if i % 2 == 0 else "purple"
         lv = Lv(DECK_CARGO if s["role"] == "cargo" else DECK_WARSHIP)
         gf = (lambda s_: (lambda xx, zz: groundfn(s_["tx"] - 2 + xx + HQ, s_["tz"] - 3 + zz + HQ)))(s)
         code = ("CARGO%d" % (i + 1)) if s["role"] == "cargo" else ("WARSHIP%d" % (i - 3))

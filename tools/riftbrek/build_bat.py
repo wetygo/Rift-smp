@@ -191,5 +191,5 @@ def post_region(arr, pal, tiles, px, pz, code, label, HQ=8192):
     C.cmdblock(W, cx, 0, cz, "function riftbrek:mail/post_%s" % code.lower(), "repeating")
     W.set(cx, 1, cz, "minecraft:dispenser[facing=south,triggered=false]"); W.tile(cx, 1, cz, dict(id="minecraft:dispenser", Items=[]))
     W.set(cx, 2, cz, "minecraft:polished_blackstone_bricks"); W.set(cx, 3, cz, "minecraft:sea_lantern")
-    C.sign(W, cx, 2, cz + 1, ["MAIL POST", label, "book title =", "destination code"], wall="south", wood="warped", color="yellow")
+    C.sign(W, cx, 2, cz + 1, ["MAIL POST", label, "book title =", "destination code"], wall="south", wood="warped", color="light_blue")
     return W, (x0 - HQ, ly(y0), z0 - HQ), dict(code=code, label=label, disp=[px, 77, pz], cb=[px, 76, pz])

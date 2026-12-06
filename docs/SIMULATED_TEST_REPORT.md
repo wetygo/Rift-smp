@@ -84,7 +84,7 @@
 ## 6. Ready-made world files: independent read-back vs the master schematic
 ```
 region headers: 5807 chunk slots checked, 0 wrong
-chunks 5760/5760  sections 138240  block mismatches 0  tile entities 67591/67587 (bad 0, missing 0)  entities 1419/1419  [36s]
+chunks 5760/5760  sections 138240  block mismatches 0  tile entities 67591/67587 (bad 0, missing 0)  entities 1419/1419  [41s]
 RESULT: PASS - exported world is block-for-block identical to the master schematic
 ```
 
@@ -97,4 +97,4 @@ model_test.py: FAILED: 0
 ## 8. Still NOT verifiable here
 Behaviour inside the real game: that Minecraft accepts the region files without complaint (format follows the 1.21.11 chunk layout and was read back with a reader validated on a genuine 1.19.2 save), that command blocks/hoppers/redstone work, that imported builds work in 1.21.11, performance with ~1,900 blimp entities.
 
-_generated in 68s_
+_generated in 79s_

@@ -38,7 +38,7 @@
     285,
     8329
    ],
-   "beam": "yellow"
+   "beam": "light_blue"
   },
   {
    "role": "cargo",
@@ -78,7 +78,7 @@
     285,
     8455
    ],
-   "beam": "yellow"
+   "beam": "purple"
   },
   {
    "role": "cargo",
@@ -118,7 +118,7 @@
     285,
     8569
    ],
-   "beam": "yellow"
+   "beam": "light_blue"
   },
   {
    "role": "cargo",
@@ -158,7 +158,7 @@
     285,
     8667
    ],
-   "beam": "yellow"
+   "beam": "purple"
   },
   {
    "role": "warship",
@@ -198,7 +198,7 @@
     270,
     8459
    ],
-   "beam": "red"
+   "beam": "light_blue"
   },
   {
    "role": "warship",
@@ -278,7 +278,7 @@
     270,
     8657
    ],
-   "beam": "red"
+   "beam": "light_blue"
   },
   {
    "role": "warship",

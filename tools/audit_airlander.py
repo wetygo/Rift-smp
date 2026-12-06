@@ -28,12 +28,12 @@ for s in info["sites"]:
     cat = collections.Counter()
     for (y, z, x) in zip(*np.nonzero(changed)):
         o, n = ko[y, z, x].split("|")[0].split(":")[1], kn[y, z, x].split("|")[0].split(":")[1]
-        if s["role"] == "cargo" and o == "white_concrete" and n == "yellow_concrete":
-            cat["cargo livery (white -> yellow band)"] += 1
-        elif s["role"] == "warship" and o == "white_concrete" and n == "obsidian":
-            cat["warship livery (white -> obsidian band)"] += 1
-        elif s["role"] == "warship" and o.startswith("smooth_quartz") and n.startswith("dark_prismarine"):
-            cat["warship gondola trim (quartz -> dark prismarine)"] += 1
+        if o == "white_concrete" and n in ("purple_concrete", "light_blue_concrete", "black_concrete"):
+            cat["brand livery (white concrete -> purple / light blue / black)"] += 1
+        elif o == "smooth_quartz" and n == "light_blue_concrete":
+            cat["brand livery (gondola quartz -> light blue)"] += 1
+        elif o.startswith("smooth_quartz_") and n == o.replace("smooth_quartz", "purpur"):
+            cat["brand livery (quartz slab/stairs -> purpur)"] += 1
         elif 2 <= y <= 5 and 62 <= z <= 68 and 11 <= x <= 33:
             cat["boarding tunnel / door cut"] += 1
         else:

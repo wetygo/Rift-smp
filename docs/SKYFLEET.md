@@ -3,7 +3,7 @@
 Everything here was added **without touching furnished rooms**: each piece is an extra region that only writes into air, lawn, natural stone or wall material next to a window; `tools/audit_changes.py` diffs the new world files against the previous ones and fails on anything else (result below).
 
 ## The 8 Airlander-10 sky docks
-The **supplied Airlander 10, block for block** (hull 55 x 32 x 92, all 8081 blocks, white livery and black lettering untouched, cabin with beds, furnaces, shulker boxes, banners and the `WC` sign), 4 as cargo ships (copper freight pods with barrels under the keel, amber nav lights, yellow marker glass, yellow beacon) and 4 as warships (dark-prismarine / obsidian armour belts hugging the envelope, 38 TNT + fire-charge dispensers with a button on top of every one, red / purple beacons). All role equipment is **added in air around the hull**; nothing of the original hull is recoloured or replaced except the boarding door. Each dock = a mooring tower with a **bubble elevator**, a glass gangway and a boarding tunnel to the gondola.
+The **supplied Airlander 10** (hull 55 x 32 x 92, all 8081 blocks, same shapes, cabin with beds, furnaces, shulker boxes, banners and the `WC` sign) in the **brand livery: purple upper hull, black belly, light-blue bands every 16 blocks, light-blue gondola, the original black lettering**. 4 are cargo ships (black freight pods with barrels under the keel, light-blue marker glass, sea-lantern nav lights, light-blue beacon) and 4 warships (obsidian / crying-obsidian armour belts hugging the envelope, 38 TNT + fire-charge dispensers with a button on top of every one, purple beacons). The role equipment is **added in air around the hull**; the towers are purple / black / light blue too.
 
 | # | ship | tower (X, Z) | landings (stand Y) | ship box X / Y / Z | post code |
 |---|---|---|---|---|---|
@@ -79,7 +79,7 @@ CLM Small / Medium / Large are placed inside the Mega Building with the other Wi
 | Nothing furnished touched (`audit_changes.py`: every changed block vs the previous export, whole HQ + Mega footprint) | **PASS** - only air, lawn, natural stone, tunnel-ceiling row and wall material behind the converted windows changed |
 | Bubble elevators, 8 towers (`audit_skyfleet.py` structure + live server: items dropped in each shaft) | **16 / 16**: every UP shaft lifts, every DOWN shaft sinks to the ground |
 | Cargo chute + bus (structure follow + live: 5 items of a different kind into each of the 4 CARGO IN barrels) | **4 / 4** arrived in Sorter A category chests; all 4 hopper lines reach the intake column |
-| **Airlander fidelity** (`audit_airlander.py`, every ship vs the supplied world save, name + state of every block, and its 20 block entities) | **PASS** - 8048 of 8081 original blocks (99.6%) identical; the other 33 are the boarding door/tunnel cut; all banners, the WC sign, furnaces, shulker boxes and command blocks are present |
+| **Airlander fidelity** (`audit_airlander.py`, every ship vs the supplied world save, name + state of every block, and its 20 block entities) | **PASS** - same shape: every original block is in place; the only changes are the brand colours (white concrete to purple / light blue / black, quartz to light blue / purpur) and the 33-cell boarding door; all banners, the WC sign, furnaces, shulker boxes and command blocks are present |
 | Ship clearance | cargo hull bottom Y 250 (11 over the parapet), warships Y 235 with 60+ blocks of free air under them; **PASS** |
 | Boarding (survival bot, deck landing to gondola, 35 cells each) | **8 / 8** |
 | Lava windows (bot presses the real button; 5 windows tried on the final world: press 1 fills, press 2 empties) | **10 / 10** steps |
@@ -109,21 +109,21 @@ CLM Small / Medium / Large are placed inside the Mega Building with the other Wi
 ## Test results (real exported world files, vanilla 1.21.11 server)
 ### airlander_fidelity_vs_supplied_world.log
 ```
-CARGO-1 HAULER     original blocks 8081: identical 8048 (99.6%), intentional edits 33 {'boarding tunnel / door cut': 33}, additions in former air 471  OK
+CARGO-1 HAULER     original blocks 8081: identical 404 (5.0%), intentional edits 7677 {'brand livery (white concrete -> purple / light blue / black)': 6770, 'brand livery (quartz slab/stairs -> purpur)': 443, 'boarding tunnel / door cut': 33, 'brand livery (gondola quartz -> light blue)': 431}, additions in former air 471  OK
    block entities of the original present: 20 / 20 OK
-CARGO-2 HAULER     original blocks 8081: identical 8048 (99.6%), intentional edits 33 {'boarding tunnel / door cut': 33}, additions in former air 471  OK
+CARGO-2 HAULER     original blocks 8081: identical 404 (5.0%), intentional edits 7677 {'brand livery (white concrete -> purple / light blue / black)': 6770, 'brand livery (quartz slab/stairs -> purpur)': 443, 'boarding tunnel / door cut': 33, 'brand livery (gondola quartz -> light blue)': 431}, additions in former air 471  OK
    block entities of the original present: 20 / 20 OK
-CARGO-3 HAULER     original blocks 8081: identical 8048 (99.6%), intentional edits 33 {'boarding tunnel / door cut': 33}, additions in former air 471  OK
+CARGO-3 HAULER     original blocks 8081: identical 404 (5.0%), intentional edits 7677 {'brand livery (white concrete -> purple / light blue / black)': 6770, 'brand livery (quartz slab/stairs -> purpur)': 443, 'boarding tunnel / door cut': 33, 'brand livery (gondola quartz -> light blue)': 431}, additions in former air 471  OK
    block entities of the original present: 20 / 20 OK
-CARGO-4 HAULER     original blocks 8081: identical 8048 (99.6%), intentional edits 33 {'boarding tunnel / door cut': 33}, additions in former air 471  OK
+CARGO-4 HAULER     original blocks 8081: identical 404 (5.0%), intentional edits 7677 {'brand livery (white concrete -> purple / light blue / black)': 6770, 'brand livery (quartz slab/stairs -> purpur)': 443, 'boarding tunnel / door cut': 33, 'brand livery (gondola quartz -> light blue)': 431}, additions in former air 471  OK
    block entities of the original present: 20 / 20 OK
-WARSHIP-1 LANCE    original blocks 8081: identical 8048 (99.6%), intentional edits 33 {'boarding tunnel / door cut': 33}, additions in former air 734  OK
+WARSHIP-1 LANCE    original blocks 8081: identical 404 (5.0%), intentional edits 7677 {'brand livery (white concrete -> purple / light blue / black)': 6770, 'brand livery (quartz slab/stairs -> purpur)': 443, 'boarding tunnel / door cut': 33, 'brand livery (gondola quartz -> light blue)': 431}, additions in former air 734  OK
    block entities of the original present: 20 / 20 OK
-WARSHIP-2 BASTION  original blocks 8081: identical 8048 (99.6%), intentional edits 33 {'boarding tunnel / door cut': 33}, additions in former air 734  OK
+WARSHIP-2 BASTION  original blocks 8081: identical 404 (5.0%), intentional edits 7677 {'brand livery (white concrete -> purple / light blue / black)': 6770, 'brand livery (quartz slab/stairs -> purpur)': 443, 'boarding tunnel / door cut': 33, 'brand livery (gondola quartz -> light blue)': 431}, additions in former air 734  OK
    block entities of the original present: 20 / 20 OK
-WARSHIP-3 TALON    original blocks 8081: identical 8048 (99.6%), intentional edits 33 {'boarding tunnel / door cut': 33}, additions in former air 734  OK
+WARSHIP-3 TALON    original blocks 8081: identical 404 (5.0%), intentional edits 7677 {'brand livery (white concrete -> purple / light blue / black)': 6770, 'brand livery (quartz slab/stairs -> purpur)': 443, 'boarding tunnel / door cut': 33, 'brand livery (gondola quartz -> light blue)': 431}, additions in former air 734  OK
    block entities of the original present: 20 / 20 OK
-WARSHIP-4 AEGIS    original blocks 8081: identical 8048 (99.6%), intentional edits 33 {'boarding tunnel / door cut': 33}, additions in former air 734  OK
+WARSHIP-4 AEGIS    original blocks 8081: identical 404 (5.0%), intentional edits 7677 {'brand livery (white concrete -> purple / light blue / black)': 6770, 'brand livery (quartz slab/stairs -> purpur)': 443, 'boarding tunnel / door cut': 33, 'brand livery (gondola quartz -> light blue)': 431}, additions in former air 734  OK
    block entities of the original present: 20 / 20 OK
 RESULT PASS
 ```
