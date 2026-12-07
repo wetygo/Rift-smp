@@ -43,7 +43,14 @@
     285,
     8329
    ],
-   "beam": "light_blue"
+   "beam": "light_blue",
+   "lane_dir": 1,
+   "lane_len": 160,
+   "dock_pos": [
+    8921.5,
+    250,
+    8280.5
+   ]
   },
   {
    "role": "cargo",
@@ -88,7 +95,14 @@
     285,
     8657
    ],
-   "beam": "light_blue"
+   "beam": "light_blue",
+   "lane_dir": 1,
+   "lane_len": 160,
+   "dock_pos": [
+    8921.5,
+    250,
+    8608.5
+   ]
   },
   {
    "role": "cargo",
@@ -133,7 +147,14 @@
     285,
     8329
    ],
-   "beam": "light_blue"
+   "beam": "light_blue",
+   "lane_dir": 1,
+   "lane_len": 160,
+   "dock_pos": [
+    8230.5,
+    250,
+    8280.5
+   ]
   },
   {
    "role": "cargo",
@@ -178,7 +199,14 @@
     285,
     8657
    ],
-   "beam": "light_blue"
+   "beam": "light_blue",
+   "lane_dir": 1,
+   "lane_len": 160,
+   "dock_pos": [
+    8230.5,
+    250,
+    8608.5
+   ]
   },
   {
    "role": "warship",
@@ -223,7 +251,14 @@
     270,
     8449
    ],
-   "beam": "purple"
+   "beam": "purple",
+   "lane_dir": 1,
+   "lane_len": 160,
+   "dock_pos": [
+    8717.5,
+    235,
+    8400.5
+   ]
   },
   {
    "role": "warship",
@@ -268,7 +303,14 @@
     270,
     8741
    ],
-   "beam": "purple"
+   "beam": "purple",
+   "lane_dir": 1,
+   "lane_len": 160,
+   "dock_pos": [
+    8687.5,
+    235,
+    8692.5
+   ]
   },
   {
    "role": "warship",
@@ -313,7 +355,14 @@
     270,
     8449
    ],
-   "beam": "purple"
+   "beam": "purple",
+   "lane_dir": 1,
+   "lane_len": 160,
+   "dock_pos": [
+    8434.5,
+    235,
+    8400.5
+   ]
   },
   {
    "role": "warship",
@@ -358,7 +407,14 @@
     270,
     8741
    ],
-   "beam": "purple"
+   "beam": "purple",
+   "lane_dir": 1,
+   "lane_len": 160,
+   "dock_pos": [
+    8464.5,
+    235,
+    8692.5
+   ]
   }
  ],
  "bus_hoppers": 1501,

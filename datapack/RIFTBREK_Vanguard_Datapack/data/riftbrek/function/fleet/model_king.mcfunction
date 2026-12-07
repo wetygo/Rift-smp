@@ -1,4 +1,4 @@
-# summons the KING BLIMP model, 2x size (tag rb_fl_new) at the executing position
+# summons the model (tag rb_fl_new) at the executing position; its bow is +z (yaw 0)
 summon minecraft:block_display ~ ~ ~ {Tags:["rb_fl_new"],view_range:8f,block_state:{Name:"minecraft:purple_concrete"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[-16f,0f,-30f],scale:[2f,2f,12f]}}
 summon minecraft:block_display ~ ~ ~ {Tags:["rb_fl_new"],view_range:8f,block_state:{Name:"minecraft:purple_concrete"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[16f,0f,-30f],scale:[2f,2f,12f]}}
 summon minecraft:block_display ~ ~ ~ {Tags:["rb_fl_new"],view_range:8f,block_state:{Name:"minecraft:black_concrete"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[-16f,0f,-18f],scale:[2f,2f,14f]}}

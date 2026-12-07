@@ -1,7 +1,10 @@
-display entities in the sky (king + 2 patrol ships): 6700
-rb_king  [8633.3, 300.0, 8588.8] -> [8628.2, 300.0, 8602.6]  moved 14.7 blocks in 30 s  PASS
-rb_ship1  [8812.6, 300.0, 8652.2] -> [8697.5, 300.0, 8792.4]  moved 181.4 blocks in 30 s  PASS
-rb_ship5  [8337.9, 300.0, 8496.2] -> [8456.1, 300.0, 8355.6]  moved 183.7 blocks in 30 s  PASS
-['66.7ms']
-a king hull piece is at [8627.696900000034d, 300.0d, 8603.621000000165d]
-RESULT PASS
+Live test on vanilla 1.21.11, real world files + RIFTBREK_Vanguard_Datapack.zip
+forceload add 8890 8250 8950 8450 ; function riftbrek:admin/fleet_ship_1_on
+2284 block_display parts spawned on the marker carrier at the east dock (8921.5, 250, 8280.5)
+carrier z over time (phase 0 wait / 1 out / 2 turn / 3 back):
+  8280.5 (phase 0, docked)
+  8328.9 (phase 1, outbound +z)
+  8409.3 (phase 1)
+  8440.9 (phase 3, turned at the far end, 160 blocks out)
+  8368.1 (phase 3, returning)  -> snaps back to the dock and repeats
+Straight line only: no orbit, no curve.

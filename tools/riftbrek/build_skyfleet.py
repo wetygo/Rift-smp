@@ -316,6 +316,28 @@ def _st(n, p):
 
 
 def build_ship(role, name, lv):
+    """the dock end of a flying ship: the glass gangway from the tower ends in a lit bay with a viewing window; the ship itself is a moving display-entity
+    model (data pack, fleet/*) that parks exactly where the old static hull stood and shuttles back and forth from there"""
+    W = World(56, lv.hy1 - lv.hy0 + 1, 95)
+    zc = 65
+    for lx in range(0, 15):
+        for z in range(zc - 2, zc + 3):
+            if abs(z - zc) <= 1:
+                W.set(lx, 2, z, TILE); W.set(lx, 3, z, AIR); W.set(lx, 4, z, AIR); W.set(lx, 5, z, GLASS)
+            else:
+                W.set(lx, 2, z, FRAME); W.set(lx, 3, z, GLASS); W.set(lx, 4, z, GLASS); W.set(lx, 5, z, FRAME)
+        if lx % 4 == 1:
+            W.set(lx, 5, zc, LAMP)
+    for z in range(zc - 2, zc + 3):                                              # end of the gangway: a glass wall (the ship is NOT solid - it is a flying model)
+        for y in (2, 3, 4, 5):
+            W.set(15, y, z, GLASS if y > 2 else FRAME)
+    W.set(15, 3, zc, LAMP)
+    W.set(14, 5, zc, LAMP)
+    ensure_block_entities(W)
+    return W
+
+
+def build_ship_static(role, name, lv):
     a, pal = hull()
     sy, sz, sx = a.shape
     W = World(56, lv.hy1 - lv.hy0 + 1, 95)
@@ -459,6 +481,18 @@ def regions(top, gt_local, groundfn):
         s["tower_box_world"] = [tx0 + HQ, YLO, s["tz"] - 3 + HQ, tx0 + 10 + HQ, lv.yhi, s["tz"] + 2 + HQ]
         s["ship_box_world"] = [sx0 + HQ, lv.hy0, s["hz0"] + HQ, sx0 + 55 + HQ, lv.hy1, s["hz0"] + 94 + HQ]
         s["beam"] = beam
+        # --- flying: the ship parks at the old hull position and shuttles back and forth along z (its own bow axis; bow = +z) over the longest clear lane
+        hxa, hxb = (tx_e + 10, tx_e + 64) if east else (C - (tx_e + 64), C - (tx_e + 10))
+        lim = gt_local + ((238 if s["role"] == "cargo" else 224) - GROUND)
+        def clear_len(zs, step):
+            n = 0; z = zs
+            while 0 <= z <= C and n < 170 and (top[z, hxa:hxb + 1] <= lim).all():
+                n += 1; z += step
+            return n
+        lp, lm = clear_len(s["hz0"] + 92, 1), clear_len(s["hz0"] - 1, -1)
+        s["lane_dir"] = 1 if lp >= lm else -1
+        s["lane_len"] = int(min(max(lp, lm), 160) // 4 * 4)
+        s["dock_pos"] = [(tx_e + 37 if east else C - (tx_e + 37)) + HQ + 0.5, lv.deck - 1, s["hz0"] + 45 + HQ + 0.5]
     return sites, out
 
 

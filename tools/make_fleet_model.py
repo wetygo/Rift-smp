@@ -72,8 +72,36 @@ def turned(bx):
     return [[n, p, -(x + sx - 1), y, -(z + sz - 1), sx, sy, sz] for (n, p, x, y, z, sx, sy, sz) in bx]
 
 
+def rotated(bx):
+    """the same model turned 180 degrees about the vertical axis (for the return leg): x,z negated, horizontal facings swapped"""
+    swap = {"east": "west", "west": "east", "north": "south", "south": "north"}
+    out = []
+    for (nm, pr, x, y, z, sx, sy, sz) in bx:
+        pr2 = dict(pr)
+        if "facing" in pr2 and pr2["facing"] in swap:
+            pr2["facing"] = swap[pr2["facing"]]
+        out.append([nm, pr2, -(x + sx), y, -(z + sz), sx, sy, sz])
+    return out
+
+
+_ROT = {"north": "south", "south": "north", "east": "west", "west": "east"}
+
+
+def rotate180(bx):
+    """the model turned round (heading -z): x,z -> -x,-z, facings swapped"""
+    out = []
+    for (nm, pr, x, y, z, sx, sy, sz) in bx:
+        pr = dict(pr)
+        if "facing" in pr and pr["facing"] in _ROT:
+            pr["facing"] = _ROT[pr["facing"]]
+        out.append([nm, pr, -x - sx, y, -z - sz, sx, sy, sz])
+    return out
+
+
 if __name__ == "__main__":
     res = {k: boxes(k) for k in ("ship", "king")}
+    res.update({k + "_rev": rotate180(v) for k, v in list(res.items())})
+    res["ship_rot"] = rotated(res["ship"]); res["king_rot"] = rotated(res["king"])
     res["ship_back"] = turned(res["ship"]); res["king_back"] = turned(res["king"])
     json.dump(res, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "riftbrek", "fleet_boxes.json"), "w"), separators=(",", ":"))
     for k, v in res.items():

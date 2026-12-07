@@ -291,5 +291,4 @@ def add(P):
     verify(P)
     from . import quarters_dp
     quarters_dp.add(P)
-    from . import fleet
-    fleet.add(P)
+    # (the flying ships' functions are written after the world is built: tools/fleet_functions.py)

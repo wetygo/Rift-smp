@@ -1,4 +1,4 @@
-# summons the patrol-ship model (tag rb_fl_new) at the executing position
+# summons the model (tag rb_fl_new) at the executing position; its bow is +z (yaw 0)
 summon minecraft:block_display ~ ~ ~ {Tags:["rb_fl_new"],view_range:8f,block_state:{Name:"minecraft:black_concrete"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[-8f,0f,-15f],scale:[1f,1f,2f]}}
 summon minecraft:block_display ~ ~ ~ {Tags:["rb_fl_new"],view_range:8f,block_state:{Name:"minecraft:black_concrete"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[8f,0f,-15f],scale:[1f,1f,2f]}}
 summon minecraft:block_display ~ ~ ~ {Tags:["rb_fl_new"],view_range:8f,block_state:{Name:"minecraft:light_blue_concrete"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[-8f,0f,-13f],scale:[1f,1f,2f]}}

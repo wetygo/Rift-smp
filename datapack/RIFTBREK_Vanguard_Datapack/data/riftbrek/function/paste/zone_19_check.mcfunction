@@ -6,7 +6,7 @@ data modify storage riftbrek:paste miss set value []
 scoreboard players set #c rb_p 0
 $execute positioned $(x) 76 $(z) if block ~520 ~ ~520 minecraft:grass_block run scoreboard players add #c rb_p 1
 $execute positioned $(x) -44 $(z) if block ~520 ~ ~520 minecraft:deepslate_bricks run scoreboard players add #c rb_p 1
-$execute positioned $(x) 254 $(z) if block ~512 ~ ~514 minecraft:purple_concrete run scoreboard players add #c rb_p 1
+$execute positioned $(x) 84 $(z) if block ~524 ~ ~519 minecraft:spruce_log run scoreboard players add #c rb_p 1
 scoreboard players add #TOT rb_p 1
 execute if score #c rb_p matches 3 run scoreboard players add #OK rb_p 1
 execute unless score #c rb_p matches 3 run data modify storage riftbrek:paste miss append value {c:"32,32"}

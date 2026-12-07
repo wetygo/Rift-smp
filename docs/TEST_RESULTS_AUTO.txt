@@ -1,4 +1,4 @@
-== build: 2026-12-07T22:18Z   (static analysis / model tests only - NOT run in Minecraft)
+== build: 2026-12-07T23:19Z   (static analysis / model tests only - NOT run in Minecraft)
 == validate
 shape/palette/tiles: ((384, 768, 768), 358, 933)
 datapack lint errors: 0
@@ -43,21 +43,21 @@ annex regions checked: 120  errors: 0
   OK   Annex - Wave Bolt - Rail Curver (SandCaribou1890 / Pando_UwU / Kvil) {'size': (6, 4, 5), 'palette': 11, 'tiles': 0, 'entities': 0}
   OK   Bolt Line Deck {'size': (1888, 4, 23), 'palette': 10, 'tiles': 0, 'entities': 0}
   OK   Sky Dock 1 tower - CARGO-1 HAULER {'size': (11, 183, 6), 'palette': 24, 'tiles': 183, 'entities': 0}
-  OK   Sky Dock 1 ship - CARGO-1 HAULER {'size': (56, 37, 95), 'palette': 70, 'tiles': 45, 'entities': 0}
+  OK   Sky Dock 1 ship - CARGO-1 HAULER {'size': (56, 37, 95), 'palette': 5, 'tiles': 0, 'entities': 0}
   OK   Sky Dock 2 tower - CARGO-2 HAULER {'size': (11, 183, 6), 'palette': 26, 'tiles': 183, 'entities': 0}
-  OK   Sky Dock 2 ship - CARGO-2 HAULER {'size': (56, 37, 95), 'palette': 70, 'tiles': 45, 'entities': 0}
+  OK   Sky Dock 2 ship - CARGO-2 HAULER {'size': (56, 37, 95), 'palette': 5, 'tiles': 0, 'entities': 0}
   OK   Sky Dock 3 tower - CARGO-3 HAULER {'size': (11, 183, 6), 'palette': 24, 'tiles': 183, 'entities': 0}
-  OK   Sky Dock 3 ship - CARGO-3 HAULER {'size': (56, 37, 95), 'palette': 70, 'tiles': 45, 'entities': 0}
+  OK   Sky Dock 3 ship - CARGO-3 HAULER {'size': (56, 37, 95), 'palette': 5, 'tiles': 0, 'entities': 0}
   OK   Sky Dock 4 tower - CARGO-4 HAULER {'size': (11, 183, 6), 'palette': 26, 'tiles': 183, 'entities': 0}
-  OK   Sky Dock 4 ship - CARGO-4 HAULER {'size': (56, 37, 95), 'palette': 70, 'tiles': 45, 'entities': 0}
+  OK   Sky Dock 4 ship - CARGO-4 HAULER {'size': (56, 37, 95), 'palette': 5, 'tiles': 0, 'entities': 0}
   OK   Sky Dock 5 tower - WARSHIP-1 LANCE {'size': (11, 168, 6), 'palette': 21, 'tiles': 5, 'entities': 0}
-  OK   Sky Dock 5 ship - WARSHIP-1 LANCE {'size': (56, 37, 95), 'palette': 73, 'tiles': 61, 'entities': 0}
+  OK   Sky Dock 5 ship - WARSHIP-1 LANCE {'size': (56, 37, 95), 'palette': 5, 'tiles': 0, 'entities': 0}
   OK   Sky Dock 6 tower - WARSHIP-2 BASTION {'size': (11, 168, 6), 'palette': 22, 'tiles': 5, 'entities': 0}
-  OK   Sky Dock 6 ship - WARSHIP-2 BASTION {'size': (56, 37, 95), 'palette': 73, 'tiles': 61, 'entities': 0}
+  OK   Sky Dock 6 ship - WARSHIP-2 BASTION {'size': (56, 37, 95), 'palette': 5, 'tiles': 0, 'entities': 0}
   OK   Sky Dock 7 tower - WARSHIP-3 TALON {'size': (11, 168, 6), 'palette': 21, 'tiles': 5, 'entities': 0}
-  OK   Sky Dock 7 ship - WARSHIP-3 TALON {'size': (56, 37, 95), 'palette': 73, 'tiles': 61, 'entities': 0}
+  OK   Sky Dock 7 ship - WARSHIP-3 TALON {'size': (56, 37, 95), 'palette': 5, 'tiles': 0, 'entities': 0}
   OK   Sky Dock 8 tower - WARSHIP-4 AEGIS {'size': (11, 168, 6), 'palette': 22, 'tiles': 5, 'entities': 0}
-  OK   Sky Dock 8 ship - WARSHIP-4 AEGIS {'size': (56, 37, 95), 'palette': 73, 'tiles': 61, 'entities': 0}
+  OK   Sky Dock 8 ship - WARSHIP-4 AEGIS {'size': (56, 37, 95), 'palette': 5, 'tiles': 0, 'entities': 0}
   OK   BAT lava window - Archivist 1 {'size': (7, 9, 7), 'palette': 357, 'tiles': 1, 'entities': 0}
   OK   BAT lava window - Archivist 2 {'size': (7, 9, 7), 'palette': 357, 'tiles': 1, 'entities': 0}
   OK   BAT lava window - Veil 1 {'size': (7, 9, 7), 'palette': 357, 'tiles': 1, 'entities': 0}

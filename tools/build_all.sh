@@ -20,6 +20,7 @@ python3 -I export_world.py $LIT ../dist/ready_world_tmp
 rm -rf ../dist/ready_world && mkdir -p ../dist/ready_world && mv ../dist/ready_world_tmp/region ../dist/ready_world/region && mv ../dist/ready_world_tmp/entities ../dist/ready_world/entities && rm -rf ../dist/ready_world_tmp
 python3 -I paste_kit.py $LIT $PACK
 python3 -I bat_functions.py $PACK
+python3 -I fleet_functions.py $PACK
 python3 -I -c "
 import sys; sys.path.insert(0, '.')
 from riftbrek import datapack
