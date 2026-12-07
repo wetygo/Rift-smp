@@ -1,4 +1,4 @@
-chunks compared 23984, chunks that differ 307
-changed cells by region kind: {'lava': 264, 'ship': 69012, 'tower': 34919, 'post': 45, 'bus': 888, 'mega annex re-pack (intended)': 16708}
+chunks compared 23984, chunks that differ 343
+changed cells by region kind: {'ship': 69044, 'bus': 1501, 'tower': 35087, 'lava': 264, 'post': 45, 'mega annex re-pack (intended)': 16708}
 VIOLATIONS: none - nothing outside the allowed retrofit cells changed, and only wall material / air / lawn / natural stone was replaced
 RESULT PASS

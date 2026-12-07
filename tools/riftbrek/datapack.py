@@ -137,7 +137,7 @@ def build(root):
 
     # ------------------------------------------------------------------ load / tick
     objs = ["rb_clear", "rb_cred", "rb_role", "rb_id", "rb_visitor", "rb_kit", "rb_lastkit", "rb_issued",
-            "rb_denied", "rb_incident", "rb_lock", "rb_tmp", "rb_const", "rb_msgcd", "rb_cbs", "rb_p", "rb_msg", "rb_seen", "rb_idrank", "rb_lt"]
+            "rb_denied", "rb_incident", "rb_lock", "rb_tmp", "rb_const", "rb_msgcd", "rb_cbs", "rb_p", "rb_msg", "rb_seen", "rb_idrank", "rb_lt", "rb_fl"]
     load = ["# Runs on every /reload and world start. NOTHING here may reset persistent player data."]
     load += [f"scoreboard objectives add {o} dummy" for o in objs]
     load.append("scoreboard objectives add rb_req trigger")
@@ -194,6 +194,7 @@ def build(root):
         "execute as @a[scores={rb_msgcd=1..}] run scoreboard players remove @s rb_msgcd 1",
         "execute as @a[scores={rb_cbs=1..}] run scoreboard players remove @s rb_cbs 1",
         "function riftbrek:lockdown/tick",
+        "execute if score #ON rb_fl matches 1 run function riftbrek:fleet/tick",
     ]
     P.fn("tick", tick)
 

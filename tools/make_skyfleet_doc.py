@@ -16,26 +16,34 @@ w("")
 w("## The 8 Airlander-10 sky docks")
 w("The **supplied Airlander 10** (hull 55 x 32 x 92, all 8081 blocks, same shapes, cabin with beds, furnaces, shulker boxes, banners and the `WC` sign) in the **brand livery: purple upper hull, black belly, light-blue bands every 16 blocks, light-blue gondola, the original black lettering**. 4 are cargo ships (black freight pods with barrels under the keel, light-blue marker glass, sea-lantern nav lights, light-blue beacon) and 4 warships (obsidian / crying-obsidian armour belts hugging the envelope, 38 TNT + fire-charge dispensers with a button on top of every one, purple beacons). The role equipment is **added in air around the hull**; the towers are purple / black / light blue too.")
 w("")
-w("| # | ship | tower (X, Z) | landings (stand Y) | ship box X / Y / Z | post code |")
-w("|---|---|---|---|---|---|")
+w("| # | ship | side | tower (X, Z) | landings (stand Y) | ship box X / Y / Z | post code |")
+w("|---|---|---|---|---|---|---|")
 for i, s in enumerate(sites):
     b = s["ship_box_world"]
-    w("| %d | **%s** (%s) | `%d %d` | ground 77, bolt line 181, dock deck %d | %d..%d / %d..%d / %d..%d | `%s` |" % (
-        i + 1, s["name"], s["role"], s["tx"] + H, s["tz"] + H, s["land_y"], b[0], b[3], b[1], b[4], b[2], b[5], s["post"]["code"]))
+    w("| %d | **%s** (%s) | %s | `%d %d` | ground 77, bolt line 181, dock deck %d | %d..%d / %d..%d / %d..%d | `%s` |" % (
+        i + 1, s["name"], s["role"], "east" if s["dir"] == 1 else "west", s["tx"] + H, s["tz"] + H, s["land_y"], b[0], b[3], b[1], b[4], b[2], b[5], s["post"]["code"]))
 w("")
 w("**Heights.** The Mega Building roof deck is at Y 237 (parapet 239), so the cargo ships hover with the hull bottom at **Y 250** (11 clear blocks over the parapet). "
   "The warships sit at hull bottom **Y 235** over the HQ, at least 60 blocks above anything built under them. The Y 180 bolt-line level has a glass balcony at every tower (landing Y 181).")
 w("")
+w("**Layout.** The 8 docks are symmetric about the HQ centre line (X 8575.5): 2 cargo + 2 warship docks on the east side, and the exact left/right mirror of each on the west side (audited block for block).")
+w("")
 w("### Riding the elevator (vanilla bubble columns)")
-w("Walk through the open warped fence gate at the landing: the **right shaft (soul sand) lifts you up, the left shaft (magma block) pulls you down**. "
+w("Every entrance is **two warped fence gates in a row and two high, then the water shaft, with a solid block over the whole opening** (`gate | gate | water`, stacked twice). Walk in through both gates: the **right shaft (soul sand) lifts you up, the left shaft (magma block) pulls you down**. "
   "The columns are saved as `bubble_column` blocks (a bubble column normally forms from a scheduled tick that a freshly pasted/exported chunk does not have). "
   "Magma burns you if you stand on it: sneak when you step out at the bottom.")
 w("")
 w("### Cargo chute and bus to Sorter A")
-w("Put items in the **CARGO IN barrel** at the dock deck (in the glass wall of the deck apron, 4 blocks from the tower, `X tower+4`, Y deck+1, Z tower-2). A hopper column (%d hoppers) drops them to the ground, "
+w("Put items in the **CARGO IN barrel** at the dock deck (in the glass wall of the deck apron, 4 blocks from the tower on the side the ship is on, Y deck+1, Z tower-2; e.g. CARGO-1 `%d %d %d`). A hopper column (%d hoppers) drops them to the ground, "
   "and a hopper line (%d hoppers in total for the 4 docks) runs through the 4-block stone band under the lawn, crossing the highway tunnels along their ceiling row, to the side of the existing **Sorter A intake column** "
   "(X %d, Z %d). The data-pack sorter then files the items into its category chests. Throughput about 2.5 items/s, latency about 5 minutes at 20 TPS. `/function riftbrek:admin/forceload` keeps the whole corridor loaded." % (
-      sites[0]["deck_y"] - 75, fleet["bus_hoppers"], fleet["sink"][0], fleet["sink"][1]))
+      sites[0]["foot"][0], sites[0]["land_y"], sites[0]["foot"][1] + 1, sites[0]["deck_y"] - 75, fleet["bus_hoppers"], fleet["sink"][0], fleet["sink"][1]))
+w("")
+w("## The flying fleet (the ships that actually move) and the KING BLIMP")
+w("The docked ships are real blocks (you can walk aboard) and cannot move. The **flying fleet** is the same symmetric Airlander as display-entity models riding an invisible carrier along a closed path at **Y 300** (above the spire and the docks): "
+  "**8 patrol ships** (purple / light blue / black) on a ring of radius 250 round `8575 8575`, and the **KING BLIMP** (2x size, purple + black only) on a slow inner loop (radius 60). Pure translation, 96 straight segments per lap: patrol lap about 3 min, king lap about 10 min. "
+  "Operator commands: `/function riftbrek:admin/king_on`, `king_off`, `fleet_on` (2 patrol ships), `fleet_all_on` (all 8), `fleet_ship_1_on` .. `fleet_ship_8_on`, `fleet_off`, `fleet_forceload` (keeps the path chunks loaded so they fly with nobody near). "
+  "Each ship is about 2,200 display entities; the king + 2 patrol ships ran at about 15 TPS on my test machine, all 9 at about 7 TPS - start small. They are scenery: you cannot ride them.")
 w("")
 w("## BAT lava privacy windows (%d)" % len(lava))
 w("The facade windows of the wings are one glass layer in front of a solid wall. Where the room side has **nothing flammable within 3 blocks** (carpet, wool, wood, bookshelves ...) the wall behind the glass was opened into "
@@ -72,14 +80,17 @@ w("## What was checked (all on the REAL exported world files unless noted)")
 w("| check | result |")
 w("|---|---|")
 w("| Nothing furnished touched (`audit_changes.py`: every changed block vs the previous export, whole HQ + Mega footprint) | **PASS** - only air, lawn, natural stone, tunnel-ceiling row and wall material behind the converted windows changed |")
-w("| Bubble elevators, 8 towers (`audit_skyfleet.py` structure + live server: items dropped in each shaft) | **16 / 16**: every UP shaft lifts, every DOWN shaft sinks to the ground |")
+w("| Bubble elevators, 8 towers (`audit_skyfleet.py` structure: soul sand / magma, bubble columns, 24 open gates + solid lintel per landing; live server: items dropped in each shaft) | **8 / 8 structure**, **16 / 16** items (every UP shaft lifts, every DOWN shaft sinks) |")
+w("| Double-gate entrance, survival bot walks in from outside (east and west docks) | **4 / 4** reach the shaft |")
+w("| Symmetry: each west dock vs its east twin, every block name, mirrored | **4 / 4 identical** |")
+w("| Flying fleet on the real world: king + 2 patrol ships spawned | **all 3 moved** (181 / 184 / 15 blocks in 30 s), ~6,700 entities |")
 w("| Cargo chute + bus (structure follow + live: 5 items of a different kind into each of the 4 CARGO IN barrels) | **4 / 4** arrived in Sorter A category chests; all 4 hopper lines reach the intake column |")
 w("| **Airlander fidelity** (`audit_airlander.py`, every ship vs the supplied world save, name + state of every block, and its 20 block entities) | **PASS** - same shape: every original block is in place; the only changes are the brand colours (white concrete to purple / light blue / black, quartz to light blue / purpur) and the 33-cell boarding door; all banners, the WC sign, furnaces, shulker boxes and command blocks are present |")
 w("| Ship clearance | cargo hull bottom Y 250 (11 over the parapet), warships Y 235 with 60+ blocks of free air under them; **PASS** |")
 w("| Boarding (survival bot, deck landing to gondola, 35 cells each) | **8 / 8** |")
 w("| Lava windows (bot presses the real button; 5 windows tried on the final world: press 1 fills, press 2 empties) | **10 / 10** steps |")
 w("| Master override `/function riftbrek:admin/lockdown_on` / `lockdown_off` | **12 / 12** windows on, then **0 / 12** |")
-w("| Mail posts (written book titled with another post's code) | **8 / 8** (7 routes + unknown code stays) |")
+w("| Mail posts (written book titled with another post's code) | **9 / 9** (8 routes between the 17 posts incl. west docks + unknown code stays) |")
 w("| Warship broadside button (survival bot) | pressing fires the dispenser (fire charge or primed TNT, random slot); stock goes down 1 per press |")
 w("| Full Dam export (`export_sparse.py --verify`) + 6 random dam blocks checked on a live server | block-for-block identical, 6 / 6 |")
 w("| Block states against the 1.21.11 registry (`registry_check.py`) | 16408 palette entries, **0 problems** |")

@@ -1,24 +1,23 @@
-changed cells vs previous export: 104808
-  inside tower boxes 34919, ship boxes 68692, bus cells 888
-  (fleet-only view; see audit_changes.py for the full non-destruction check)
-  tower 1 CARGO-1 HAULER     landings y77/y181/y252: soul sand+magma, 354 bubble-column cells, 6 open gates : OK
-  tower 2 CARGO-2 HAULER     landings y77/y181/y252: soul sand+magma, 354 bubble-column cells, 6 open gates : OK
-  tower 3 CARGO-3 HAULER     landings y77/y181/y252: soul sand+magma, 354 bubble-column cells, 6 open gates : OK
-  tower 4 CARGO-4 HAULER     landings y77/y181/y252: soul sand+magma, 354 bubble-column cells, 6 open gates : OK
-  tower 5 WARSHIP-1 LANCE    landings y77/y181/y237: soul sand+magma, 324 bubble-column cells, 6 open gates : OK
-  tower 6 WARSHIP-2 BASTION  landings y77/y181/y237: soul sand+magma, 324 bubble-column cells, 6 open gates : OK
-  tower 7 WARSHIP-3 TALON    landings y77/y181/y237: soul sand+magma, 324 bubble-column cells, 6 open gates : OK
-  tower 8 WARSHIP-4 AEGIS    landings y77/y181/y237: soul sand+magma, 324 bubble-column cells, 6 open gates : OK
-  chute CARGO-1 HAULER   176 hoppers down at (8928,8297); bus 544 hoppers -> sink column reached : OK
-  chute CARGO-2 HAULER   176 hoppers down at (8928,8423); bus 670 hoppers -> sink column reached : OK
-  chute CARGO-3 HAULER   176 hoppers down at (8928,8537); bus 784 hoppers -> sink column reached : OK
-  chute CARGO-4 HAULER   176 hoppers down at (8934,8635); bus 888 hoppers -> sink column reached : OK
-  ship CARGO-1 HAULER     lowest block y 250 (>=235: OK), highest thing built beneath it y 237 -> clear air gap 12 (need >=10: OK)
-  ship CARGO-2 HAULER     lowest block y 250 (>=235: OK), highest thing built beneath it y 237 -> clear air gap 12 (need >=10: OK)
-  ship CARGO-3 HAULER     lowest block y 250 (>=235: OK), highest thing built beneath it y 237 -> clear air gap 12 (need >=10: OK)
-  ship CARGO-4 HAULER     lowest block y 250 (>=235: OK), highest thing built beneath it y 237 -> clear air gap 12 (need >=10: OK)
-  ship WARSHIP-1 LANCE    lowest block y 235 (>=235: OK), highest thing built beneath it y 132 -> clear air gap 102 (need >=10: OK)
-  ship WARSHIP-2 BASTION  lowest block y 235 (>=235: OK), highest thing built beneath it y 153 -> clear air gap 81 (need >=10: OK)
-  ship WARSHIP-3 TALON    lowest block y 235 (>=235: OK), highest thing built beneath it y 149 -> clear air gap 85 (need >=10: OK)
-  ship WARSHIP-4 AEGIS    lowest block y 235 (>=235: OK), highest thing built beneath it y 174 -> clear air gap 60 (need >=10: OK)
+changed cells vs previous export: 105616
+  inside tower boxes 35087, ship boxes 68724, bus cells 1501
+  tower 1 CARGO-1 HAULER     landings y77/y181/y252: soul sand+magma, 354 bubble-column cells, 24 open gates + lintels : OK
+  tower 2 CARGO-2 HAULER     landings y77/y181/y252: soul sand+magma, 354 bubble-column cells, 24 open gates + lintels : OK
+  tower 3 CARGO-3 HAULER     landings y77/y181/y252: soul sand+magma, 354 bubble-column cells, 24 open gates + lintels : OK
+  tower 4 CARGO-4 HAULER     landings y77/y181/y252: soul sand+magma, 354 bubble-column cells, 24 open gates + lintels : OK
+  tower 5 WARSHIP-1 LANCE    landings y77/y181/y237: soul sand+magma, 324 bubble-column cells, 24 open gates + lintels : OK
+  tower 6 WARSHIP-2 BASTION  landings y77/y181/y237: soul sand+magma, 324 bubble-column cells, 24 open gates + lintels : OK
+  tower 7 WARSHIP-3 TALON    landings y77/y181/y237: soul sand+magma, 324 bubble-column cells, 24 open gates + lintels : OK
+  tower 8 WARSHIP-4 AEGIS    landings y77/y181/y237: soul sand+magma, 324 bubble-column cells, 24 open gates + lintels : OK
+  chute CARGO-1 HAULER   176 hoppers down at (8888,8297); bus 504 hoppers -> sink column reached : OK
+  chute CARGO-2 HAULER   176 hoppers down at (8888,8625); bus 176 hoppers -> sink column reached : OK
+  chute CARGO-3 HAULER   176 hoppers down at (8263,8297); bus 859 hoppers -> sink column reached : OK
+  chute CARGO-4 HAULER   176 hoppers down at (8263,8625); bus 531 hoppers -> sink column reached : OK
+  ship CARGO-1 HAULER     lowest block y 250 (>=235: OK), highest thing built beneath it y 225 -> clear air gap 24 (need >=10: OK)
+  ship CARGO-2 HAULER     lowest block y 250 (>=235: OK), highest thing built beneath it y 174 -> clear air gap 75 (need >=10: OK)
+  ship CARGO-3 HAULER     lowest block y 250 (>=235: OK), highest thing built beneath it y 225 -> clear air gap 24 (need >=10: OK)
+  ship CARGO-4 HAULER     lowest block y 250 (>=235: OK), highest thing built beneath it y 174 -> clear air gap 75 (need >=10: OK)
+  ship WARSHIP-1 LANCE    lowest block y 235 (>=235: OK), highest thing built beneath it y 123 -> clear air gap 111 (need >=10: OK)
+  ship WARSHIP-2 BASTION  lowest block y 235 (>=235: OK), highest thing built beneath it y 87 -> clear air gap 147 (need >=10: OK)
+  ship WARSHIP-3 TALON    lowest block y 235 (>=235: OK), highest thing built beneath it y 132 -> clear air gap 102 (need >=10: OK)
+  ship WARSHIP-4 AEGIS    lowest block y 235 (>=235: OK), highest thing built beneath it y 92 -> clear air gap 142 (need >=10: OK)
 RESULT PASS

@@ -15,9 +15,26 @@ ao, po = AE.read_world_box(orig, BX0, BX0 + SX - 1, BY0, BY0 + SY - 1, BZ0, BZ0 
 key = lambda pal, i: pal[i][0] + "|" + ",".join("%s=%s" % kv for kv in sorted(pal[i][1].items()))
 ko = np.array([key(po, i) for i in range(len(po))])[ao]
 AIRK = {"minecraft:air|", "minecraft:cave_air|"}
+import riftbrek.build_skyfleet as SF
+a_sym, p_sym = SF.hull()
+ksym = np.array([key(p_sym, i) for i in range(len(p_sym))])[a_sym]
+symmask = ksym != ko                                              # cells the symmetrising changed (before any livery)
 ok_all = True
 tot_orig = int((~np.isin(ko, list(AIRK))).sum())
+def read_ship(s):
+    b = s["ship_box_world"]
+    a_, p_ = AE.read_world_box(new, b[0], b[3], b[1], b[4], b[2], b[5])
+    return np.array([p[0] for p in p_])[a_]
+
+
 for s in info["sites"]:
+    if s.get("dir", 1) == -1:                                      # west docks: must be the exact left/right mirror of their east twin
+        twin = [t for t in info["sites"] if t["dir"] == 1 and t["role"] == s["role"] and t["tz"] == s["tz"]][0]
+        ne, nw = read_ship(twin), read_ship(s)
+        same = (ne == nw[:, :, ::-1]).all()
+        print("%-18s west dock = exact mirror of %s : %s" % (s["name"], twin["name"], "OK" if same else "FAIL (%d cells differ)" % int((ne != nw[:, :, ::-1]).sum())))
+        ok_all &= bool(same)
+        continue
     hx0, hz0 = s["hx0"] + 8192, s["hz0"] + 8192
     y0 = s["deck_y"] - 2
     an, pn = AE.read_world_box(new, hx0, hx0 + SX - 1, y0, y0 + SY - 1, hz0, hz0 + SZ - 1)
@@ -34,6 +51,8 @@ for s in info["sites"]:
             cat["brand livery (gondola quartz -> light blue)"] += 1
         elif o.startswith("smooth_quartz_") and n == o.replace("smooth_quartz", "purpur"):
             cat["brand livery (quartz slab/stairs -> purpur)"] += 1
+        elif symmask[y, z, x]:
+            cat["symmetry (west half mirrored onto east half)"] += 1
         elif 2 <= y <= 5 and 62 <= z <= 68 and 11 <= x <= 33:
             cat["boarding tunnel / door cut"] += 1
         else:

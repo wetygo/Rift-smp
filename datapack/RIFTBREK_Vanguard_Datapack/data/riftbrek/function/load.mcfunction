@@ -19,6 +19,7 @@ scoreboard objectives add rb_msg dummy
 scoreboard objectives add rb_seen dummy
 scoreboard objectives add rb_idrank dummy
 scoreboard objectives add rb_lt dummy
+scoreboard objectives add rb_fl dummy
 scoreboard objectives add rb_req trigger
 execute unless score #GLOBAL rb_lock = #GLOBAL rb_lock run scoreboard players set #GLOBAL rb_lock 0
 execute unless score #NEXT rb_id = #NEXT rb_id run scoreboard players set #NEXT rb_id 1000

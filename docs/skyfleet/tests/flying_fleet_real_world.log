@@ -1,0 +1,7 @@
+display entities in the sky (king + 2 patrol ships): 6700
+rb_king  [8633.3, 300.0, 8588.8] -> [8628.2, 300.0, 8602.6]  moved 14.7 blocks in 30 s  PASS
+rb_ship1  [8812.6, 300.0, 8652.2] -> [8697.5, 300.0, 8792.4]  moved 181.4 blocks in 30 s  PASS
+rb_ship5  [8337.9, 300.0, 8496.2] -> [8456.1, 300.0, 8355.6]  moved 183.7 blocks in 30 s  PASS
+['66.7ms']
+a king hull piece is at [8627.696900000034d, 300.0d, 8603.621000000165d]
+RESULT PASS

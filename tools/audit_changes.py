@@ -27,14 +27,16 @@ for p in posts:
     x, y, z = p["disp"]
     boxes.append(((x - 2, x + 2, 76, 80, z - 2, z + 3), "post"))
 sink = tuple(fleet["sink"])
-bus_x0 = sink[0] - 1
+_f = fleet["chute_feet"]
+bus_x0 = min(sink[0], min(f[0] for f in _f)) - 2; bus_x1 = max(sink[0], max(f[0] for f in _f)) + 2
+bus_z0 = min(f[1] for f in _f) - 2; bus_z1 = max(sink[1], max(f[1] for f in _f)) + 2
 
 
 def kind_of(x, y, z):
     for (b, k) in boxes:
         if b[0] <= x <= b[1] and b[2] <= y <= b[3] and b[4] <= z <= b[5]:
             return k
-    if 72 <= y <= 75 and bus_x0 <= x <= 8940 and 8280 <= z <= 8670:
+    if 72 <= y <= 75 and bus_x0 <= x <= bus_x1 and bus_z0 <= z <= bus_z1:
         return "bus"
     return None
 
@@ -87,7 +89,7 @@ for rx in range(15, 21):
                 wx, wy, wz = key[0] * 16 + int(x), int(y) - 64, key[1] * 16 + int(z)
                 new_b = i1[a1[y, z, x]][0]; old_b = i0[a0[y, z, x]][0]
                 k = kind_of(wx, wy, wz)
-                if k is None and wx >= 8960 and wz < 8960 + 16:           # the Mega Building plateau: its annex builds were re-packed on purpose (CLM chunk loaders added)
+                if k is None and wx >= 8960 and wz < 8960 + 16 and wy < 240:           # the Mega Building plateau: its annex builds were re-packed on purpose (CLM chunk loaders added)
                     counts["mega annex re-pack (intended)"] += 1
                     continue
                 counts[k] += 1

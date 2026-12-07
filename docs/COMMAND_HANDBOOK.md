@@ -721,12 +721,37 @@ Macro functions take a compound argument. Use exact Minecraft names; the player 
 | `riftbrek:admin/_setstatus2` | internal - do not call by hand |
 | `riftbrek:admin/_write` | internal - do not call by hand |
 | `riftbrek:admin/board_refresh` | public (player/OP) |
+| `riftbrek:admin/fleet_all_on` | internal - do not call by hand |
+| `riftbrek:admin/fleet_forceload` | internal - do not call by hand |
+| `riftbrek:admin/fleet_forceload_off` | internal - do not call by hand |
+| `riftbrek:admin/fleet_king_off` | internal - do not call by hand |
+| `riftbrek:admin/fleet_king_on` | internal - do not call by hand |
+| `riftbrek:admin/fleet_off` | internal - do not call by hand |
+| `riftbrek:admin/fleet_on` | internal - do not call by hand |
+| `riftbrek:admin/fleet_ship_1_off` | internal - do not call by hand |
+| `riftbrek:admin/fleet_ship_1_on` | internal - do not call by hand |
+| `riftbrek:admin/fleet_ship_2_off` | internal - do not call by hand |
+| `riftbrek:admin/fleet_ship_2_on` | internal - do not call by hand |
+| `riftbrek:admin/fleet_ship_3_off` | internal - do not call by hand |
+| `riftbrek:admin/fleet_ship_3_on` | internal - do not call by hand |
+| `riftbrek:admin/fleet_ship_4_off` | internal - do not call by hand |
+| `riftbrek:admin/fleet_ship_4_on` | internal - do not call by hand |
+| `riftbrek:admin/fleet_ship_5_off` | internal - do not call by hand |
+| `riftbrek:admin/fleet_ship_5_on` | internal - do not call by hand |
+| `riftbrek:admin/fleet_ship_6_off` | internal - do not call by hand |
+| `riftbrek:admin/fleet_ship_6_on` | internal - do not call by hand |
+| `riftbrek:admin/fleet_ship_7_off` | internal - do not call by hand |
+| `riftbrek:admin/fleet_ship_7_on` | internal - do not call by hand |
+| `riftbrek:admin/fleet_ship_8_off` | internal - do not call by hand |
+| `riftbrek:admin/fleet_ship_8_on` | internal - do not call by hand |
 | `riftbrek:admin/forceload` | public (player/OP) |
 | `riftbrek:admin/forceload_do` | internal - do not call by hand |
 | `riftbrek:admin/forceload_off` | public (player/OP) |
 | `riftbrek:admin/forceload_remove_do` | internal - do not call by hand |
 | `riftbrek:admin/gate_test` | public (player/OP) |
 | `riftbrek:admin/incident` | public (player/OP) |
+| `riftbrek:admin/king_off` | internal - do not call by hand |
+| `riftbrek:admin/king_on` | internal - do not call by hand |
 | `riftbrek:admin/leader` | public (player/OP) |
 | `riftbrek:admin/leader_apply` | internal - do not call by hand |
 | `riftbrek:admin/lockdown_off` | public (player/OP) |
@@ -838,6 +863,37 @@ Macro functions take a compound argument. Use exact Minecraft names; the player 
 | `riftbrek:door/wildcards` | command-block only |
 | `riftbrek:door/wildcards_w12` | command-block only |
 | `riftbrek:door/wildcards_w6` | command-block only |
+| `riftbrek:fleet/despawn_king` | internal - do not call by hand |
+| `riftbrek:fleet/despawn_ship1` | internal - do not call by hand |
+| `riftbrek:fleet/despawn_ship2` | internal - do not call by hand |
+| `riftbrek:fleet/despawn_ship3` | internal - do not call by hand |
+| `riftbrek:fleet/despawn_ship4` | internal - do not call by hand |
+| `riftbrek:fleet/despawn_ship5` | internal - do not call by hand |
+| `riftbrek:fleet/despawn_ship6` | internal - do not call by hand |
+| `riftbrek:fleet/despawn_ship7` | internal - do not call by hand |
+| `riftbrek:fleet/despawn_ship8` | internal - do not call by hand |
+| `riftbrek:fleet/init` | internal - do not call by hand |
+| `riftbrek:fleet/model_king` | internal - do not call by hand |
+| `riftbrek:fleet/model_ship` | internal - do not call by hand |
+| `riftbrek:fleet/move_king` | internal - do not call by hand |
+| `riftbrek:fleet/move_ship1` | internal - do not call by hand |
+| `riftbrek:fleet/move_ship2` | internal - do not call by hand |
+| `riftbrek:fleet/move_ship3` | internal - do not call by hand |
+| `riftbrek:fleet/move_ship4` | internal - do not call by hand |
+| `riftbrek:fleet/move_ship5` | internal - do not call by hand |
+| `riftbrek:fleet/move_ship6` | internal - do not call by hand |
+| `riftbrek:fleet/move_ship7` | internal - do not call by hand |
+| `riftbrek:fleet/move_ship8` | internal - do not call by hand |
+| `riftbrek:fleet/spawn_king` | internal - do not call by hand |
+| `riftbrek:fleet/spawn_ship1` | internal - do not call by hand |
+| `riftbrek:fleet/spawn_ship2` | internal - do not call by hand |
+| `riftbrek:fleet/spawn_ship3` | internal - do not call by hand |
+| `riftbrek:fleet/spawn_ship4` | internal - do not call by hand |
+| `riftbrek:fleet/spawn_ship5` | internal - do not call by hand |
+| `riftbrek:fleet/spawn_ship6` | internal - do not call by hand |
+| `riftbrek:fleet/spawn_ship7` | internal - do not call by hand |
+| `riftbrek:fleet/spawn_ship8` | internal - do not call by hand |
+| `riftbrek:fleet/tick` | internal - do not call by hand |
 | `riftbrek:id/check` | internal - do not call by hand |
 | `riftbrek:id/check2` | internal - do not call by hand |
 | `riftbrek:id/gen` | internal - do not call by hand |

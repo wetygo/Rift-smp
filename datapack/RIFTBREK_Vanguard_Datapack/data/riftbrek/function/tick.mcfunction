@@ -12,3 +12,4 @@ execute as @a[tag=rb_guest,scores={rb_visitor=..0}] run function riftbrek:visito
 execute as @a[scores={rb_msgcd=1..}] run scoreboard players remove @s rb_msgcd 1
 execute as @a[scores={rb_cbs=1..}] run scoreboard players remove @s rb_cbs 1
 function riftbrek:lockdown/tick
+execute if score #ON rb_fl matches 1 run function riftbrek:fleet/tick

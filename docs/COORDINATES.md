@@ -30,20 +30,21 @@ Wall top / rail y 104. NW corner rail `-2728 104 -616`.
 | Wildcards wing (+ Redstone Haven X 8262..8324, Z 8757..8782) | X 8232..8375, Z 8662..8789 |
 | Storage Nexus (6 floors) | X 8732..8923, Z 8642..8801 |
 
-## Sky Fleet, mail posts, lava windows, Full Dam (see docs/SKYFLEET.md)
+## Sky Fleet, flying fleet, mail posts, lava windows, Full Dam (see docs/SKYFLEET.md)
 | what | coordinates |
 |---|---|
-| CARGO-1 HAULER (cargo) tower, bubble elevator (ground landing Y 77, bolt line Y 181, deck Y 252) | `8924 77 8300` |
-| CARGO-2 HAULER (cargo) tower, bubble elevator (ground landing Y 77, bolt line Y 181, deck Y 252) | `8924 77 8426` |
-| CARGO-3 HAULER (cargo) tower, bubble elevator (ground landing Y 77, bolt line Y 181, deck Y 252) | `8924 77 8540` |
-| CARGO-4 HAULER (cargo) tower, bubble elevator (ground landing Y 77, bolt line Y 181, deck Y 252) | `8930 77 8638` |
-| WARSHIP-1 LANCE (warship) tower, bubble elevator (ground landing Y 77, bolt line Y 181, deck Y 237) | `8214 77 8430` |
-| WARSHIP-2 BASTION (warship) tower, bubble elevator (ground landing Y 77, bolt line Y 181, deck Y 237) | `8216 77 8700` |
-| WARSHIP-3 TALON (warship) tower, bubble elevator (ground landing Y 77, bolt line Y 181, deck Y 237) | `8800 77 8628` |
-| WARSHIP-4 AEGIS (warship) tower, bubble elevator (ground landing Y 77, bolt line Y 181, deck Y 237) | `8470 77 8924` |
-| Cargo-in barrels (deck) | `X tower+4, Y deck+1, Z tower-2`, e.g. `8928 252 8298` |
-| Sorter A intake column the cargo bus feeds | `8752 77 8665` |
-| Mail posts (dispenser) | CARGO1 `8929 77 8301`, CARGO2 `8929 77 8427`, CARGO3 `8929 77 8541`, CARGO4 `8935 77 8639`, WARSHIP1 `8219 77 8431`, WARSHIP2 `8221 77 8701`, WARSHIP3 `8805 77 8629`, WARSHIP4 `8475 77 8925`, ARCHIVIST `8417 77 8475`, VEIL `8369 77 8600`, WILDCARDS `8385 77 8652`, UNSTABLES `8734 77 8459`, ABSTRACTERS `8742 77 8606`, CITADEL `8575 77 8570`, NEXUS `8722 77 8632`, SECURITY `8606 77 8830`, PLAZA `8575 77 8600` |
+| CARGO-1 HAULER (cargo, east side) tower with bubble elevator (landings Y 77, Y 181, Y 252) | `8884 77 8300` |
+| CARGO-2 HAULER (cargo, east side) tower with bubble elevator (landings Y 77, Y 181, Y 252) | `8884 77 8628` |
+| CARGO-3 HAULER (cargo, west side) tower with bubble elevator (landings Y 77, Y 181, Y 252) | `8267 77 8300` |
+| CARGO-4 HAULER (cargo, west side) tower with bubble elevator (landings Y 77, Y 181, Y 252) | `8267 77 8628` |
+| WARSHIP-1 LANCE (warship, east side) tower with bubble elevator (landings Y 77, Y 181, Y 237) | `8680 77 8420` |
+| WARSHIP-2 BASTION (warship, east side) tower with bubble elevator (landings Y 77, Y 181, Y 237) | `8650 77 8712` |
+| WARSHIP-3 TALON (warship, west side) tower with bubble elevator (landings Y 77, Y 181, Y 237) | `8471 77 8420` |
+| WARSHIP-4 AEGIS (warship, west side) tower with bubble elevator (landings Y 77, Y 181, Y 237) | `8501 77 8712` |
+| CARGO IN barrels (deck) | `CARGO-1 `8888 252 8298`, CARGO-2 `8888 252 8626`, CARGO-3 `8263 252 8298`, CARGO-4 `8263 252 8626`` |
+| Sorter A intake column the cargo buses feed | `8752 77 8665` |
+| Flying fleet: patrol ring (radius 250) and king loop (radius 60) round | `8575 300 8575` |
+| Mail posts (dispenser) | CARGO1 `8889 77 8301`, CARGO2 `8889 77 8629`, CARGO3 `8262 77 8301`, CARGO4 `8262 77 8629`, WARSHIP1 `8685 77 8421`, WARSHIP2 `8655 77 8713`, WARSHIP3 `8466 77 8421`, WARSHIP4 `8496 77 8713`, ARCHIVIST `8417 77 8475`, VEIL `8369 77 8600`, WILDCARDS `8385 77 8652`, UNSTABLES `8734 77 8459`, ABSTRACTERS `8742 77 8606`, CITADEL `8575 77 8570`, NEXUS `8722 77 8632`, SECURITY `8606 77 8830`, PLAZA `8575 77 8600` |
 | Full Dam pad | X 10304..10799, Z 9312..9679 (dam at X 10336, Z 9344), ground Y 76 |
 
 ## Vanguard Exchange (crew district, inside the HQ) - see docs/EXCHANGE.md

@@ -5,24 +5,29 @@ Everything here was added **without touching furnished rooms**: each piece is an
 ## The 8 Airlander-10 sky docks
 The **supplied Airlander 10** (hull 55 x 32 x 92, all 8081 blocks, same shapes, cabin with beds, furnaces, shulker boxes, banners and the `WC` sign) in the **brand livery: purple upper hull, black belly, light-blue bands every 16 blocks, light-blue gondola, the original black lettering**. 4 are cargo ships (black freight pods with barrels under the keel, light-blue marker glass, sea-lantern nav lights, light-blue beacon) and 4 warships (obsidian / crying-obsidian armour belts hugging the envelope, 38 TNT + fire-charge dispensers with a button on top of every one, purple beacons). The role equipment is **added in air around the hull**; the towers are purple / black / light blue too.
 
-| # | ship | tower (X, Z) | landings (stand Y) | ship box X / Y / Z | post code |
-|---|---|---|---|---|---|
-| 1 | **CARGO-1 HAULER** (cargo) | `8924 8300` | ground 77, bolt line 181, dock deck 252 | 8933..8988 / 249..285 / 8235..8329 | `CARGO1` |
-| 2 | **CARGO-2 HAULER** (cargo) | `8924 8426` | ground 77, bolt line 181, dock deck 252 | 8933..8988 / 249..285 / 8361..8455 | `CARGO2` |
-| 3 | **CARGO-3 HAULER** (cargo) | `8924 8540` | ground 77, bolt line 181, dock deck 252 | 8933..8988 / 249..285 / 8475..8569 | `CARGO3` |
-| 4 | **CARGO-4 HAULER** (cargo) | `8930 8638` | ground 77, bolt line 181, dock deck 252 | 8939..8994 / 249..285 / 8573..8667 | `CARGO4` |
-| 5 | **WARSHIP-1 LANCE** (warship) | `8214 8430` | ground 77, bolt line 181, dock deck 237 | 8223..8278 / 234..270 / 8365..8459 | `WARSHIP1` |
-| 6 | **WARSHIP-2 BASTION** (warship) | `8216 8700` | ground 77, bolt line 181, dock deck 237 | 8225..8280 / 234..270 / 8635..8729 | `WARSHIP2` |
-| 7 | **WARSHIP-3 TALON** (warship) | `8800 8628` | ground 77, bolt line 181, dock deck 237 | 8809..8864 / 234..270 / 8563..8657 | `WARSHIP3` |
-| 8 | **WARSHIP-4 AEGIS** (warship) | `8470 8924` | ground 77, bolt line 181, dock deck 237 | 8479..8534 / 234..270 / 8859..8953 | `WARSHIP4` |
+| # | ship | side | tower (X, Z) | landings (stand Y) | ship box X / Y / Z | post code |
+|---|---|---|---|---|---|---|
+| 1 | **CARGO-1 HAULER** (cargo) | east | `8884 8300` | ground 77, bolt line 181, dock deck 252 | 8893..8948 / 249..285 / 8235..8329 | `CARGO1` |
+| 2 | **CARGO-2 HAULER** (cargo) | east | `8884 8628` | ground 77, bolt line 181, dock deck 252 | 8893..8948 / 249..285 / 8563..8657 | `CARGO2` |
+| 3 | **CARGO-3 HAULER** (cargo) | west | `8267 8300` | ground 77, bolt line 181, dock deck 252 | 8203..8258 / 249..285 / 8235..8329 | `CARGO3` |
+| 4 | **CARGO-4 HAULER** (cargo) | west | `8267 8628` | ground 77, bolt line 181, dock deck 252 | 8203..8258 / 249..285 / 8563..8657 | `CARGO4` |
+| 5 | **WARSHIP-1 LANCE** (warship) | east | `8680 8420` | ground 77, bolt line 181, dock deck 237 | 8689..8744 / 234..270 / 8355..8449 | `WARSHIP1` |
+| 6 | **WARSHIP-2 BASTION** (warship) | east | `8650 8712` | ground 77, bolt line 181, dock deck 237 | 8659..8714 / 234..270 / 8647..8741 | `WARSHIP2` |
+| 7 | **WARSHIP-3 TALON** (warship) | west | `8471 8420` | ground 77, bolt line 181, dock deck 237 | 8407..8462 / 234..270 / 8355..8449 | `WARSHIP3` |
+| 8 | **WARSHIP-4 AEGIS** (warship) | west | `8501 8712` | ground 77, bolt line 181, dock deck 237 | 8437..8492 / 234..270 / 8647..8741 | `WARSHIP4` |
 
 **Heights.** The Mega Building roof deck is at Y 237 (parapet 239), so the cargo ships hover with the hull bottom at **Y 250** (11 clear blocks over the parapet). The warships sit at hull bottom **Y 235** over the HQ, at least 60 blocks above anything built under them. The Y 180 bolt-line level has a glass balcony at every tower (landing Y 181).
 
+**Layout.** The 8 docks are symmetric about the HQ centre line (X 8575.5): 2 cargo + 2 warship docks on the east side, and the exact left/right mirror of each on the west side (audited block for block).
+
 ### Riding the elevator (vanilla bubble columns)
-Walk through the open warped fence gate at the landing: the **right shaft (soul sand) lifts you up, the left shaft (magma block) pulls you down**. The columns are saved as `bubble_column` blocks (a bubble column normally forms from a scheduled tick that a freshly pasted/exported chunk does not have). Magma burns you if you stand on it: sneak when you step out at the bottom.
+Every entrance is **two warped fence gates in a row and two high, then the water shaft, with a solid block over the whole opening** (`gate | gate | water`, stacked twice). Walk in through both gates: the **right shaft (soul sand) lifts you up, the left shaft (magma block) pulls you down**. The columns are saved as `bubble_column` blocks (a bubble column normally forms from a scheduled tick that a freshly pasted/exported chunk does not have). Magma burns you if you stand on it: sneak when you step out at the bottom.
 
 ### Cargo chute and bus to Sorter A
-Put items in the **CARGO IN barrel** at the dock deck (in the glass wall of the deck apron, 4 blocks from the tower, `X tower+4`, Y deck+1, Z tower-2). A hopper column (176 hoppers) drops them to the ground, and a hopper line (888 hoppers in total for the 4 docks) runs through the 4-block stone band under the lawn, crossing the highway tunnels along their ceiling row, to the side of the existing **Sorter A intake column** (X 8752, Z 8665). The data-pack sorter then files the items into its category chests. Throughput about 2.5 items/s, latency about 5 minutes at 20 TPS. `/function riftbrek:admin/forceload` keeps the whole corridor loaded.
+Put items in the **CARGO IN barrel** at the dock deck (in the glass wall of the deck apron, 4 blocks from the tower on the side the ship is on, Y deck+1, Z tower-2; e.g. CARGO-1 `8888 252 8298`). A hopper column (176 hoppers) drops them to the ground, and a hopper line (1501 hoppers in total for the 4 docks) runs through the 4-block stone band under the lawn, crossing the highway tunnels along their ceiling row, to the side of the existing **Sorter A intake column** (X 8752, Z 8665). The data-pack sorter then files the items into its category chests. Throughput about 2.5 items/s, latency about 5 minutes at 20 TPS. `/function riftbrek:admin/forceload` keeps the whole corridor loaded.
+
+## The flying fleet (the ships that actually move) and the KING BLIMP
+The docked ships are real blocks (you can walk aboard) and cannot move. The **flying fleet** is the same symmetric Airlander as display-entity models riding an invisible carrier along a closed path at **Y 300** (above the spire and the docks): **8 patrol ships** (purple / light blue / black) on a ring of radius 250 round `8575 8575`, and the **KING BLIMP** (2x size, purple + black only) on a slow inner loop (radius 60). Pure translation, 96 straight segments per lap: patrol lap about 3 min, king lap about 10 min. Operator commands: `/function riftbrek:admin/king_on`, `king_off`, `fleet_on` (2 patrol ships), `fleet_all_on` (all 8), `fleet_ship_1_on` .. `fleet_ship_8_on`, `fleet_off`, `fleet_forceload` (keeps the path chunks loaded so they fly with nobody near). Each ship is about 2,200 display entities; the king + 2 patrol ships ran at about 15 TPS on my test machine, all 9 at about 7 TPS - start small. They are scenery: you cannot ride them.
 
 ## BAT lava privacy windows (12)
 The facade windows of the wings are one glass layer in front of a solid wall. Where the room side has **nothing flammable within 3 blocks** (carpet, wool, wood, bookshelves ...) the wall behind the glass was opened into *glass / lava channel / glass*. A **dispenser** (one lava bucket) sits above the channel and a **button** on the room-side wall next to it: **press = lava curtain, press again = the dispenser picks the lava up**. `/function riftbrek:admin/lockdown_on` drops every curtain at once, `lockdown_off` clears them.
@@ -49,14 +54,14 @@ Each post is a **dispenser (mailbox) on a repeating command block**. Put a **wri
 
 | code | dispenser (X Y Z) |
 |---|---|
-| `CARGO1` | `8929 77 8301` |
-| `CARGO2` | `8929 77 8427` |
-| `CARGO3` | `8929 77 8541` |
-| `CARGO4` | `8935 77 8639` |
-| `WARSHIP1` | `8219 77 8431` |
-| `WARSHIP2` | `8221 77 8701` |
-| `WARSHIP3` | `8805 77 8629` |
-| `WARSHIP4` | `8475 77 8925` |
+| `CARGO1` | `8889 77 8301` |
+| `CARGO2` | `8889 77 8629` |
+| `CARGO3` | `8262 77 8301` |
+| `CARGO4` | `8262 77 8629` |
+| `WARSHIP1` | `8685 77 8421` |
+| `WARSHIP2` | `8655 77 8713` |
+| `WARSHIP3` | `8466 77 8421` |
+| `WARSHIP4` | `8496 77 8713` |
 | `ARCHIVIST` | `8417 77 8475` |
 | `VEIL` | `8369 77 8600` |
 | `WILDCARDS` | `8385 77 8652` |
@@ -77,14 +82,17 @@ CLM Small / Medium / Large are placed inside the Mega Building with the other Wi
 | check | result |
 |---|---|
 | Nothing furnished touched (`audit_changes.py`: every changed block vs the previous export, whole HQ + Mega footprint) | **PASS** - only air, lawn, natural stone, tunnel-ceiling row and wall material behind the converted windows changed |
-| Bubble elevators, 8 towers (`audit_skyfleet.py` structure + live server: items dropped in each shaft) | **16 / 16**: every UP shaft lifts, every DOWN shaft sinks to the ground |
+| Bubble elevators, 8 towers (`audit_skyfleet.py` structure: soul sand / magma, bubble columns, 24 open gates + solid lintel per landing; live server: items dropped in each shaft) | **8 / 8 structure**, **16 / 16** items (every UP shaft lifts, every DOWN shaft sinks) |
+| Double-gate entrance, survival bot walks in from outside (east and west docks) | **4 / 4** reach the shaft |
+| Symmetry: each west dock vs its east twin, every block name, mirrored | **4 / 4 identical** |
+| Flying fleet on the real world: king + 2 patrol ships spawned | **all 3 moved** (181 / 184 / 15 blocks in 30 s), ~6,700 entities |
 | Cargo chute + bus (structure follow + live: 5 items of a different kind into each of the 4 CARGO IN barrels) | **4 / 4** arrived in Sorter A category chests; all 4 hopper lines reach the intake column |
 | **Airlander fidelity** (`audit_airlander.py`, every ship vs the supplied world save, name + state of every block, and its 20 block entities) | **PASS** - same shape: every original block is in place; the only changes are the brand colours (white concrete to purple / light blue / black, quartz to light blue / purpur) and the 33-cell boarding door; all banners, the WC sign, furnaces, shulker boxes and command blocks are present |
 | Ship clearance | cargo hull bottom Y 250 (11 over the parapet), warships Y 235 with 60+ blocks of free air under them; **PASS** |
 | Boarding (survival bot, deck landing to gondola, 35 cells each) | **8 / 8** |
 | Lava windows (bot presses the real button; 5 windows tried on the final world: press 1 fills, press 2 empties) | **10 / 10** steps |
 | Master override `/function riftbrek:admin/lockdown_on` / `lockdown_off` | **12 / 12** windows on, then **0 / 12** |
-| Mail posts (written book titled with another post's code) | **8 / 8** (7 routes + unknown code stays) |
+| Mail posts (written book titled with another post's code) | **9 / 9** (8 routes between the 17 posts incl. west docks + unknown code stays) |
 | Warship broadside button (survival bot) | pressing fires the dispenser (fire charge or primed TNT, random slot); stock goes down 1 per press |
 | Full Dam export (`export_sparse.py --verify`) + 6 random dam blocks checked on a live server | block-for-block identical, 6 / 6 |
 | Block states against the 1.21.11 registry (`registry_check.py`) | 16408 palette entries, **0 problems** |
@@ -109,22 +117,18 @@ CLM Small / Medium / Large are placed inside the Mega Building with the other Wi
 ## Test results (real exported world files, vanilla 1.21.11 server)
 ### airlander_fidelity_vs_supplied_world.log
 ```
-CARGO-1 HAULER     original blocks 8081: identical 404 (5.0%), intentional edits 7677 {'brand livery (white concrete -> purple / light blue / black)': 6770, 'brand livery (quartz slab/stairs -> purpur)': 443, 'boarding tunnel / door cut': 33, 'brand livery (gondola quartz -> light blue)': 431}, additions in former air 471  OK
+CARGO-1 HAULER     original blocks 8081: identical 386 (4.8%), intentional edits 7695 {'brand livery (white concrete -> purple / light blue / black)': 6770, 'brand livery (quartz slab/stairs -> purpur)': 440, 'boarding tunnel / door cut': 33, 'symmetry (west half mirrored onto east half)': 22, 'brand livery (gondola quartz -> light blue)': 430}, additions in former air 478  OK
    block entities of the original present: 20 / 20 OK
-CARGO-2 HAULER     original blocks 8081: identical 404 (5.0%), intentional edits 7677 {'brand livery (white concrete -> purple / light blue / black)': 6770, 'brand livery (quartz slab/stairs -> purpur)': 443, 'boarding tunnel / door cut': 33, 'brand livery (gondola quartz -> light blue)': 431}, additions in former air 471  OK
+CARGO-2 HAULER     original blocks 8081: identical 386 (4.8%), intentional edits 7695 {'brand livery (white concrete -> purple / light blue / black)': 6770, 'brand livery (quartz slab/stairs -> purpur)': 440, 'boarding tunnel / door cut': 33, 'symmetry (west half mirrored onto east half)': 22, 'brand livery (gondola quartz -> light blue)': 430}, additions in former air 478  OK
    block entities of the original present: 20 / 20 OK
-CARGO-3 HAULER     original blocks 8081: identical 404 (5.0%), intentional edits 7677 {'brand livery (white concrete -> purple / light blue / black)': 6770, 'brand livery (quartz slab/stairs -> purpur)': 443, 'boarding tunnel / door cut': 33, 'brand livery (gondola quartz -> light blue)': 431}, additions in former air 471  OK
+CARGO-3 HAULER     west dock = exact mirror of CARGO-1 HAULER : OK
+CARGO-4 HAULER     west dock = exact mirror of CARGO-2 HAULER : OK
+WARSHIP-1 LANCE    original blocks 8081: identical 386 (4.8%), intentional edits 7695 {'brand livery (white concrete -> purple / light blue / black)': 6770, 'brand livery (quartz slab/stairs -> purpur)': 440, 'boarding tunnel / door cut': 33, 'symmetry (west half mirrored onto east half)': 22, 'brand livery (gondola quartz -> light blue)': 430}, additions in former air 741  OK
    block entities of the original present: 20 / 20 OK
-CARGO-4 HAULER     original blocks 8081: identical 404 (5.0%), intentional edits 7677 {'brand livery (white concrete -> purple / light blue / black)': 6770, 'brand livery (quartz slab/stairs -> purpur)': 443, 'boarding tunnel / door cut': 33, 'brand livery (gondola quartz -> light blue)': 431}, additions in former air 471  OK
+WARSHIP-2 BASTION  original blocks 8081: identical 386 (4.8%), intentional edits 7695 {'brand livery (white concrete -> purple / light blue / black)': 6770, 'brand livery (quartz slab/stairs -> purpur)': 440, 'boarding tunnel / door cut': 33, 'symmetry (west half mirrored onto east half)': 22, 'brand livery (gondola quartz -> light blue)': 430}, additions in former air 741  OK
    block entities of the original present: 20 / 20 OK
-WARSHIP-1 LANCE    original blocks 8081: identical 404 (5.0%), intentional edits 7677 {'brand livery (white concrete -> purple / light blue / black)': 6770, 'brand livery (quartz slab/stairs -> purpur)': 443, 'boarding tunnel / door cut': 33, 'brand livery (gondola quartz -> light blue)': 431}, additions in former air 734  OK
-   block entities of the original present: 20 / 20 OK
-WARSHIP-2 BASTION  original blocks 8081: identical 404 (5.0%), intentional edits 7677 {'brand livery (white concrete -> purple / light blue / black)': 6770, 'brand livery (quartz slab/stairs -> purpur)': 443, 'boarding tunnel / door cut': 33, 'brand livery (gondola quartz -> light blue)': 431}, additions in former air 734  OK
-   block entities of the original present: 20 / 20 OK
-WARSHIP-3 TALON    original blocks 8081: identical 404 (5.0%), intentional edits 7677 {'brand livery (white concrete -> purple / light blue / black)': 6770, 'brand livery (quartz slab/stairs -> purpur)': 443, 'boarding tunnel / door cut': 33, 'brand livery (gondola quartz -> light blue)': 431}, additions in former air 734  OK
-   block entities of the original present: 20 / 20 OK
-WARSHIP-4 AEGIS    original blocks 8081: identical 404 (5.0%), intentional edits 7677 {'brand livery (white concrete -> purple / light blue / black)': 6770, 'brand livery (quartz slab/stairs -> purpur)': 443, 'boarding tunnel / door cut': 33, 'brand livery (gondola quartz -> light blue)': 431}, additions in former air 734  OK
-   block entities of the original present: 20 / 20 OK
+WARSHIP-3 TALON    west dock = exact mirror of WARSHIP-1 LANCE : OK
+WARSHIP-4 AEGIS    west dock = exact mirror of WARSHIP-2 BASTION : OK
 RESULT PASS
 ```
 ### boarding_walk_real_world.log
@@ -146,15 +150,15 @@ PASS bubble elevator CARGO-1 HAULER: item rises in the UP shaft  y79 -> y254.2 (
 PASS bubble elevator CARGO-1 HAULER: item sinks in the DOWN shaft  y250 -> y77.0
 PASS bubble elevator CARGO-2 HAULER: item rises in the UP shaft  y79 -> y253.8 (landing y252)
 PASS bubble elevator CARGO-2 HAULER: item sinks in the DOWN shaft  y250 -> y77.0
-PASS bubble elevator CARGO-3 HAULER: item rises in the UP shaft  y79 -> y254.4 (landing y252)
+PASS bubble elevator CARGO-3 HAULER: item rises in the UP shaft  y79 -> y254.5 (landing y252)
 PASS bubble elevator CARGO-3 HAULER: item sinks in the DOWN shaft  y250 -> y77.0
-PASS bubble elevator CARGO-4 HAULER: item rises in the UP shaft  y79 -> y254.0 (landing y252)
+PASS bubble elevator CARGO-4 HAULER: item rises in the UP shaft  y79 -> y253.9 (landing y252)
 PASS bubble elevator CARGO-4 HAULER: item sinks in the DOWN shaft  y250 -> y77.0
-PASS bubble elevator WARSHIP-1 LANCE: item rises in the UP shaft  y79 -> y239.1 (landing y237)
+PASS bubble elevator WARSHIP-1 LANCE: item rises in the UP shaft  y79 -> y239.0 (landing y237)
 PASS bubble elevator WARSHIP-1 LANCE: item sinks in the DOWN shaft  y235 -> y77.0
-PASS bubble elevator WARSHIP-2 BASTION: item rises in the UP shaft  y79 -> y238.9 (landing y237)
+PASS bubble elevator WARSHIP-2 BASTION: item rises in the UP shaft  y79 -> y239.1 (landing y237)
 PASS bubble elevator WARSHIP-2 BASTION: item sinks in the DOWN shaft  y235 -> y77.0
-PASS bubble elevator WARSHIP-3 TALON: item rises in the UP shaft  y79 -> y239.5 (landing y237)
+PASS bubble elevator WARSHIP-3 TALON: item rises in the UP shaft  y79 -> y239.4 (landing y237)
 PASS bubble elevator WARSHIP-3 TALON: item sinks in the DOWN shaft  y235 -> y77.0
 PASS bubble elevator WARSHIP-4 AEGIS: item rises in the UP shaft  y79 -> y238.8 (landing y237)
 PASS bubble elevator WARSHIP-4 AEGIS: item sinks in the DOWN shaft  y235 -> y77.0
@@ -162,15 +166,32 @@ SUMMARY 16/16
 ```
 ### cargo_chute_bus_sorter_real_world.log
 ```
-put 5 x redstone into the CARGO IN barrel of CARGO-1 HAULER at (8928,252,8298)
-put 5 x emerald into the CARGO IN barrel of CARGO-2 HAULER at (8928,252,8424)
-put 5 x copper_ingot into the CARGO IN barrel of CARGO-3 HAULER at (8928,252,8538)
-put 5 x quartz into the CARGO IN barrel of CARGO-4 HAULER at (8934,252,8636)
+put 5 x redstone into the CARGO IN barrel of CARGO-1 HAULER at (8888,252,8298)
+put 5 x emerald into the CARGO IN barrel of CARGO-2 HAULER at (8888,252,8626)
+put 5 x copper_ingot into the CARGO IN barrel of CARGO-3 HAULER at (8263,252,8298)
+put 5 x quartz into the CARGO IN barrel of CARGO-4 HAULER at (8263,252,8626)
 PASS redstone from CARGO-1 HAULER arrived in Sorter A category chest(s) at [(8774, 38, 8666)]
 PASS emerald from CARGO-2 HAULER arrived in Sorter A category chest(s) at [(8776, 38, 8666)]
 PASS copper_ingot from CARGO-3 HAULER arrived in Sorter A category chest(s) at [(8770, 38, 8666)]
 PASS quartz from CARGO-4 HAULER arrived in Sorter A category chest(s) at [(8774, 38, 8666)]
 SUMMARY 4/4
+```
+### double_gate_entrance_bot_walk.log
+```
+CARGO-1 HAULER: walked from the outside through the two gates, now at x 8884.3 (shaft centre 8884.5), PASS in the shaft; gates: warped_fence_gate warped_fence_gate
+CARGO-3 HAULER: walked from the outside through the two gates, now at x 8267.7 (shaft centre 8267.5), PASS in the shaft; gates: warped_fence_gate warped_fence_gate
+WARSHIP-1 LANCE: walked from the outside through the two gates, now at x 8680.3 (shaft centre 8680.5), PASS in the shaft; gates: warped_fence_gate warped_fence_gate
+WARSHIP-4 AEGIS: walked from the outside through the two gates, now at x 8501.7 (shaft centre 8501.5), PASS in the shaft; gates: warped_fence_gate warped_fence_gate
+```
+### flying_fleet_real_world.log
+```
+display entities in the sky (king + 2 patrol ships): 6700
+rb_king  [8633.3, 300.0, 8588.8] -> [8628.2, 300.0, 8602.6]  moved 14.7 blocks in 30 s  PASS
+rb_ship1  [8812.6, 300.0, 8652.2] -> [8697.5, 300.0, 8792.4]  moved 181.4 blocks in 30 s  PASS
+rb_ship5  [8337.9, 300.0, 8496.2] -> [8456.1, 300.0, 8355.6]  moved 183.7 blocks in 30 s  PASS
+['66.7ms']
+a king hull piece is at [8627.696900000034d, 300.0d, 8603.621000000165d]
+RESULT PASS
 ```
 ### full_dam_export_verify.log
 ```
@@ -199,20 +220,21 @@ SUMMARY 10/10
 ```
 ### mail_posts_real_world.log
 ```
-PASS book titled "VEIL" in ARCHIVIST mailbox -> arrived in VEIL mailbox: True
-PASS book titled "WARSHIP2" in CARGO3 mailbox -> arrived in WARSHIP2 mailbox: True
-PASS book titled "CITADEL" in SECURITY mailbox -> arrived in CITADEL mailbox: True
-PASS book titled "PLAZA" in NEXUS mailbox -> arrived in PLAZA mailbox: True
-PASS book titled "CARGO1" in WARSHIP4 mailbox -> arrived in CARGO1 mailbox: True
-PASS book titled "ABSTRACTERS" in UNSTABLES mailbox -> arrived in ABSTRACTERS mailbox: True
-PASS book titled "ARCHIVIST" in WILDCARDS mailbox -> arrived in ARCHIVIST mailbox: True
-PASS unknown code "NOSUCH" stays in the PLAZA mailbox: True
-SUMMARY 8/8
+PASS book "WARSHIP2" posted at CARGO3 -> arrived at WARSHIP2: True
+PASS book "CARGO1" posted at WARSHIP4 -> arrived at CARGO1: True
+PASS book "VEIL" posted at ARCHIVIST -> arrived at VEIL: True
+PASS book "CITADEL" posted at SECURITY -> arrived at CITADEL: True
+PASS book "PLAZA" posted at NEXUS -> arrived at PLAZA: True
+PASS book "WARSHIP1" posted at WARSHIP3 -> arrived at WARSHIP1: True
+PASS book "CARGO2" posted at CARGO4 -> arrived at CARGO2: True
+PASS book "CARGO3" posted at UNSTABLES -> arrived at CARGO3: True
+PASS unknown code stays in the PLAZA mailbox: True
+SUMMARY 9/9  (17 posts in the world: 17)
 ```
 ### non_destruction_diff_vs_previous_export.log
 ```
-chunks compared 23984, chunks that differ 307
-changed cells by region kind: {'lava': 264, 'ship': 69012, 'tower': 34919, 'post': 45, 'bus': 888, 'mega annex re-pack (intended)': 16708}
+chunks compared 23984, chunks that differ 343
+changed cells by region kind: {'ship': 69044, 'bus': 1501, 'tower': 35087, 'lava': 264, 'post': 45, 'mega annex re-pack (intended)': 16708}
 VIOLATIONS: none - nothing outside the allowed retrofit cells changed, and only wall material / air / lawn / natural stone was replaced
 RESULT PASS
 ```
@@ -235,29 +257,28 @@ RESULT PASS
 ```
 ### towers_bus_clearance_audit.log
 ```
-changed cells vs previous export: 104808
-  inside tower boxes 34919, ship boxes 68692, bus cells 888
-  (fleet-only view; see audit_changes.py for the full non-destruction check)
-  tower 1 CARGO-1 HAULER     landings y77/y181/y252: soul sand+magma, 354 bubble-column cells, 6 open gates : OK
-  tower 2 CARGO-2 HAULER     landings y77/y181/y252: soul sand+magma, 354 bubble-column cells, 6 open gates : OK
-  tower 3 CARGO-3 HAULER     landings y77/y181/y252: soul sand+magma, 354 bubble-column cells, 6 open gates : OK
-  tower 4 CARGO-4 HAULER     landings y77/y181/y252: soul sand+magma, 354 bubble-column cells, 6 open gates : OK
-  tower 5 WARSHIP-1 LANCE    landings y77/y181/y237: soul sand+magma, 324 bubble-column cells, 6 open gates : OK
-  tower 6 WARSHIP-2 BASTION  landings y77/y181/y237: soul sand+magma, 324 bubble-column cells, 6 open gates : OK
-  tower 7 WARSHIP-3 TALON    landings y77/y181/y237: soul sand+magma, 324 bubble-column cells, 6 open gates : OK
-  tower 8 WARSHIP-4 AEGIS    landings y77/y181/y237: soul sand+magma, 324 bubble-column cells, 6 open gates : OK
-  chute CARGO-1 HAULER   176 hoppers down at (8928,8297); bus 544 hoppers -> sink column reached : OK
-  chute CARGO-2 HAULER   176 hoppers down at (8928,8423); bus 670 hoppers -> sink column reached : OK
-  chute CARGO-3 HAULER   176 hoppers down at (8928,8537); bus 784 hoppers -> sink column reached : OK
-  chute CARGO-4 HAULER   176 hoppers down at (8934,8635); bus 888 hoppers -> sink column reached : OK
-  ship CARGO-1 HAULER     lowest block y 250 (>=235: OK), highest thing built beneath it y 237 -> clear air gap 12 (need >=10: OK)
-  ship CARGO-2 HAULER     lowest block y 250 (>=235: OK), highest thing built beneath it y 237 -> clear air gap 12 (need >=10: OK)
-  ship CARGO-3 HAULER     lowest block y 250 (>=235: OK), highest thing built beneath it y 237 -> clear air gap 12 (need >=10: OK)
-  ship CARGO-4 HAULER     lowest block y 250 (>=235: OK), highest thing built beneath it y 237 -> clear air gap 12 (need >=10: OK)
-  ship WARSHIP-1 LANCE    lowest block y 235 (>=235: OK), highest thing built beneath it y 132 -> clear air gap 102 (need >=10: OK)
-  ship WARSHIP-2 BASTION  lowest block y 235 (>=235: OK), highest thing built beneath it y 153 -> clear air gap 81 (need >=10: OK)
-  ship WARSHIP-3 TALON    lowest block y 235 (>=235: OK), highest thing built beneath it y 149 -> clear air gap 85 (need >=10: OK)
-  ship WARSHIP-4 AEGIS    lowest block y 235 (>=235: OK), highest thing built beneath it y 174 -> clear air gap 60 (need >=10: OK)
+changed cells vs previous export: 105616
+  inside tower boxes 35087, ship boxes 68724, bus cells 1501
+  tower 1 CARGO-1 HAULER     landings y77/y181/y252: soul sand+magma, 354 bubble-column cells, 24 open gates + lintels : OK
+  tower 2 CARGO-2 HAULER     landings y77/y181/y252: soul sand+magma, 354 bubble-column cells, 24 open gates + lintels : OK
+  tower 3 CARGO-3 HAULER     landings y77/y181/y252: soul sand+magma, 354 bubble-column cells, 24 open gates + lintels : OK
+  tower 4 CARGO-4 HAULER     landings y77/y181/y252: soul sand+magma, 354 bubble-column cells, 24 open gates + lintels : OK
+  tower 5 WARSHIP-1 LANCE    landings y77/y181/y237: soul sand+magma, 324 bubble-column cells, 24 open gates + lintels : OK
+  tower 6 WARSHIP-2 BASTION  landings y77/y181/y237: soul sand+magma, 324 bubble-column cells, 24 open gates + lintels : OK
+  tower 7 WARSHIP-3 TALON    landings y77/y181/y237: soul sand+magma, 324 bubble-column cells, 24 open gates + lintels : OK
+  tower 8 WARSHIP-4 AEGIS    landings y77/y181/y237: soul sand+magma, 324 bubble-column cells, 24 open gates + lintels : OK
+  chute CARGO-1 HAULER   176 hoppers down at (8888,8297); bus 504 hoppers -> sink column reached : OK
+  chute CARGO-2 HAULER   176 hoppers down at (8888,8625); bus 176 hoppers -> sink column reached : OK
+  chute CARGO-3 HAULER   176 hoppers down at (8263,8297); bus 859 hoppers -> sink column reached : OK
+  chute CARGO-4 HAULER   176 hoppers down at (8263,8625); bus 531 hoppers -> sink column reached : OK
+  ship CARGO-1 HAULER     lowest block y 250 (>=235: OK), highest thing built beneath it y 225 -> clear air gap 24 (need >=10: OK)
+  ship CARGO-2 HAULER     lowest block y 250 (>=235: OK), highest thing built beneath it y 174 -> clear air gap 75 (need >=10: OK)
+  ship CARGO-3 HAULER     lowest block y 250 (>=235: OK), highest thing built beneath it y 225 -> clear air gap 24 (need >=10: OK)
+  ship CARGO-4 HAULER     lowest block y 250 (>=235: OK), highest thing built beneath it y 174 -> clear air gap 75 (need >=10: OK)
+  ship WARSHIP-1 LANCE    lowest block y 235 (>=235: OK), highest thing built beneath it y 123 -> clear air gap 111 (need >=10: OK)
+  ship WARSHIP-2 BASTION  lowest block y 235 (>=235: OK), highest thing built beneath it y 87 -> clear air gap 147 (need >=10: OK)
+  ship WARSHIP-3 TALON    lowest block y 235 (>=235: OK), highest thing built beneath it y 132 -> clear air gap 102 (need >=10: OK)
+  ship WARSHIP-4 AEGIS    lowest block y 235 (>=235: OK), highest thing built beneath it y 92 -> clear air gap 142 (need >=10: OK)
 RESULT PASS
 ```
 ### warship_broadside_buttons_real_world.log

@@ -45,12 +45,81 @@ _HULL = None
 
 
 def hull():
+    """the supplied Airlander 10, made exactly left/right symmetric: where the two halves differ (gondola furniture, a few stairs) the west half is mirrored onto
+    the east half.  The black lettering already exists on both sides (rotated copy) and is left alone."""
     global _HULL
     if _HULL is None:
-        a = np.load(os.path.join(HERE, "airlander_vox.npz"))["arr"]
-        pal = json.load(open(os.path.join(HERE, "airlander_pal.json")))
-        _HULL = (a, [(n, dict(p)) for n, p in pal])
+        a = np.load(os.path.join(HERE, "airlander_vox.npz"))["arr"].copy()
+        pal = [(n, dict(p)) for n, p in json.load(open(os.path.join(HERE, "airlander_pal.json")))]
+        names = [n.split(":")[1] for n, p in pal]
+        idx = {}
+        for i, (n, p) in enumerate(pal):
+            idx[(n, tuple(sorted(p.items())))] = i
+        def pid(n, p):
+            k = (n, tuple(sorted(p.items())))
+            if k not in idx:
+                pal.append((n, dict(p))); idx[k] = len(pal) - 1
+            return idx[k]
+        letters = {"black_concrete", "white_concrete"}
+        for y, z, x in zip(*np.nonzero(a[:, :, :32])):
+            if x == 31:
+                continue
+            west, east = a[y, z, x], a[y, z, 62 - x]
+            nw, ne = names[west], names[east]
+            if west == 0 and east == 0:
+                continue
+            mw = mirror_props(pal[west][0], pal[west][1]) if west else None
+            if nw in letters and ne in letters:
+                continue
+            if west == 0 or pal[east] != (pal[west][0], mw):
+                a[y, z, 62 - x] = pid(pal[west][0], mw)
+        for y, z, x in zip(*np.nonzero(a[:, :, 32:])):                      # cells that exist only on the east side
+            x += 32
+            if a[y, z, 62 - x] == 0 and not (names[a[y, z, x]] in letters):
+                a[y, z, x] = 0
+        _HULL = (a, pal)
     return _HULL
+
+
+# ------------------------------------------------------------------------------------------------------------------------------------
+# east/west mirror of a region (the docks are laid out symmetrically about the HQ centre line, x HQ-local 383.5)
+# ------------------------------------------------------------------------------------------------------------------------------------
+_SWAP = {"east": "west", "west": "east"}
+_SHAPE = {"inner_left": "inner_right", "inner_right": "inner_left", "outer_left": "outer_right", "outer_right": "outer_left"}
+_LR = {"left": "right", "right": "left"}
+
+
+def mirror_props(name, pr):
+    q = dict(pr)
+    for k in ("facing",):
+        if k in q and q[k] in _SWAP:
+            q[k] = _SWAP[q[k]]
+    if "rotation" in q:
+        q["rotation"] = str((16 - int(q["rotation"])) % 16)
+    if "shape" in q and q["shape"] in _SHAPE:
+        q["shape"] = _SHAPE[q["shape"]]
+    if "hinge" in q:
+        q["hinge"] = _LR[q["hinge"]]
+    if "type" in q and q["type"] in _LR and name.endswith("chest"):
+        q["type"] = _LR[q["type"]]
+    if "east" in q and "west" in q:
+        q["east"], q["west"] = q["west"], q["east"]
+    if q.get("face") == "wall" and "facing" in pr:
+        pass
+    return q
+
+
+def mirror_world(W):
+    """left-right mirror (x -> sx-1-x) with block-state properties and block entities mirrored too"""
+    M = World(W.sx, W.sy, W.sz)
+    remap = np.zeros(len(W.palette), np.uint16)
+    for i, (n, pr) in enumerate(W.palette):
+        remap[i] = 0 if n == "minecraft:air" else M.B(_st(n, mirror_props(n, pr)))
+    M.a[:] = remap[W.a[:, :, ::-1]]
+    for t in W.tiles:
+        t2 = dict(t); t2["x"] = W.sx - 1 - t["x"]
+        M.tile(t2["x"], t2["y"], t2["z"], {k: v for k, v in t2.items() if k not in ("x", "y", "z")})
+    return M
 
 
 # ------------------------------------------------------------------------------------------------------------------------------------
@@ -64,9 +133,9 @@ def column_tops(arr, air_ids):
 
 
 def detect_sites(top, gt_local):
-    """top: (z,x) highest non-air local y of the HQ canvas (768x768).  A pad is 13x13 columns whose highest block is the ground layer (no tree,
-    lamp, bench or building); the ship footprint (55 x 92) must have nothing higher than world y 229 under it (spire included) and must not
-    touch another ship.  Returns the 8 sites (HQ-local tower centre + ship origin)."""
+    """Symmetric layout about the HQ centre line (HQ-local x 383.5): 2 cargo + 2 warship docks are auto-detected on the EAST side, and each is mirrored to the
+    WEST side (cargo ships hang over the Mega Building roof / the west ward, warships over the HQ).  A pad = 13x13 columns whose highest block is the ground layer;
+    the ship footprint (55 x 92) must have nothing higher than the limit under it (cargo: Y 239, warship: Y 229; spire included) - on BOTH sides."""
     clear = (top <= gt_local)
     S = np.pad((~clear).astype(np.int32).cumsum(0).cumsum(1), ((1, 0), (1, 0)))
     n = top.shape[0]
@@ -76,41 +145,44 @@ def detect_sites(top, gt_local):
             return False
         return S[z1 + 1, x1 + 1] - S[z0, x1 + 1] - S[z1 + 1, x0] + S[z0, x0] == 0
 
-    def hull_ok(tx, tz, limit):
-        hx0, hz0 = tx + 6, tz - 65
-        x0, x1, z0, z1 = hx0 + 4, hx0 + 58, hz0, hz0 + 91
-        x1c, z1c = min(x1, n - 1), min(z1, n - 1)
-        if x0 < 0 or z0 < 0 or z1 > n - 1:
+    def hull_ok(x0, x1, z0, z1, limit):                        # inclusive HQ-local footprint; the part outside the canvas (x < 0 / x > n-1) is checked by the caller's knowledge of the wards
+        if z0 < 0 or z1 > n - 1:
             return False
-        return bool((top[z0:z1c + 1, x0:x1c + 1] <= limit).all())
+        xa, xb = max(x0, 0), min(x1, n - 1)
+        return bool((top[z0:z1 + 1, xa:xb + 1] <= limit).all()) if xa <= xb else True
 
     sites, used = [], []
+    C = n - 1                                                   # mirror: x -> 767 - x
 
-    def pick(role, name, tx_t, tz_t, xr, zr):
+    def pick(role, name_e, name_w, tx_t, tz_t, xr, zr):
         best = None
+        lim = gt_local + ((239 if role == "cargo" else 229) - GROUND)
         for tz in range(max(zr[0], 8), zr[1] + 1, 2):
             for tx in range(xr[0], xr[1] + 1, 2):
-                if not box_clear(tx - 6, tx + 12, tz - 7, tz + 6) or not hull_ok(tx, tz, gt_local + ((239 if role == 'cargo' else 229) - GROUND)):
+                txm = C - tx
+                if not (box_clear(tx - 6, tx + 12, tz - 7, tz + 6) and box_clear(txm - 12, txm + 6, tz - 7, tz + 6)):
                     continue
-                hx0, hz0 = tx + 6, tz - 65
-                hb = (hx0 + 4, hx0 + 58, hz0, hz0 + 91)
-                if any(not (hb[1] + 4 < u[0] or hb[0] - 4 > u[1] or hb[3] + 4 < u[2] or hb[2] - 4 > u[3]) for u in used):
+                he = (tx + 10, tx + 64, tz - 65, tz + 26)
+                hw = (C - he[1], C - he[0], he[2], he[3])
+                if he[1] > n - 1 or hw[0] < 0 or not (hull_ok(*he, lim) and hull_ok(*hw, lim)):
+                    continue
+                if any(not (b[1] + 4 < u[0] or b[0] - 4 > u[1] or b[3] + 4 < u[2] or b[2] - 4 > u[3]) for b in (he, hw) for u in used):
                     continue
                 d = (tx - tx_t) ** 2 + (tz - tz_t) ** 2
                 if best is None or d < best[0]:
-                    best = (d, tx, tz)
-        assert best, "no pad for " + name
-        _, tx, tz = best
-        hx0, hz0 = tx + 6, tz - 65
-        used.append((hx0 + 4, hx0 + 58, hz0, hz0 + 91))
-        sites.append(dict(role=role, name=name, tx=int(tx), tz=int(tz), hx0=int(hx0), hz0=int(hz0)))
+                    best = (d, tx, tz, he, hw)
+        assert best, "no symmetric pad for " + name_e
+        _, tx, tz, he, hw = best
+        used.extend([he, hw])
+        sites.append(dict(role=role, name=name_e, tx=int(tx), tz=int(tz), dir=1, hx0=int(tx + 6), hz0=int(tz - 65)))
+        sites.append(dict(role=role, name=name_w, tx=int(C - tx), tz=int(tz), dir=-1, hx0=int(C - tx - 6), hz0=int(tz - 65)))
 
-    for i, tz_t in enumerate((8300, 8420, 8540, 8660)):          # cargo: east perimeter, ships hang over the Mega Building's west roof edge
-        pick("cargo", CARGO_NAMES[i], 8925 - HQ, tz_t - HQ, (8896 - HQ, 8944 - HQ), (tz_t - HQ - 40, tz_t - HQ + 40))
-    pick("warship", WAR_NAMES[0], 8212 - HQ, 8430 - HQ, (8200 - HQ, 8240 - HQ), (8340 - HQ, 8520 - HQ))
-    pick("warship", WAR_NAMES[1], 8212 - HQ, 8700 - HQ, (8200 - HQ, 8240 - HQ), (8620 - HQ, 8800 - HQ))
-    pick("warship", WAR_NAMES[2], 8800 - HQ, 8560 - HQ, (8780 - HQ, 8850 - HQ), (8480 - HQ, 8640 - HQ))
-    pick("warship", WAR_NAMES[3], 8470 - HQ, 8925 - HQ, (8300 - HQ, 8640 - HQ), (8880 - HQ, 8933 - HQ))
+    pick("cargo", CARGO_NAMES[0], CARGO_NAMES[2], 8885 - HQ, 8300 - HQ, (8780 - HQ, 8885 - HQ), (8260 - HQ, 8340 - HQ))
+    pick("cargo", CARGO_NAMES[1], CARGO_NAMES[3], 8885 - HQ, 8560 - HQ, (8780 - HQ, 8885 - HQ), (8500 - HQ, 8640 - HQ))
+    pick("warship", WAR_NAMES[0], WAR_NAMES[2], 8660 - HQ, 8430 - HQ, (8600 - HQ, 8770 - HQ), (8330 - HQ, 8520 - HQ))
+    pick("warship", WAR_NAMES[1], WAR_NAMES[3], 8660 - HQ, 8720 - HQ, (8600 - HQ, 8770 - HQ), (8620 - HQ, 8840 - HQ))
+    order = {"CARGO-1": 0, "CARGO-2": 1, "CARGO-3": 2, "CARGO-4": 3, "WARSHIP-1": 4, "WARSHIP-2": 5, "WARSHIP-3": 6, "WARSHIP-4": 7}
+    sites.sort(key=lambda t: order[t["name"].split()[0]])
     return sites
 
 
@@ -146,16 +218,20 @@ def build_tower(role, name, beam, lv, ground, post=None):
                 else:
                     b = GLASS
                 W.set(d, ly, zz(l), b)
-    for yl in (LAND_G, LAND_B, LAND_D):                                         # landings: open front d=3..4, l=1..3, floor under it, gates at the shafts
+    for yl in (LAND_G, LAND_B, LAND_D):                                         # landings: floor, 2-high walkway, and per shaft  water | gate | gate  (x2 high)
         for d in (3, 4):
             for l in (1, 2, 3):
                 W.set(d, wy(yl - 1), zz(l), TILE)
                 W.set(d, wy(yl), zz(l), AIR); W.set(d, wy(yl + 1), zz(l), AIR)
         for l in (1, 3):
-            W.set(3, wy(yl), zz(l), GATE)
+            for d in (3, 4):
+                for dy in (0, 1):
+                    W.set(d, wy(yl + dy), zz(l), GATE)
         for l in (0, 4):
             W.set(4, wy(yl), zz(l), FRAME); W.set(4, wy(yl + 1), zz(l), FRAME)
-        W.fill(4, wy(yl + 2), zz(1), 4, wy(yl + 2), zz(3), TRIM)
+        for d in (3, 4):                                                        # a solid block above the entrance (lintel)
+            for l in (1, 2, 3):
+                W.set(d, wy(yl + 2), zz(l), TRIM if d == 4 else FRAME)
     # shafts
     W.set(2, wy(GROUND), zz(1), "minecraft:soul_sand"); W.set(2, wy(GROUND), zz(3), "minecraft:magma_block")
     # a bubble column only forms from a scheduled tick (soul sand / magma notice the water above them); a freshly exported chunk has none, so the
@@ -355,23 +431,35 @@ def ensure_block_entities(W):
 
 
 def regions(top, gt_local, groundfn):
-    """returns (sites, [(name, World, (x, y, z) HQ-local position)])"""
+    """returns (sites, [(name, World, (x, y, z) HQ-local position)]) - east docks built facing east, west docks are their exact left/right mirror"""
     sites = detect_sites(top, gt_local)
     out = []
+    C = top.shape[0] - 1
     for i, s in enumerate(sites):
-        beam = "light_blue" if i % 2 == 0 else "purple"
+        east = s["dir"] == 1
+        beam = "light_blue" if s["role"] == "cargo" else "purple"
         lv = Lv(DECK_CARGO if s["role"] == "cargo" else DECK_WARSHIP)
-        gf = (lambda s_: (lambda xx, zz: groundfn(s_["tx"] - 2 + xx + HQ, s_["tz"] - 3 + zz + HQ)))(s)
+        tx_e = s["tx"] if east else C - s["tx"]                      # the east twin's tower centre (everything is built for the east side first)
+        if east:
+            gf = (lambda tx_, tz_: (lambda xx, zz: groundfn(tx_ - 2 + xx + HQ, tz_ - 3 + zz + HQ)))(tx_e, s["tz"])
+        else:                                                         # built facing east, then mirrored: local xx lands on world x (west tower x0 + 10 - xx)
+            x0w = C - (tx_e - 2 + 10)
+            gf = (lambda x0_, tz_: (lambda xx, zz: groundfn(x0_ + 10 - xx + HQ, tz_ - 3 + zz + HQ)))(x0w, s["tz"])
         code = ("CARGO%d" % (i + 1)) if s["role"] == "cargo" else ("WARSHIP%d" % (i - 3))
         T = build_tower(s["role"], s["name"], beam, lv, gf, post=code)
-        px_, pz_ = s["tx"] - 2 + 7 + HQ, s["tz"] - 3 + 4 + HQ
-        s["post"] = dict(code=code, disp=[px_, GROUND + 1, pz_], cb=[px_, GROUND, pz_])
-        out.append(("Sky Dock %d tower - %s" % (i + 1, s["name"]), T, (s["tx"] - 2, YLO + 64, s["tz"] - 3)))
         Sh = build_ship(s["role"], s["name"], lv)
-        out.append(("Sky Dock %d ship - %s" % (i + 1, s["name"]), Sh, (s["tx"] + 9, lv.hy0 + 64, s["hz0"])))
+        tx0, sx0 = tx_e - 2, tx_e + 9                                 # HQ-local x of the tower / ship regions (east)
+        if not east:
+            T = mirror_world(T); Sh = mirror_world(Sh)
+            tx0, sx0 = C - (tx_e - 2 + 10), C - (tx_e + 9 + 55)
+        out.append(("Sky Dock %d tower - %s" % (i + 1, s["name"]), T, (tx0, YLO + 64, s["tz"] - 3)))
+        out.append(("Sky Dock %d ship - %s" % (i + 1, s["name"]), Sh, (sx0, lv.hy0 + 64, s["hz0"])))
+        d = s["dir"]
+        s["post"] = dict(code=code, disp=[s["tx"] + d * 5 + HQ, GROUND + 1, s["tz"] + 1 + HQ], cb=[s["tx"] + d * 5 + HQ, GROUND, s["tz"] + 1 + HQ])
+        s["foot"] = [s["tx"] + d * 4 + HQ, s["tz"] - 3 + HQ]
         s["deck_y"] = lv.deck; s["land_y"] = lv.land
-        s["tower_box_world"] = [s["tx"] - 2 + HQ, YLO, s["tz"] - 3 + HQ, s["tx"] + 8 + HQ, lv.yhi, s["tz"] + 2 + HQ]
-        s["ship_box_world"] = [s["tx"] + 9 + HQ, lv.hy0, s["hz0"] + HQ, s["tx"] + 9 + 55 + HQ, lv.hy1, s["hz0"] + 94 + HQ]
+        s["tower_box_world"] = [tx0 + HQ, YLO, s["tz"] - 3 + HQ, tx0 + 10 + HQ, lv.yhi, s["tz"] + 2 + HQ]
+        s["ship_box_world"] = [sx0 + HQ, lv.hy0, s["hz0"] + HQ, sx0 + 55 + HQ, lv.hy1, s["hz0"] + 94 + HQ]
         s["beam"] = beam
     return sites, out
 
@@ -411,6 +499,7 @@ def plan_bus(blk, origin, sources):
         return BUS_Y[0] <= y <= BUS_Y[1] and any((x + dx, z + dz) == SINK for (dx, dz) in DIRS.values())
 
     bus = {}
+    reserved = {(sx_, 75, sz_) for (sx_, sz_) in sources}                  # a chute foot belongs to its own line: no other line may run through it
     for (sx, sz) in sorted(sources, key=lambda s_: -(abs(s_[0] - SINK[0]) + abs(s_[1] - SINK[1]))):
         start = (sx, 75, sz)
         assert cost(*start) is not None, "chute foot is not buildable: %s" % (start,)
@@ -430,7 +519,7 @@ def plan_bus(blk, origin, sources):
             if goal:
                 break
             for n in [(x + dx, y, z + dz) for (dx, dz) in DIRS.values()] + [(x, y - 1, z)]:
-                if n in bus:
+                if n in bus or (n in reserved and n != start):
                     continue
                 w = cost(*n)
                 if w is None:
@@ -458,8 +547,8 @@ def plan_bus(blk, origin, sources):
 def bus_region(arr, pal, hq_tiles, sites):
     """arr (y,z,x) / pal: the decoded HQ region (local y).  Returns (World, HQ-local position, bus dict, chute feet) - a 4-layer copy of the HQ blocks
     with the hopper line written over natural stone only."""
-    srcs = [(s["tx"] + HQ + 4, s["tz"] + HQ - 3) for s in sites if s["role"] == "cargo"]
-    x0 = SINK[0] - 1; x1 = max(x for x, z in srcs) + 1
+    srcs = [tuple(s["foot"]) for s in sites if s["role"] == "cargo"]
+    x0 = min(SINK[0] - 1, min(x for x, z in srcs) - 1); x1 = max(x for x, z in srcs) + 1
     z0 = min(z for x, z in srcs) - 1; z1 = max(SINK[1], max(z for x, z in srcs)) + 1
     ly = lambda y: y + 64
     sub = arr[ly(71):ly(75) + 1, z0 - HQ:z1 - HQ + 1, x0 - HQ:x1 - HQ + 1]

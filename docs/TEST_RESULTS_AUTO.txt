@@ -1,4 +1,4 @@
-== build: 2026-12-06T01:29Z   (static analysis / model tests only - NOT run in Minecraft)
+== build: 2026-12-07T08:48Z   (static analysis / model tests only - NOT run in Minecraft)
 == validate
 shape/palette/tiles: ((384, 768, 768), 358, 934)
 datapack lint errors: 2
@@ -35,7 +35,7 @@ schematic errors: 38  gate rows: 0
 {'ladder': 3529, 'hopper': 618, 'chest': 15145, 'dispenser': 42, 'iron_door': 8, 'furnace': 1521, 'crafter': 6, 'command_blocks_ok': 161}
 consistency errors: 1 {'sorters': 2, 'doors': 0, 'farms': 4, 'pulses': 6}
    CS: launch pads: expected 5, found 0
-annex regions checked: 120  errors: 3
+annex regions checked: 120  errors: 35
   FAIL Mega Shell {'size': (1152, 166, 768), 'palette': 9, 'tiles': 4, 'entities': 0}
          2 unsupported standing crimson_sign e.g. (np.int64(286), np.int64(0), np.int64(13))
          2 unsupported standing crimson_sign e.g. (np.int64(286), np.int64(0), np.int64(754))
@@ -76,21 +76,53 @@ annex regions checked: 120  errors: 3
   OK   Annex - Wave Bolt - Rail Curver (SandCaribou1890 / Pando_UwU / Kvil) {'size': (6, 4, 5), 'palette': 11, 'tiles': 0, 'entities': 0}
   OK   Bolt Line Deck {'size': (1888, 4, 23), 'palette': 10, 'tiles': 0, 'entities': 0}
   OK   Sky Dock 1 tower - CARGO-1 HAULER {'size': (11, 183, 6), 'palette': 24, 'tiles': 183, 'entities': 0}
-  OK   Sky Dock 1 ship - CARGO-1 HAULER {'size': (56, 37, 95), 'palette': 75, 'tiles': 42, 'entities': 0}
-  OK   Sky Dock 2 tower - CARGO-2 HAULER {'size': (11, 183, 6), 'palette': 24, 'tiles': 183, 'entities': 0}
-  OK   Sky Dock 2 ship - CARGO-2 HAULER {'size': (56, 37, 95), 'palette': 75, 'tiles': 42, 'entities': 0}
+  FAIL Sky Dock 1 ship - CARGO-1 HAULER {'size': (56, 37, 95), 'palette': 70, 'tiles': 42, 'entities': 0}
+         TE furnace on block crafting_table at 29,4,69
+         TE furnace on block white_shulker_box at 29,5,69
+         TE shulker_box on block birch_trapdoor at 29,4,66
+         ... 5 TE/block mismatches in total
+  OK   Sky Dock 2 tower - CARGO-2 HAULER {'size': (11, 183, 6), 'palette': 26, 'tiles': 183, 'entities': 0}
+  FAIL Sky Dock 2 ship - CARGO-2 HAULER {'size': (56, 37, 95), 'palette': 70, 'tiles': 42, 'entities': 0}
+         TE furnace on block crafting_table at 29,4,69
+         TE furnace on block white_shulker_box at 29,5,69
+         TE shulker_box on block birch_trapdoor at 29,4,66
+         ... 5 TE/block mismatches in total
   OK   Sky Dock 3 tower - CARGO-3 HAULER {'size': (11, 183, 6), 'palette': 24, 'tiles': 183, 'entities': 0}
-  OK   Sky Dock 3 ship - CARGO-3 HAULER {'size': (56, 37, 95), 'palette': 75, 'tiles': 42, 'entities': 0}
+  FAIL Sky Dock 3 ship - CARGO-3 HAULER {'size': (56, 37, 95), 'palette': 70, 'tiles': 42, 'entities': 0}
+         TE furnace on block crafting_table at 26,4,69
+         TE furnace on block white_shulker_box at 26,5,69
+         TE shulker_box on block birch_trapdoor at 26,4,66
+         ... 5 TE/block mismatches in total
   OK   Sky Dock 4 tower - CARGO-4 HAULER {'size': (11, 183, 6), 'palette': 26, 'tiles': 183, 'entities': 0}
-  OK   Sky Dock 4 ship - CARGO-4 HAULER {'size': (56, 37, 95), 'palette': 75, 'tiles': 42, 'entities': 0}
+  FAIL Sky Dock 4 ship - CARGO-4 HAULER {'size': (56, 37, 95), 'palette': 70, 'tiles': 42, 'entities': 0}
+         TE furnace on block crafting_table at 26,4,69
+         TE furnace on block white_shulker_box at 26,5,69
+         TE shulker_box on block birch_trapdoor at 26,4,66
+         ... 5 TE/block mismatches in total
   OK   Sky Dock 5 tower - WARSHIP-1 LANCE {'size': (11, 168, 6), 'palette': 21, 'tiles': 5, 'entities': 0}
-  OK   Sky Dock 5 ship - WARSHIP-1 LANCE {'size': (56, 37, 95), 'palette': 78, 'tiles': 58, 'entities': 0}
-  OK   Sky Dock 6 tower - WARSHIP-2 BASTION {'size': (11, 168, 6), 'palette': 21, 'tiles': 5, 'entities': 0}
-  OK   Sky Dock 6 ship - WARSHIP-2 BASTION {'size': (56, 37, 95), 'palette': 78, 'tiles': 58, 'entities': 0}
-  OK   Sky Dock 7 tower - WARSHIP-3 TALON {'size': (11, 168, 6), 'palette': 23, 'tiles': 5, 'entities': 0}
-  OK   Sky Dock 7 ship - WARSHIP-3 TALON {'size': (56, 37, 95), 'palette': 78, 'tiles': 58, 'entities': 0}
-  OK   Sky Dock 8 tower - WARSHIP-4 AEGIS {'size': (11, 168, 6), 'palette': 21, 'tiles': 5, 'entities': 0}
-  OK   Sky Dock 8 ship - WARSHIP-4 AEGIS {'size': (56, 37, 95), 'palette': 78, 'tiles': 58, 'entities': 0}
+  FAIL Sky Dock 5 ship - WARSHIP-1 LANCE {'size': (56, 37, 95), 'palette': 73, 'tiles': 58, 'entities': 0}
+         TE furnace on block crafting_table at 29,4,69
+         TE furnace on block white_shulker_box at 29,5,69
+         TE shulker_box on block birch_trapdoor at 29,4,66
+         ... 5 TE/block mismatches in total
+  OK   Sky Dock 6 tower - WARSHIP-2 BASTION {'size': (11, 168, 6), 'palette': 22, 'tiles': 5, 'entities': 0}
+  FAIL Sky Dock 6 ship - WARSHIP-2 BASTION {'size': (56, 37, 95), 'palette': 73, 'tiles': 58, 'entities': 0}
+         TE furnace on block crafting_table at 29,4,69
+         TE furnace on block white_shulker_box at 29,5,69
+         TE shulker_box on block birch_trapdoor at 29,4,66
+         ... 5 TE/block mismatches in total
+  OK   Sky Dock 7 tower - WARSHIP-3 TALON {'size': (11, 168, 6), 'palette': 21, 'tiles': 5, 'entities': 0}
+  FAIL Sky Dock 7 ship - WARSHIP-3 TALON {'size': (56, 37, 95), 'palette': 73, 'tiles': 58, 'entities': 0}
+         TE furnace on block crafting_table at 26,4,69
+         TE furnace on block white_shulker_box at 26,5,69
+         TE shulker_box on block birch_trapdoor at 26,4,66
+         ... 5 TE/block mismatches in total
+  OK   Sky Dock 8 tower - WARSHIP-4 AEGIS {'size': (11, 168, 6), 'palette': 22, 'tiles': 5, 'entities': 0}
+  FAIL Sky Dock 8 ship - WARSHIP-4 AEGIS {'size': (56, 37, 95), 'palette': 73, 'tiles': 58, 'entities': 0}
+         TE furnace on block crafting_table at 26,4,69
+         TE furnace on block white_shulker_box at 26,5,69
+         TE shulker_box on block birch_trapdoor at 26,4,66
+         ... 5 TE/block mismatches in total
   OK   BAT lava window - Archivist 1 {'size': (7, 9, 7), 'palette': 357, 'tiles': 1, 'entities': 0}
   OK   BAT lava window - Archivist 2 {'size': (7, 9, 7), 'palette': 357, 'tiles': 1, 'entities': 0}
   OK   BAT lava window - Veil 1 {'size': (7, 9, 7), 'palette': 357, 'tiles': 1, 'entities': 0}
@@ -112,7 +144,7 @@ annex regions checked: 120  errors: 3
   OK   BAT mail post - Storage Nexus {'size': (5, 5, 6), 'palette': 356, 'tiles': 3, 'entities': 0}
   OK   BAT mail post - Security {'size': (5, 5, 6), 'palette': 356, 'tiles': 3, 'entities': 0}
   OK   BAT mail post - Central Plaza {'size': (5, 5, 6), 'palette': 356, 'tiles': 3, 'entities': 0}
-  OK   Sky Fleet cargo bus (hopper line to Sorter A) {'size': (185, 4, 371), 'palette': 358, 'tiles': 892, 'entities': 0}
+  OK   Sky Fleet cargo bus (hopper line to Sorter A) {'size': (628, 4, 371), 'palette': 359, 'tiles': 1519, 'entities': 0}
   OK   Mega Hall - FURNACE ARRAY {'size': (72, 155, 42), 'palette': 14, 'tiles': 737, 'entities': 0}
   OK   Mega Hall - FARM HALL {'size': (80, 155, 42), 'palette': 21, 'tiles': 51, 'entities': 0}
   OK   Mega Hall - STORAGE VAULT {'size': (104, 155, 46), 'palette': 31, 'tiles': 302, 'entities': 0}

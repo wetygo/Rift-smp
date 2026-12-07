@@ -1,0 +1,9 @@
+function riftbrek:fleet/despawn_ship1
+function riftbrek:fleet/despawn_ship2
+function riftbrek:fleet/despawn_ship3
+function riftbrek:fleet/despawn_ship4
+function riftbrek:fleet/despawn_ship5
+function riftbrek:fleet/despawn_ship6
+function riftbrek:fleet/despawn_ship7
+function riftbrek:fleet/despawn_ship8
+function riftbrek:fleet/despawn_king

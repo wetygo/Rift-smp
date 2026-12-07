@@ -78,11 +78,17 @@ for i, s in enumerate(sites):
     for y in range(77, land + 2):
         n, pr = nm(up[0], y, up[1]); chk.append(n == "minecraft:bubble_column" and pr.get("drag") == "false")
         n, pr = nm(dn[0], y, dn[1]); chk.append(n == "minecraft:bubble_column" and pr.get("drag") == "true")
+    d_ = s.get("dir", 1)
     for y in (77, 181, land):
         for zz in (tz - 1, tz + 1):
-            n, pr = nm(tx + 1, y, zz); chk.append(n == "minecraft:warped_fence_gate" and pr.get("open") == "true")
+            for xx in (tx + d_, tx + 2 * d_):                              # two gates in a row ...
+                for yy in (y, y + 1):                                      # ... and two high
+                    n, pr = nm(xx, yy, zz); chk.append(n == "minecraft:warped_fence_gate" and pr.get("open") == "true")
+        for xx in (tx + d_, tx + 2 * d_):                                  # solid block above the entrance
+            for zz in (tz - 1, tz, tz + 1):
+                n, pr = nm(xx, y + 2, zz); chk.append(n not in ("minecraft:air", "minecraft:cave_air"))
     n_bad = chk.count(False); bad += n_bad
-    print("  tower %d %-18s landings y77/y181/y%d: soul sand+magma, %d bubble-column cells, 6 open gates : %s" % (i + 1, s["name"], land, 2 * (land + 2 - 77), "OK" if not n_bad else "FAIL %d" % n_bad))
+    print("  tower %d %-18s landings y77/y181/y%d: soul sand+magma, %d bubble-column cells, 24 open gates + lintels : %s" % (i + 1, s["name"], land, 2 * (land + 2 - 77), "OK" if not n_bad else "FAIL %d" % n_bad))
 ok_all &= bad == 0
 
 # 3 ---------------------------------------------------------------------------------------------------------------------------------------
@@ -96,7 +102,7 @@ D = {"east": (1, 0), "west": (-1, 0), "south": (0, 1), "north": (0, -1)}
 for s in sites:
     if s["role"] != "cargo":
         continue
-    cx, cz = s["tx"] + 8192 + 4, s["tz"] + 8192 - 3
+    cx, cz = s["foot"]
     # chute: hoppers 236..76 facing down
     col = all(hop(cx, y, cz) == "down" for y in range(s["deck_y"], 75, -1))
     cur = (cx, 75, cz); seen = set(); steps = 0; end = None
