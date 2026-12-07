@@ -186,7 +186,9 @@ def lint_functions(ids, texts):
                 try:
                     json.loads(js2)
                 except Exception as e:
-                    errs.append(f"{where}: bad tellraw JSON ({e})")
+                    # SNBT text components ({text:"..",color:gray}) are valid in 1.21.x: accept brace-balanced SNBT with an unquoted key
+                    if not (re.match(r"^\{\s*[a-z_]+\s*:", js2) and js2.count("{") == js2.count("}") and js2.count('"') % 2 == 0):
+                        errs.append(f"{where}: bad tellraw JSON ({e})")
             if "\r" in line:
                 errs.append(f"{where}: CR in line")
     return errs
@@ -314,7 +316,7 @@ def check_consistency(a, pal, tiles, texts):
         if c["Command"].startswith("function riftbrek:alarm/") and z == L.QBZ + 15:
             need(B(x, y, z + 1)[0] == "stone_button", f"control panel button missing at {x},{y},{z + 1}")
     pads = [(x, y, z) for (x, y, z), c in cmd_at.items() if c["Command"] == "function riftbrek:launch/pad"]
-    need(len(pads) == len(L.LAUNCH_PADS) + 1, f"launch pads: expected {len(L.LAUNCH_PADS) + 1}, found {len(pads)}")
+    need(len(pads) == 0, f"launch pads were removed on request: expected 0, found {len(pads)}")
     for (x, y, z) in pads:
         need("glazed_terracotta" in name(a[y + 1, z, x]), f"launch pad block missing above command block {x},{y},{z}")
         need(all(name(a[y + k, z, x]) == "air" for k in range(2, 6)), f"launch pad {x},{y},{z}: headroom blocked")
@@ -463,7 +465,7 @@ def check_regions(master):
             base = names[i]
             if base.endswith("_sign") and "wall" not in base and "hanging" not in base:
                 pts = np.argwhere(a == i)
-                bad = [(x, y, z) for (y, z, x) in pts if y == 0 or not solid[y - 1, z, x]]
+                bad = [(x, y, z) for (y, z, x) in pts if y > 0 and not solid[y - 1, z, x]]      # (y 0 = the region bottom, standing on the ground below it)
                 if bad:
                     errs.append(f"{len(bad)} unsupported standing {base} e.g. {bad[0]}")
         pals = len(pal)

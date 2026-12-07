@@ -1,10 +1,10 @@
-PASS book "WARSHIP2" posted at CARGO3 -> arrived at WARSHIP2: True
-PASS book "CARGO1" posted at WARSHIP4 -> arrived at CARGO1: True
-PASS book "VEIL" posted at ARCHIVIST -> arrived at VEIL: True
-PASS book "CITADEL" posted at SECURITY -> arrived at CITADEL: True
-PASS book "PLAZA" posted at NEXUS -> arrived at PLAZA: True
-PASS book "WARSHIP1" posted at WARSHIP3 -> arrived at WARSHIP1: True
-PASS book "CARGO2" posted at CARGO4 -> arrived at CARGO2: True
-PASS book "CARGO3" posted at UNSTABLES -> arrived at CARGO3: True
+PASS book titled "WARSHIP2" posted at CARGO3 -> arrived at WARSHIP2: True
+PASS book titled "cargo1" posted at WARSHIP4 -> arrived at CARGO1: True
+PASS book titled "Veil" posted at ARCHIVIST -> arrived at VEIL: True
+PASS book titled "CITADEL" posted at SECURITY -> arrived at CITADEL: True
+PASS book titled "plaza" posted at NEXUS -> arrived at PLAZA: True
+PASS book titled "WARSHIP1" posted at WARSHIP3 -> arrived at WARSHIP1: True
+PASS book titled "CARGO2" posted at CARGO4 -> arrived at CARGO2: True
+PASS book titled "CARGO3" posted at UNSTABLES -> arrived at CARGO3: True
 PASS unknown code stays in the PLAZA mailbox: True
-SUMMARY 9/9  (17 posts in the world: 17)
+SUMMARY 9/9

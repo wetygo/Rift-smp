@@ -11,7 +11,7 @@ d, r, pal, a = validate.load_litematic(lit)
 names = [p[0].split(":")[1] for p in pal]
 NONSOLID = ("air", "ladder", "iron_door", "sign", "wall_banner", "banner", "lever", "button", "carpet", "rail", "lightning_rod",
             "redstone_lamp_x", "wheat", "carrots", "potatoes", "beetroots", "water")
-passable_ids = [i for i, n in enumerate(names) if n in NONSOLID or n.endswith("_sign") or n.endswith("banner") or n.endswith("_rail") or n.endswith("carpet") or n.endswith("_door")]
+passable_ids = [i for i, n in enumerate(names) if n in NONSOLID or n.endswith("_sign") or n.endswith("banner") or n.endswith("_rail") or n.endswith("carpet") or n.endswith("_door") or n.endswith("_stairs") or n.endswith("_slab")]   # (stairs/slabs are walked up: they must not split a floor from the next)
 P = np.isin(a, passable_ids)
 # standing cell: cell passable and head passable
 S = P.copy()

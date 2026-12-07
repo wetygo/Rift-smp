@@ -3,7 +3,7 @@
 **These are models and static replays, NOT a Minecraft run.** They show (1) why a normal Litematica paste of this schematic ends up partial, (2) that the zone-by-zone method covers 100 %, (3) that the data pack's probe functions detect exactly the missing chunks, (4) that the ready-made world files are block-for-block identical to the schematic. Throughput figures are *assumptions*, not measurements.
 
 ## 1. What has to be pasted
-- footprint 1920 x 384 x 768 blocks = 120 x 48 chunk grid, **5760 non-empty chunks**, 210,641,814 non-air blocks, 68,218 tile entities, 1419 entities.
+- footprint 1920 x 384 x 768 blocks = 120 x 48 chunk grid, **5760 non-empty chunks**, 210,641,853 non-air blocks, 68,238 tile entities, 1419 entities.
 - Litematica only places blocks in chunks the server has **loaded**. A player standing at the origin loads a square of (2R+1)^2 chunks (R = view/simulation distance).
 
 ## 2. Simulated Litematica paste standing still at the schematic origin / centre
@@ -30,7 +30,7 @@
 | zone | chunks | blocks | est. paste time @50k blk/s | @200k blk/s |
 |---|---|---|---|---|
 | 1 | 256 | 9,222,030 | 3.1 min | 0.8 min |
-| 2 | 256 | 8,751,387 | 2.9 min | 0.7 min |
+| 2 | 256 | 8,751,399 | 2.9 min | 0.7 min |
 | 3 | 256 | 9,328,031 | 3.1 min | 0.8 min |
 | 4 | 256 | 9,942,247 | 3.3 min | 0.8 min |
 | 5 | 256 | 10,003,180 | 3.3 min | 0.8 min |
@@ -38,7 +38,7 @@
 | 7 | 256 | 9,880,537 | 3.3 min | 0.8 min |
 | 8 | 128 | 5,388,138 | 1.8 min | 0.4 min |
 | 9 | 256 | 8,333,782 | 2.8 min | 0.7 min |
-| 10 | 256 | 6,724,124 | 2.2 min | 0.6 min |
+| 10 | 256 | 6,724,146 | 2.2 min | 0.6 min |
 | 11 | 256 | 8,645,419 | 2.9 min | 0.7 min |
 | 12 | 256 | 9,398,962 | 3.1 min | 0.8 min |
 | 13 | 256 | 9,419,545 | 3.1 min | 0.8 min |
@@ -46,7 +46,7 @@
 | 15 | 256 | 9,322,108 | 3.1 min | 0.8 min |
 | 16 | 128 | 5,148,143 | 1.7 min | 0.4 min |
 | 17 | 256 | 9,090,595 | 3.0 min | 0.8 min |
-| 18 | 256 | 8,280,919 | 2.8 min | 0.7 min |
+| 18 | 256 | 8,280,924 | 2.8 min | 0.7 min |
 | 19 | 256 | 9,423,169 | 3.1 min | 0.8 min |
 | 20 | 256 | 9,916,063 | 3.3 min | 0.8 min |
 | 21 | 256 | 9,922,019 | 3.3 min | 0.8 min |
@@ -84,17 +84,17 @@
 ## 6. Ready-made world files: independent read-back vs the master schematic
 ```
 region headers: 5807 chunk slots checked, 0 wrong
-chunks 5760/5760  sections 138240  block mismatches 0  tile entities 68218/68200 (bad 0, missing 0)  entities 1419/1419  [31s]
+chunks 5760/5760  sections 138240  block mismatches 0  tile entities 68238/68220 (bad 0, missing 0)  entities 1419/1419  [30s]
 RESULT: PASS - exported world is block-for-block identical to the master schematic
 ```
 
 ## 7. Data pack suites re-run now
 ```
-validate.py: functions: 1007 lint errors: 2
+validate.py: functions: 1007 lint errors: 0
 model_test.py: FAILED: 0
 ```
 
 ## 8. Still NOT verifiable here
 Behaviour inside the real game: that Minecraft accepts the region files without complaint (format follows the 1.21.11 chunk layout and was read back with a reader validated on a genuine 1.19.2 save), that command blocks/hoppers/redstone work, that imported builds work in 1.21.11, performance with ~1,900 blimp entities.
 
-_generated in 62s_
+_generated in 59s_

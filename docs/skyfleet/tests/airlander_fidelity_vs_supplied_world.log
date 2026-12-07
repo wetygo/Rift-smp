@@ -1,13 +1,13 @@
 CARGO-1 HAULER     original blocks 8081: identical 386 (4.8%), intentional edits 7695 {'brand livery (white concrete -> purple / light blue / black)': 6770, 'brand livery (quartz slab/stairs -> purpur)': 440, 'boarding tunnel / door cut': 33, 'symmetry (west half mirrored onto east half)': 22, 'brand livery (gondola quartz -> light blue)': 430}, additions in former air 478  OK
-   block entities of the original present: 20 / 20 OK
+   block entities: 23 blocks need one, 0 missing or wrong : OK
 CARGO-2 HAULER     original blocks 8081: identical 386 (4.8%), intentional edits 7695 {'brand livery (white concrete -> purple / light blue / black)': 6770, 'brand livery (quartz slab/stairs -> purpur)': 440, 'boarding tunnel / door cut': 33, 'symmetry (west half mirrored onto east half)': 22, 'brand livery (gondola quartz -> light blue)': 430}, additions in former air 478  OK
-   block entities of the original present: 20 / 20 OK
+   block entities: 23 blocks need one, 0 missing or wrong : OK
 CARGO-3 HAULER     west dock = exact mirror of CARGO-1 HAULER : OK
 CARGO-4 HAULER     west dock = exact mirror of CARGO-2 HAULER : OK
 WARSHIP-1 LANCE    original blocks 8081: identical 386 (4.8%), intentional edits 7695 {'brand livery (white concrete -> purple / light blue / black)': 6770, 'brand livery (quartz slab/stairs -> purpur)': 440, 'boarding tunnel / door cut': 33, 'symmetry (west half mirrored onto east half)': 22, 'brand livery (gondola quartz -> light blue)': 430}, additions in former air 741  OK
-   block entities of the original present: 20 / 20 OK
+   block entities: 23 blocks need one, 0 missing or wrong : OK
 WARSHIP-2 BASTION  original blocks 8081: identical 386 (4.8%), intentional edits 7695 {'brand livery (white concrete -> purple / light blue / black)': 6770, 'brand livery (quartz slab/stairs -> purpur)': 440, 'boarding tunnel / door cut': 33, 'symmetry (west half mirrored onto east half)': 22, 'brand livery (gondola quartz -> light blue)': 430}, additions in former air 741  OK
-   block entities of the original present: 20 / 20 OK
+   block entities: 23 blocks need one, 0 missing or wrong : OK
 WARSHIP-3 TALON    west dock = exact mirror of WARSHIP-1 LANCE : OK
 WARSHIP-4 AEGIS    west dock = exact mirror of WARSHIP-2 BASTION : OK
 RESULT PASS

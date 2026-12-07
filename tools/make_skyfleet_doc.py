@@ -58,7 +58,7 @@ w("")
 w("The Security control room and the other wings had **no** window that passed the flammability test, so none was converted there (carpet and bookshelves everywhere).")
 w("")
 w("## BAT mail posts (%d)" % len(posts))
-w("Each post is a **dispenser (mailbox) on a repeating command block**. Put a **written book whose title (or anvil name) is another post's code** into your post's dispenser: within a tick it is moved to that post's dispenser "
+w("Each post is a **dispenser (mailbox) on a repeating command block**. Put a **written book whose title (or anvil name) is another post's code, in capitals, lower case or Capitalised (`VEIL`, `veil`, `Veil`)** into your post's dispenser: within a tick it is moved to that post's dispenser "
   "and people near it get an action-bar message and a chime. Unknown codes stay where they are. `/function riftbrek:mail/forceload` keeps every post chunk loaded.")
 w("")
 w("| code | dispenser (X Y Z) |")

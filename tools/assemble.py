@@ -60,6 +60,8 @@ def main(master, srcdir, report=None):
     preps = []
     for (f, label, author, community, purple) in items:
         p = annex.prepare(f, theme=purple, recolor_switches=purple)
+        from riftbrek import fixup as _fx
+        _fx.fix(p["arr"], p["pal"], p["tiles"])
         p["label"], p["author"], p["community"], p["purple"], p["file"] = label, author, community, purple, os.path.basename(f)
         preps.append(p)
         print(f"  {label}: {p['size']} dv {p['dv']} tiles {p['tiles_in']}->{len(p['tiles'])} ents {len(p['ents'])} warn {p['warn']}", flush=True)
@@ -97,6 +99,8 @@ def main(master, srcdir, report=None):
     # --- REDSTONE MEGA BUILDING: roof + walls over the whole plateau (before the builds, so they overwrite the light grid) --------------------------
     from riftbrek import build_mega as M
     shell_w = M.shell(pw, pd)
+    from riftbrek import fixup as _fx2
+    _fx2.fix(shell_w.a, shell_w.palette, shell_w.tiles)
     for t_ in shell_w.tiles:
         t_["y"] -= L.GY
     regions["Mega Shell"] = annex.pack_region(dict(arr=np.ascontiguousarray(shell_w.a[L.GY:]), pal=shell_w.palette, size=(pw, shell_w.sy - L.GY, pd), tiles=shell_w.tiles, ents=[]), (768, L.GY, 0))   # only ABOVE the ground: an air layer below it would erase the plateau floor

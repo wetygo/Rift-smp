@@ -63,18 +63,24 @@ for s in info["sites"]:
         s["name"], nonair_o.sum(), same.sum(), 100 * same.sum() / nonair_o.sum(), sum(v for k, v in cat.items() if not k.startswith("UNEXPECTED")), dict(cat) if cat else "", added.sum(),
         "OK" if not bad else "FAIL " + str(bad)))
     ok_all &= not bad
-    # block entities of the original: banners, WC sign, furnaces, shulkers, command blocks must exist at the same spots
-    tes = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "riftbrek", "airlander_tes.json")))
+    # every furnace / shulker box / banner / sign / command block of the ship has its block entity (and none is orphaned)
     import mca
-    have = set()
+    BEN = {"furnace": "minecraft:furnace", "shulker_box": "minecraft:shulker_box", "command_block": "minecraft:command_block"}
+    have = {}
     for cz in range(hz0 >> 4, (hz0 + SZ - 1 >> 4) + 1):
         for cx in range(hx0 >> 4, (hx0 + SX - 1 >> 4) + 1):
-            p = os.path.join(new, "r.%d.%d.mca" % (cx >> 5, cz >> 5))
-            for c in mca.chunks(p):
+            p_ = os.path.join(new, "r.%d.%d.mca" % (cx >> 5, cz >> 5))
+            for c in mca.chunks(p_):
                 if (c["xPos"], c["zPos"]) == (cx, cz):
                     for b in c["block_entities"]:
-                        have.add((b["x"], b["y"], b["z"], b["id"]))
-    miss = [t["id"] for t in tes if (hx0 + t["x"] - BX0, y0 + t["y"] - BY0, hz0 + t["z"] - BZ0, t["id"]) not in have and t["id"] != "minecraft:bed"]
-    print("   block entities of the original present: %d / %d %s" % (len(tes) - len(miss) - sum(t["id"] == "minecraft:bed" for t in tes), len(tes) - sum(t["id"] == "minecraft:bed" for t in tes), "OK" if not miss else "MISSING " + str(miss)))
-    ok_all &= not miss
+                        have[(b["x"], b["y"], b["z"])] = b["id"]
+    need = bad_be = 0
+    for (y, z, x) in zip(*np.nonzero(np.isin(kn, [k for k in set(kn.ravel()) if any(t in k.split("|")[0] for t in ("furnace", "shulker_box", "banner", "_sign", "command_block"))]))):
+        nm = kn[y, z, x].split("|")[0].split(":")[1]
+        want = "minecraft:sign" if nm.endswith("sign") else "minecraft:banner" if nm.endswith("banner") else "minecraft:shulker_box" if "shulker" in nm else "minecraft:command_block" if nm.endswith("command_block") else "minecraft:" + nm
+        need += 1
+        if have.get((hx0 + int(x), y0 + int(y), hz0 + int(z))) != want:
+            bad_be += 1
+    print("   block entities: %d blocks need one, %d missing or wrong : %s" % (need, bad_be, "OK" if not bad_be else "FAIL"))
+    ok_all &= not bad_be
 print("RESULT", "PASS" if ok_all else "FAIL")

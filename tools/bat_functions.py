@@ -35,9 +35,12 @@ for src in posts:
                 continue
             dx, dy, dz = dst["disp"][0] - cx, dst["disp"][1] - cy, dst["disp"][2] - cz
             d = dst["code"]
-            for pred in ('minecraft:written_book[minecraft:written_book_content~{title:"%s"}]' % d,
-                         'minecraft:written_book[minecraft:custom_name="%s"]' % d,
-                         'minecraft:written_book[minecraft:custom_name={text:"%s"}]' % d):
+            preds = []
+            for v in (d, d.lower(), d.capitalize()):                    # the title may be typed in capitals, lower case or Capitalised
+                preds += ['minecraft:written_book[minecraft:written_book_content~{title:"%s"}]' % v,
+                          'minecraft:written_book[minecraft:custom_name="%s"]' % v,
+                          'minecraft:written_book[minecraft:custom_name={text:"%s"}]' % v]
+            for pred in preds:
                 lines.append("execute if items block ~ ~1 ~ container.%d %s unless items block ~%d ~%d ~%d container.%d * run function riftbrek:mail/move {dx:%d,dy:%d,dz:%d,s:%d}"
                              % (s, pred, dx, dy, dz, s, dx, dy, dz, s))
         open(os.path.join(mdir, "post_%s_slot_%d.mcfunction" % (lc, s)), "w").write("\n".join(lines) + "\n")

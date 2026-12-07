@@ -329,23 +329,21 @@ def build_ship(role, name, lv):
         short = n.split(":")[1]
         n = "minecraft:" + livery(short, p, int(y), int(z))                    # brand colours: purple / light blue / black (same shapes, only the block colours)
         W.set(LX(x), y, z, _st(n, p))
-    # --- the original block entities of the supplied world (banners, the WC sign, command blocks, furnaces, shulker boxes)
-    tes = json.load(open(os.path.join(HERE, "airlander_tes.json")))
-    for t in tes:
-        hx, hy, hz = t["x"] - BOX0[0], t["y"] - BOX0[1], t["z"] - BOX0[2]
-        lx = LX(hx)
-        if t["id"] == "minecraft:sign":
-            txt = [json.loads(t.get("Text%d" % k, '{"text":""}')).get("text", "") for k in (1, 2, 3, 4)]
-            W.tile(lx, hy, hz, dict(id="minecraft:sign", is_waxed=C.Byte(1),
-                                    front_text=dict(has_glowing_text=C.Byte(1), color="blue", messages=txt),
-                                    back_text=dict(has_glowing_text=C.Byte(0), color="black", messages=["", "", "", ""])))
-        elif t["id"] == "minecraft:banner":
-            W.tile(lx, hy, hz, dict(id="minecraft:banner", patterns=[]))
-        elif t["id"] == "minecraft:command_block":
-            W.tile(lx, hy, hz, dict(id="minecraft:command_block", Command="", auto=C.Byte(0), TrackOutput=C.Byte(1), powered=C.Byte(0), conditionMet=C.Byte(0),
-                                    SuccessCount=0, LastOutput="", UpdateLastExecution=C.Byte(1), LastExecution=C.Long(0)))
-        elif t["id"] in ("minecraft:furnace", "minecraft:shulker_box"):
-            W.tile(lx, hy, hz, dict(id=t["id"], Items=[]))
+    # --- block entities for every block that needs one, taken from the FINAL blocks (the hull was made symmetric, so the original coordinates no longer apply)
+    for i_, (nm_, pr_) in enumerate(W.palette):
+        sh_ = nm_.split(":")[1]
+        for (y_, z_, x_) in zip(*np.nonzero(W.a == i_)):
+            x_, y_, z_ = int(x_), int(y_), int(z_)
+            if sh_.endswith("_wall_sign") or sh_.endswith("_sign"):
+                W.tile(x_, y_, z_, dict(id="minecraft:sign", is_waxed=C.Byte(1), front_text=dict(has_glowing_text=C.Byte(1), color="blue", messages=["", "WC", "", ""]),
+                                        back_text=dict(has_glowing_text=C.Byte(0), color="black", messages=["", "", "", ""])))
+            elif sh_.endswith("banner"):
+                W.tile(x_, y_, z_, dict(id="minecraft:banner", patterns=[]))
+            elif sh_.endswith("command_block"):
+                W.tile(x_, y_, z_, dict(id="minecraft:command_block", Command="", auto=C.Byte(0), TrackOutput=C.Byte(1), powered=C.Byte(0), conditionMet=C.Byte(0),
+                                        SuccessCount=0, LastOutput="", UpdateLastExecution=C.Byte(1), LastExecution=C.Long(0)))
+            elif sh_ in ("furnace", "shulker_box") or sh_.endswith("_shulker_box"):
+                W.tile(x_, y_, z_, dict(id="minecraft:shulker_box" if "shulker" in sh_ else "minecraft:furnace", Items=[]))
     # --- gangway: local x 0..13 (world tx+9..tx+22), floor y2 (=236), clear 2, glass walls z 63/67, roof y5
     for lx in range(0, 15):
         for z in range(zc - 2, zc + 3):

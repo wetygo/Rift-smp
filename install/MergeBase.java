@@ -17,6 +17,7 @@ import java.util.*;
  *  - --dry-run writes nothing at all (no folders, no files).
  *  - Changes are applied with rollback: if anything fails half way, every changed file is restored and new files removed.
  *  - Backups go to <world>/riftbrek_backup_<date-time>/ (a new folder every run - earlier backups are never overwritten).
+ * HOUSE PROTECTION: chunks inside X -1718..-1668, Z 394..490 are never written (skipped and reported).
  * The base occupies the WHOLE area X 8192..10079, Z 8192..8959 (1888 x 768 blocks, all heights). Chunks are replaced as whole 16x16 columns.
  */
 public class MergeBase {
@@ -59,6 +60,8 @@ public class MergeBase {
         try (OutputStream o = Files.newOutputStream(p)) { o.write(hdr.array()); body.writeTo(o); }
     }
 
+    static int protectedSkipped = 0;
+
     public static void main(String[] a) throws Exception {
         if (a.length < 2) { System.out.println("usage: java MergeBase.java <world folder> <base_files folder> [--dry-run] [--replace-existing]"); return; }
         Path world = Paths.get(a[0]), base = Paths.get(a[1]);
@@ -88,6 +91,8 @@ public class MergeBase {
                     for (int i = 0; i < 1024; i++) {
                         if (src[i] == null) continue;
                         int cx = rx * 32 + (i & 31), cz = rz * 32 + (i >> 5);
+                        // HARD PROTECTION: the owner's house (X -1718..-1668, Z 394..490) is never written, whatever the files contain
+                        if (cx >= -108 && cx <= -105 && cz >= 24 && cz <= 30) { protectedSkipped++; continue; }
                         if (sub.equals("region")) { minX = Math.min(minX, cx * 16); maxX = Math.max(maxX, cx * 16 + 15); minZ = Math.min(minZ, cz * 16); maxZ = Math.max(maxZ, cz * 16 + 15); }
                         if (dst[i] == null) o.added++;
                         else if (Arrays.equals(dst[i], src[i])) { o.same++; continue; }
@@ -102,6 +107,7 @@ public class MergeBase {
             System.out.println("ABORTED - NOTHING WAS CHANGED: " + e.getMessage());
             return;
         }
+        if (protectedSkipped > 0) System.out.println("  PROTECTED: " + protectedSkipped + " chunk(s) inside the house box X -1718..-1668 / Z 394..490 were skipped and left exactly as they are.");
         int nNew = 0, nMerge = 0, add = 0, same = 0, repl = 0, nSame = 0;
         for (Op o : ops) {
             add += o.added; same += o.same; repl += o.replaced;

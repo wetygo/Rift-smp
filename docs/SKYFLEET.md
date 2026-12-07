@@ -50,7 +50,7 @@ The facade windows of the wings are one glass layer in front of a solid wall. Wh
 The Security control room and the other wings had **no** window that passed the flammability test, so none was converted there (carpet and bookshelves everywhere).
 
 ## BAT mail posts (17)
-Each post is a **dispenser (mailbox) on a repeating command block**. Put a **written book whose title (or anvil name) is another post's code** into your post's dispenser: within a tick it is moved to that post's dispenser and people near it get an action-bar message and a chime. Unknown codes stay where they are. `/function riftbrek:mail/forceload` keeps every post chunk loaded.
+Each post is a **dispenser (mailbox) on a repeating command block**. Put a **written book whose title (or anvil name) is another post's code, in capitals, lower case or Capitalised (`VEIL`, `veil`, `Veil`)** into your post's dispenser: within a tick it is moved to that post's dispenser and people near it get an action-bar message and a chime. Unknown codes stay where they are. `/function riftbrek:mail/forceload` keeps every post chunk loaded.
 
 | code | dispenser (X Y Z) |
 |---|---|
@@ -118,15 +118,15 @@ CLM Small / Medium / Large are placed inside the Mega Building with the other Wi
 ### airlander_fidelity_vs_supplied_world.log
 ```
 CARGO-1 HAULER     original blocks 8081: identical 386 (4.8%), intentional edits 7695 {'brand livery (white concrete -> purple / light blue / black)': 6770, 'brand livery (quartz slab/stairs -> purpur)': 440, 'boarding tunnel / door cut': 33, 'symmetry (west half mirrored onto east half)': 22, 'brand livery (gondola quartz -> light blue)': 430}, additions in former air 478  OK
-   block entities of the original present: 20 / 20 OK
+   block entities: 23 blocks need one, 0 missing or wrong : OK
 CARGO-2 HAULER     original blocks 8081: identical 386 (4.8%), intentional edits 7695 {'brand livery (white concrete -> purple / light blue / black)': 6770, 'brand livery (quartz slab/stairs -> purpur)': 440, 'boarding tunnel / door cut': 33, 'symmetry (west half mirrored onto east half)': 22, 'brand livery (gondola quartz -> light blue)': 430}, additions in former air 478  OK
-   block entities of the original present: 20 / 20 OK
+   block entities: 23 blocks need one, 0 missing or wrong : OK
 CARGO-3 HAULER     west dock = exact mirror of CARGO-1 HAULER : OK
 CARGO-4 HAULER     west dock = exact mirror of CARGO-2 HAULER : OK
 WARSHIP-1 LANCE    original blocks 8081: identical 386 (4.8%), intentional edits 7695 {'brand livery (white concrete -> purple / light blue / black)': 6770, 'brand livery (quartz slab/stairs -> purpur)': 440, 'boarding tunnel / door cut': 33, 'symmetry (west half mirrored onto east half)': 22, 'brand livery (gondola quartz -> light blue)': 430}, additions in former air 741  OK
-   block entities of the original present: 20 / 20 OK
+   block entities: 23 blocks need one, 0 missing or wrong : OK
 WARSHIP-2 BASTION  original blocks 8081: identical 386 (4.8%), intentional edits 7695 {'brand livery (white concrete -> purple / light blue / black)': 6770, 'brand livery (quartz slab/stairs -> purpur)': 440, 'boarding tunnel / door cut': 33, 'symmetry (west half mirrored onto east half)': 22, 'brand livery (gondola quartz -> light blue)': 430}, additions in former air 741  OK
-   block entities of the original present: 20 / 20 OK
+   block entities: 23 blocks need one, 0 missing or wrong : OK
 WARSHIP-3 TALON    west dock = exact mirror of WARSHIP-1 LANCE : OK
 WARSHIP-4 AEGIS    west dock = exact mirror of WARSHIP-2 BASTION : OK
 RESULT PASS
@@ -220,16 +220,16 @@ SUMMARY 10/10
 ```
 ### mail_posts_real_world.log
 ```
-PASS book "WARSHIP2" posted at CARGO3 -> arrived at WARSHIP2: True
-PASS book "CARGO1" posted at WARSHIP4 -> arrived at CARGO1: True
-PASS book "VEIL" posted at ARCHIVIST -> arrived at VEIL: True
-PASS book "CITADEL" posted at SECURITY -> arrived at CITADEL: True
-PASS book "PLAZA" posted at NEXUS -> arrived at PLAZA: True
-PASS book "WARSHIP1" posted at WARSHIP3 -> arrived at WARSHIP1: True
-PASS book "CARGO2" posted at CARGO4 -> arrived at CARGO2: True
-PASS book "CARGO3" posted at UNSTABLES -> arrived at CARGO3: True
+PASS book titled "WARSHIP2" posted at CARGO3 -> arrived at WARSHIP2: True
+PASS book titled "cargo1" posted at WARSHIP4 -> arrived at CARGO1: True
+PASS book titled "Veil" posted at ARCHIVIST -> arrived at VEIL: True
+PASS book titled "CITADEL" posted at SECURITY -> arrived at CITADEL: True
+PASS book titled "plaza" posted at NEXUS -> arrived at PLAZA: True
+PASS book titled "WARSHIP1" posted at WARSHIP3 -> arrived at WARSHIP1: True
+PASS book titled "CARGO2" posted at CARGO4 -> arrived at CARGO2: True
+PASS book titled "CARGO3" posted at UNSTABLES -> arrived at CARGO3: True
 PASS unknown code stays in the PLAZA mailbox: True
-SUMMARY 9/9  (17 posts in the world: 17)
+SUMMARY 9/9
 ```
 ### non_destruction_diff_vs_previous_export.log
 ```
@@ -257,7 +257,7 @@ RESULT PASS
 ```
 ### towers_bus_clearance_audit.log
 ```
-changed cells vs previous export: 105616
+changed cells vs previous export: 106162
   inside tower boxes 35087, ship boxes 68724, bus cells 1501
   tower 1 CARGO-1 HAULER     landings y77/y181/y252: soul sand+magma, 354 bubble-column cells, 24 open gates + lintels : OK
   tower 2 CARGO-2 HAULER     landings y77/y181/y252: soul sand+magma, 354 bubble-column cells, 24 open gates + lintels : OK

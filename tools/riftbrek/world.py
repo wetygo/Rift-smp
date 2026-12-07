@@ -91,6 +91,10 @@ class World:
         return bits, out.reshape(-1).astype(">u8").tobytes()
 
     def save(self, path, name, author, description, level=6, region_name="RIFTBREK Vanguard Headquarters"):
+        from . import fixup
+        sup, drop = fixup.fix(self.a, self.palette, self.tiles)
+        if sup or drop:
+            print("  fixup: %d support blocks added under banners/signs, %d orphan sign/banner block entities dropped" % (sup, drop), flush=True)
         bits, packed = self.pack()
         pal = []
         for nm, props in self.palette:

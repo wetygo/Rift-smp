@@ -1,44 +1,12 @@
-== build: 2026-12-07T21:00Z   (static analysis / model tests only - NOT run in Minecraft)
+== build: 2026-12-07T22:18Z   (static analysis / model tests only - NOT run in Minecraft)
 == validate
-shape/palette/tiles: ((384, 768, 768), 358, 934)
-datapack lint errors: 2
-   DP: riftbrek:pandora/leave:6: bad tellraw JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
-   DP: riftbrek:pandora/become_navi:13: bad tellraw JSON (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))
-schematic errors: 38  gate rows: 0
-    37 unsupported wall banner
-    1 sign TE without sign
-   SC: unsupported wall banner at 351,171,227 (behind=minecraft:air)
-   SC: unsupported wall banner at 358,171,227 (behind=minecraft:air)
-   SC: unsupported wall banner at 365,171,227 (behind=minecraft:air)
-   SC: unsupported wall banner at 372,171,227 (behind=minecraft:air)
-   SC: unsupported wall banner at 379,171,227 (behind=minecraft:air)
-   SC: unsupported wall banner at 386,171,227 (behind=minecraft:air)
-   SC: unsupported wall banner at 393,171,227 (behind=minecraft:air)
-   SC: unsupported wall banner at 400,171,227 (behind=minecraft:air)
-   SC: unsupported wall banner at 407,171,227 (behind=minecraft:air)
-   SC: unsupported wall banner at 414,171,227 (behind=minecraft:air)
-   SC: unsupported wall banner at 421,171,227 (behind=minecraft:air)
-   SC: unsupported wall banner at 428,171,227 (behind=minecraft:air)
-   SC: unsupported wall banner at 386,201,320 (behind=minecraft:orange_carpet)
-   SC: unsupported wall banner at 387,201,320 (behind=minecraft:orange_carpet)
-   SC: unsupported wall banner at 386,203,320 (behind=minecraft:air)
-   SC: unsupported wall banner at 387,203,320 (behind=minecraft:air)
-   SC: unsupported wall banner at 386,205,320 (behind=minecraft:air)
-   SC: unsupported wall banner at 387,205,320 (behind=minecraft:air)
-   SC: unsupported wall banner at 386,207,320 (behind=minecraft:air)
-   SC: unsupported wall banner at 387,207,320 (behind=minecraft:air)
-   SC: unsupported wall banner at 386,209,320 (behind=minecraft:air)
-   SC: unsupported wall banner at 387,209,320 (behind=minecraft:air)
-   SC: unsupported wall banner at 386,211,320 (behind=minecraft:air)
-   SC: unsupported wall banner at 387,211,320 (behind=minecraft:air)
-   SC: unsupported wall banner at 386,213,320 (behind=minecraft:orange_carpet)
+shape/palette/tiles: ((384, 768, 768), 358, 933)
+datapack lint errors: 0
+schematic errors: 0  gate rows: 0
 {'ladder': 3529, 'hopper': 618, 'chest': 15145, 'dispenser': 42, 'iron_door': 8, 'furnace': 1521, 'crafter': 6, 'command_blocks_ok': 161}
-consistency errors: 1 {'sorters': 2, 'doors': 0, 'farms': 4, 'pulses': 6}
-   CS: launch pads: expected 5, found 0
-annex regions checked: 120  errors: 35
-  FAIL Mega Shell {'size': (1152, 166, 768), 'palette': 9, 'tiles': 4, 'entities': 0}
-         2 unsupported standing crimson_sign e.g. (np.int64(286), np.int64(0), np.int64(13))
-         2 unsupported standing crimson_sign e.g. (np.int64(286), np.int64(0), np.int64(754))
+consistency errors: 0 {'sorters': 2, 'doors': 0, 'farms': 4, 'pulses': 6}
+annex regions checked: 120  errors: 0
+  OK   Mega Shell {'size': (1152, 166, 768), 'palette': 9, 'tiles': 4, 'entities': 0}
   OK   Annex - Ghast Hydration Facility (Wildezz) {'size': (352, 58, 464), 'palette': 955, 'tiles': 4773, 'entities': 0}
   OK   Annex - Wave Bolt - Straight Bolt Massive (SandCaribou1890 / Pando_UwU / Kvil) {'size': (9, 3, 256), 'palette': 13, 'tiles': 256, 'entities': 0}
   OK   Annex - Wildez Main Storage (Wildezz) {'size': (176, 68, 180), 'palette': 902, 'tiles': 38688, 'entities': 450}
@@ -47,10 +15,9 @@ annex regions checked: 120  errors: 35
   OK   Annex - Mob Switch Spire (Nether) (Wildezz) {'size': (117, 121, 117), 'palette': 350, 'tiles': 3, 'entities': 432}
   OK   Annex - Mob Switch Spire (Overworld) (Wildezz) {'size': (117, 121, 117), 'palette': 333, 'tiles': 2, 'entities': 0}
   OK   Annex - The Stone Factory (Wildezz) {'size': (109, 87, 103), 'palette': 791, 'tiles': 1480, 'entities': 18}
-  OK   Annex - Sipover Competition Tank N-S (Wildezz) {'size': (49, 52, 96), 'palette': 91, 'tiles': 4, 'entities': 18}
+  OK   Annex - Sipover Competition Tank N-S (Wildezz) {'size': (49, 52, 96), 'palette': 92, 'tiles': 2, 'entities': 18}
   OK   Annex - Brewer Chunkloading + Storage (Nyx_9841) {'size': (80, 96, 80), 'palette': 358, 'tiles': 1867, 'entities': 43}
-  FAIL Annex - 72k Magma/Gold Farm v2 (Wildezz) {'size': (77, 121, 77), 'palette': 244, 'tiles': 3986, 'entities': 3}
-         1 unsupported standing crimson_sign e.g. (np.int64(14), np.int64(60), np.int64(14))
+  OK   Annex - 72k Magma/Gold Farm v2 (Wildezz) {'size': (77, 121, 77), 'palette': 245, 'tiles': 3985, 'entities': 3}
   OK   Annex - Wave Bolt - 4 Hexit 3 Way Intersection v1.0.5 (SandCaribou1890 / Pando_UwU / Kvil) {'size': (37, 6, 63), 'palette': 130, 'tiles': 150, 'entities': 0}
   OK   Annex - Wave Bolt - 4 Hexit 4 Way Intersection v1.0.5 (SandCaribou1890 / Pando_UwU / Kvil) {'size': (63, 6, 63), 'palette': 145, 'tiles': 196, 'entities': 0}
   OK   Annex - Carrot & Firework Crafters (Wildezz) {'size': (63, 35, 41), 'palette': 408, 'tiles': 585, 'entities': 0}
@@ -59,10 +26,10 @@ annex regions checked: 120  errors: 35
   OK   Annex - Wave Bolt - Straight Bolt (SandCaribou1890 / Pando_UwU / Kvil) {'size': (9, 3, 32), 'palette': 13, 'tiles': 32, 'entities': 0}
   OK   Annex - Wave Bolt - 4 Hexit Left Diagonal Transition v1.0.4 (SandCaribou1890 / Pando_UwU / Kvil) {'size': (30, 5, 29), 'palette': 64, 'tiles': 50, 'entities': 0}
   OK   Annex - Gemini TNT Storage v1.4.1/v1.2.2 (hykn55) {'size': (23, 31, 28), 'palette': 421, 'tiles': 841, 'entities': 4}
-  OK   Annex - Wave Bolt - 4 Hexit Bolt Station v1.0.6 (SandCaribou1890 / Pando_UwU / Kvil) {'size': (35, 12, 27), 'palette': 210, 'tiles': 228, 'entities': 1}
-  OK   Annex - CLM Chunk Loader (Large) (Wildezz) {'size': (53, 17, 19), 'palette': 114, 'tiles': 753, 'entities': 222}
-  OK   Annex - CLM Chunk Loader (Medium) (Wildezz) {'size': (41, 17, 19), 'palette': 114, 'tiles': 563, 'entities': 150}
-  OK   Annex - CLM Chunk Loader (Small) (Wildezz) {'size': (29, 17, 19), 'palette': 114, 'tiles': 369, 'entities': 78}
+  OK   Annex - Wave Bolt - 4 Hexit Bolt Station v1.0.6 (SandCaribou1890 / Pando_UwU / Kvil) {'size': (35, 12, 27), 'palette': 211, 'tiles': 228, 'entities': 1}
+  OK   Annex - CLM Chunk Loader (Large) (Wildezz) {'size': (53, 17, 19), 'palette': 115, 'tiles': 753, 'entities': 222}
+  OK   Annex - CLM Chunk Loader (Medium) (Wildezz) {'size': (41, 17, 19), 'palette': 115, 'tiles': 563, 'entities': 150}
+  OK   Annex - CLM Chunk Loader (Small) (Wildezz) {'size': (29, 17, 19), 'palette': 115, 'tiles': 369, 'entities': 78}
   OK   Annex - 2D 1728 Furnace Array (Wildezz) {'size': (16, 2, 16), 'palette': 3, 'tiles': 1, 'entities': 0}
   OK   Annex - Wave Bolt - Diagonal Bolt (SandCaribou1890 / Pando_UwU / Kvil) {'size': (38, 4, 12), 'palette': 22, 'tiles': 24, 'entities': 0}
   OK   Annex - Wave Bolt - 4 Hexit Subnet Transition v1.0.4 (SandCaribou1890 / Pando_UwU / Kvil) {'size': (8, 4, 11), 'palette': 29, 'tiles': 6, 'entities': 0}
@@ -76,53 +43,21 @@ annex regions checked: 120  errors: 35
   OK   Annex - Wave Bolt - Rail Curver (SandCaribou1890 / Pando_UwU / Kvil) {'size': (6, 4, 5), 'palette': 11, 'tiles': 0, 'entities': 0}
   OK   Bolt Line Deck {'size': (1888, 4, 23), 'palette': 10, 'tiles': 0, 'entities': 0}
   OK   Sky Dock 1 tower - CARGO-1 HAULER {'size': (11, 183, 6), 'palette': 24, 'tiles': 183, 'entities': 0}
-  FAIL Sky Dock 1 ship - CARGO-1 HAULER {'size': (56, 37, 95), 'palette': 70, 'tiles': 42, 'entities': 0}
-         TE furnace on block crafting_table at 29,4,69
-         TE furnace on block white_shulker_box at 29,5,69
-         TE shulker_box on block birch_trapdoor at 29,4,66
-         ... 5 TE/block mismatches in total
+  OK   Sky Dock 1 ship - CARGO-1 HAULER {'size': (56, 37, 95), 'palette': 70, 'tiles': 45, 'entities': 0}
   OK   Sky Dock 2 tower - CARGO-2 HAULER {'size': (11, 183, 6), 'palette': 26, 'tiles': 183, 'entities': 0}
-  FAIL Sky Dock 2 ship - CARGO-2 HAULER {'size': (56, 37, 95), 'palette': 70, 'tiles': 42, 'entities': 0}
-         TE furnace on block crafting_table at 29,4,69
-         TE furnace on block white_shulker_box at 29,5,69
-         TE shulker_box on block birch_trapdoor at 29,4,66
-         ... 5 TE/block mismatches in total
+  OK   Sky Dock 2 ship - CARGO-2 HAULER {'size': (56, 37, 95), 'palette': 70, 'tiles': 45, 'entities': 0}
   OK   Sky Dock 3 tower - CARGO-3 HAULER {'size': (11, 183, 6), 'palette': 24, 'tiles': 183, 'entities': 0}
-  FAIL Sky Dock 3 ship - CARGO-3 HAULER {'size': (56, 37, 95), 'palette': 70, 'tiles': 42, 'entities': 0}
-         TE furnace on block crafting_table at 26,4,69
-         TE furnace on block white_shulker_box at 26,5,69
-         TE shulker_box on block birch_trapdoor at 26,4,66
-         ... 5 TE/block mismatches in total
+  OK   Sky Dock 3 ship - CARGO-3 HAULER {'size': (56, 37, 95), 'palette': 70, 'tiles': 45, 'entities': 0}
   OK   Sky Dock 4 tower - CARGO-4 HAULER {'size': (11, 183, 6), 'palette': 26, 'tiles': 183, 'entities': 0}
-  FAIL Sky Dock 4 ship - CARGO-4 HAULER {'size': (56, 37, 95), 'palette': 70, 'tiles': 42, 'entities': 0}
-         TE furnace on block crafting_table at 26,4,69
-         TE furnace on block white_shulker_box at 26,5,69
-         TE shulker_box on block birch_trapdoor at 26,4,66
-         ... 5 TE/block mismatches in total
+  OK   Sky Dock 4 ship - CARGO-4 HAULER {'size': (56, 37, 95), 'palette': 70, 'tiles': 45, 'entities': 0}
   OK   Sky Dock 5 tower - WARSHIP-1 LANCE {'size': (11, 168, 6), 'palette': 21, 'tiles': 5, 'entities': 0}
-  FAIL Sky Dock 5 ship - WARSHIP-1 LANCE {'size': (56, 37, 95), 'palette': 73, 'tiles': 58, 'entities': 0}
-         TE furnace on block crafting_table at 29,4,69
-         TE furnace on block white_shulker_box at 29,5,69
-         TE shulker_box on block birch_trapdoor at 29,4,66
-         ... 5 TE/block mismatches in total
+  OK   Sky Dock 5 ship - WARSHIP-1 LANCE {'size': (56, 37, 95), 'palette': 73, 'tiles': 61, 'entities': 0}
   OK   Sky Dock 6 tower - WARSHIP-2 BASTION {'size': (11, 168, 6), 'palette': 22, 'tiles': 5, 'entities': 0}
-  FAIL Sky Dock 6 ship - WARSHIP-2 BASTION {'size': (56, 37, 95), 'palette': 73, 'tiles': 58, 'entities': 0}
-         TE furnace on block crafting_table at 29,4,69
-         TE furnace on block white_shulker_box at 29,5,69
-         TE shulker_box on block birch_trapdoor at 29,4,66
-         ... 5 TE/block mismatches in total
+  OK   Sky Dock 6 ship - WARSHIP-2 BASTION {'size': (56, 37, 95), 'palette': 73, 'tiles': 61, 'entities': 0}
   OK   Sky Dock 7 tower - WARSHIP-3 TALON {'size': (11, 168, 6), 'palette': 21, 'tiles': 5, 'entities': 0}
-  FAIL Sky Dock 7 ship - WARSHIP-3 TALON {'size': (56, 37, 95), 'palette': 73, 'tiles': 58, 'entities': 0}
-         TE furnace on block crafting_table at 26,4,69
-         TE furnace on block white_shulker_box at 26,5,69
-         TE shulker_box on block birch_trapdoor at 26,4,66
-         ... 5 TE/block mismatches in total
+  OK   Sky Dock 7 ship - WARSHIP-3 TALON {'size': (56, 37, 95), 'palette': 73, 'tiles': 61, 'entities': 0}
   OK   Sky Dock 8 tower - WARSHIP-4 AEGIS {'size': (11, 168, 6), 'palette': 22, 'tiles': 5, 'entities': 0}
-  FAIL Sky Dock 8 ship - WARSHIP-4 AEGIS {'size': (56, 37, 95), 'palette': 73, 'tiles': 58, 'entities': 0}
-         TE furnace on block crafting_table at 26,4,69
-         TE furnace on block white_shulker_box at 26,5,69
-         TE shulker_box on block birch_trapdoor at 26,4,66
-         ... 5 TE/block mismatches in total
+  OK   Sky Dock 8 ship - WARSHIP-4 AEGIS {'size': (56, 37, 95), 'palette': 73, 'tiles': 61, 'entities': 0}
   OK   BAT lava window - Archivist 1 {'size': (7, 9, 7), 'palette': 357, 'tiles': 1, 'entities': 0}
   OK   BAT lava window - Archivist 2 {'size': (7, 9, 7), 'palette': 357, 'tiles': 1, 'entities': 0}
   OK   BAT lava window - Veil 1 {'size': (7, 9, 7), 'palette': 357, 'tiles': 1, 'entities': 0}
@@ -192,11 +127,11 @@ annex regions checked: 120  errors: 35
   OK   Mega Farms 41 {'size': (742, 155, 8), 'palette': 17, 'tiles': 246, 'entities': 0}
   OK   Mega Farms 42 {'size': (742, 155, 8), 'palette': 17, 'tiles': 246, 'entities': 0}
 == walkability (doors counted open)
-outside gate comp 1 labels 38
+outside gate comp 1 labels 24
 OK   gate passage inside (383, 141, 740) comp 1
 OK   citadel entrance hall (360, 141, 340) comp 1
-FAIL castle floor 3 (royal) (383, 165, 300) comp 22
-FAIL citadel throne room (383, 165, 250) comp 22
+OK   castle floor 3 (royal) (383, 165, 300) comp 1
+OK   citadel throne room (383, 165, 250) comp 1
 OK   plaza (383, 141, 450) comp 1
 OK   archivist lobby (127, 141, 262) comp 1
 OK   archivist floor3 (127, 163, 200) comp 1
@@ -234,7 +169,7 @@ OK   quarters control room (519, 141, 587) comp 1
 OK   quarters roof pad (505, 160, 581) comp 1
 OK   ruined vault interior (B12) (330, 52, 318) comp 1
 OK   surface launch pad (324, 141, 434) comp 1
-FAIL throne room floor (383, 165, 280) comp 22
+OK   throne room floor (383, 165, 280) comp 1
 == underground pockets not connected to the outside (must be 0)
 DISCONNECTED  B6  cells=4180  x=(352, 416)  z=(352, 416)
 DISCONNECTED  B7  cells=4180  x=(352, 416)  z=(352, 416)
