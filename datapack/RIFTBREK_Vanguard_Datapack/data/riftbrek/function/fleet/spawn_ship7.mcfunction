@@ -1,6 +1,7 @@
-summon minecraft:armor_stand 8575.00 300 8325.00 {Tags:["rb_fleet","rb_ship7"],Marker:1b,Invisible:1b,NoGravity:1b,Invulnerable:1b,Silent:1b}
-execute positioned 8575.00 300 8325.00 run function riftbrek:fleet/model_ship
+summon minecraft:armor_stand 8575.00 300 8315.00 {Tags:["rb_fleet","rb_ship7"],Marker:1b,Invisible:1b,NoGravity:1b,Invulnerable:1b,Silent:1b}
+execute positioned 8575.00 300 8315.00 run function riftbrek:fleet/model_ship
 execute as @e[type=minecraft:block_display,tag=rb_fl_new] run ride @s mount @e[type=minecraft:armor_stand,tag=rb_ship7,limit=1]
+execute as @e[type=minecraft:block_display,tag=rb_fl_new] run rotate @s -89.06 0
 tag @e[type=minecraft:block_display,tag=rb_fl_new] add rb_flpart_ship7
 tag @e[type=minecraft:block_display,tag=rb_fl_new] remove rb_fl_new
 scoreboard players set #T_ship7 rb_fl 2880

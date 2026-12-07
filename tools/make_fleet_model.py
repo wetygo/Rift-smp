@@ -67,8 +67,14 @@ def boxes(kind):
     return out
 
 
+def turned(bx):
+    """the same model turned 180 degrees about the vertical axis (x -> -x, z -> -z): [name, props, ox, oy, oz, sx, sy, sz]"""
+    return [[n, p, -(x + sx - 1), y, -(z + sz - 1), sx, sy, sz] for (n, p, x, y, z, sx, sy, sz) in bx]
+
+
 if __name__ == "__main__":
     res = {k: boxes(k) for k in ("ship", "king")}
+    res["ship_back"] = turned(res["ship"]); res["king_back"] = turned(res["king"])
     json.dump(res, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "riftbrek", "fleet_boxes.json"), "w"), separators=(",", ":"))
     for k, v in res.items():
         print(k, len(v), "boxes")
