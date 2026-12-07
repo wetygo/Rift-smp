@@ -113,12 +113,12 @@ def dock_stairs(W, axis, c, a, side=+1, label="BOAT DOCK"):
         x0, z0 = a, c + R + 1 + 3 if side > 0 else c - R - 1 - 3 - 11
         # corridor from the stairwell's front (z0 - 1) to the tunnel
         if side > 0:
-            W.fill(x0, base, c + R, x0 + 4, base + 4, z0 - 1, AIR); W.fill(x0, fy, c + R + 1, x0 + 4, fy, z0 - 1, WALK)
+            W.fill(x0, base, c + R, x0 + 4, base + 3, z0 - 1, AIR); W.fill(x0, fy, c + R + 1, x0 + 4, fy, z0 - 1, WALK)
         else:
             return None
     else:
         x0, z0 = c + R + 1 + 5, a - 5
-        W.fill(c + R + 1, base, z0 - 3, x0 + 4, base + 4, z0 - 1, AIR); W.fill(c + R + 1, fy, z0 - 3, x0 + 4, fy, z0 - 1, WALK)
+        W.fill(c + R + 1, base, z0 - 3, x0 + 4, base + 3, z0 - 1, AIR); W.fill(c + R + 1, fy, z0 - 3, x0 + 4, fy, z0 - 1, WALK)
         W.fill(x0, fy, z0 - 3, x0 + 4, fy, z0 - 1, WALK)
     C.stairwell(W, x0, z0, base, 2, fh)
     PROBES.append((x0, z0, base))
@@ -374,12 +374,12 @@ def surface_stairs(W, x0, z0, label="ICE BOAT HIGHWAY"):
     fy = floor_y(); g = L.GROUND_TOP; base = fy + 1; fh = g + 1 - base
     C.stairwell(W, x0, z0, base, 2, fh)
     depth = fh // 2 + 1 + 3
-    W.fill(x0, g + 1, z0 - 4, x0 + 4, g + 4, z0 + depth, AIR)                       # clear the kiosk space + 4-deep forecourt (whatever stood there)
-    W.fill(x0 - 1, g + 1, z0, x0 - 1, g + 4, z0 + depth + 1, BRK); W.fill(x0 + 5, g + 1, z0, x0 + 5, g + 4, z0 + depth + 1, BRK)
-    W.fill(x0 - 1, g + 1, z0 + depth + 1, x0 + 5, g + 4, z0 + depth + 1, BRK)
-    W.fill(x0 - 1, g + 5, z0, x0 + 5, g + 5, z0 + depth + 1, DT)
+    W.fill(x0, g + 1, z0 - 4, x0 + 4, g + 5, z0 + depth, AIR)                       # clear the kiosk space + 4-deep forecourt (whatever stood there)
+    W.fill(x0 - 1, g + 1, z0, x0 - 1, g + 3, z0 + depth + 1, BRK); W.fill(x0 + 5, g + 1, z0, x0 + 5, g + 3, z0 + depth + 1, BRK)
+    W.fill(x0 - 1, g + 1, z0 + depth + 1, x0 + 5, g + 3, z0 + depth + 1, BRK)
+    W.fill(x0 - 1, g + 4, z0, x0 + 5, g + 4, z0 + depth + 1, DT)                      # the kiosk is one block lower than before (3 clear, roof at g+4)
     W.fill(x0, g, z0 - 4, x0 + 4, g, z0 - 1, "minecraft:stone_bricks")
-    W.set(x0 + 2, g + 4, z0 + 2, "minecraft:lantern[hanging=true]")
+    W.set(x0 + 2, g + 3, z0 + 2, "minecraft:lantern[hanging=true]")
     C.sign(W, x0 + 2, g + 1, z0 - 2, [label, "stairs down to the", "boat highways", "(U1)"], rot=0, color="light_blue")
     PROBES.append((x0, z0))
 

@@ -1,4 +1,4 @@
-== build: 2026-12-07T08:48Z   (static analysis / model tests only - NOT run in Minecraft)
+== build: 2026-12-07T21:00Z   (static analysis / model tests only - NOT run in Minecraft)
 == validate
 shape/palette/tiles: ((384, 768, 768), 358, 934)
 datapack lint errors: 2
