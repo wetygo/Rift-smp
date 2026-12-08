@@ -189,6 +189,7 @@ public class RiftBrek implements ModInitializer {
             applyOrigin(server);
             LOG.info("RIFTBREK Vanguard ready: origin X{} Z{}, forceload={}", originX, originZ, autoForceload);
         });
+        CommandRegistrationCallback.EVENT.register((dispatcher, registry, env) -> dispatcher.register(RiftMaps.command("riftmap")));
         CommandRegistrationCallback.EVENT.register((dispatcher, registry, env) -> dispatcher.register(
             Commands.literal("rift").requires(src -> src.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
                 .then(Commands.literal("origin")

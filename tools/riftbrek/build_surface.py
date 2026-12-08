@@ -360,6 +360,59 @@ def citadel(W):
     cmdblock(W, 400, GY + 20, 340, "function riftbrek:zone/lockdown_siren")
     W.set(400, GY + 21, 340, AIR); W.set(401, GY + 21, 340, "minecraft:redstone_lamp[lit=false]")
     sign(W, 374, GY, 360, ["ROYAL CITADEL", "Biggest Birds", "Throne - Command", "Royal Level"], rot=0)
+    map_room(W, ty)
+
+
+MAP_CITIES = [  # id, label, block origin X, Z (world), concrete colour
+    ("hq", "HQ", 8192, 8192, "purple"), ("pandora", "Pandora", 10240, 8192, "light_blue"), ("redstone", "Redstone City", 11264, 8192, "red"),
+    ("ithaca", "Ithaca City", 12288, 8192, "cyan"), ("frostholm", "Frostholm", 8192, 9728, "white"), ("sandspire", "Sandspire", 9216, 9728, "yellow"),
+    ("emberforge", "Emberforge", 10240, 9728, "orange"), ("skyreach", "Skyreach", 6144, 6656, "light_gray"), ("gearhold", "Gearhold", 7168, 6656, "gray"),
+    ("mycelia", "Mycelia", 8192, 6656, "magenta"), ("endreach", "Endreach", 9216, 6656, "blue"), ("jade", "Jade Dynasty", 10240, 6656, "lime"),
+]
+
+
+def map_room(W, ty):
+    """MAP ROOM inside the throne hall (west of the aisle): a 1:1000 table of the whole kingdom + 14 button consoles that hand out the
+    city maps (command block -> /riftmap <id>, provided by the RIFTBREK mod)."""
+    x0, x1, z0, z1 = 350, 372, 246, 268
+    BR, DTL = BRK, DT
+    W.fill(x0, ty, z0, x1, ty + 8, z1, AIR)
+    W.fill(x0, ty - 1, z0, x1, ty - 1, z1, "minecraft:polished_blackstone")
+    for y in range(ty, ty + 8):
+        W.fill(x0, y, z0, x1, y, z0, BR); W.fill(x0, y, z1, x1, y, z1, BR); W.fill(x0, y, z0, x0, y, z1, BR); W.fill(x1, y, z0, x1, y, z1, BR)
+    W.fill(x0, ty + 8, z0, x1, ty + 8, z1, BR)
+    for x in range(x0 + 2, x1, 4):                                                   # ceiling light strips
+        for z in range(z0 + 3, z1, 5):
+            W.set(x, ty + 8, z, "minecraft:sea_lantern")
+    # doorway on the aisle side (east wall)
+    W.fill(x1, ty, 255, x1, ty + 3, 259, AIR)
+    W.fill(x1, ty + 4, 254, x1, ty + 4, 260, GLOW)
+    sign(W, x1 + 1, ty, 252, ["MAP ROOM", "every city + HQ", "buttons inside"], wall=None, rot=4)
+    # the kingdom table: X -2736..14079, Z -624..11519, 1 block = 1000 blocks
+    tx, tz = 354, 251
+    for xi in range(17):
+        for zi in range(12):
+            edge = xi in (0, 16) or zi in (0, 11)
+            W.set(tx + xi, ty, tz + zi, "minecraft:gray_concrete" if edge else "minecraft:green_concrete")
+    W.set(tx + 1, ty, tz + 1, "minecraft:yellow_concrete")                          # your main base (-1693, 442)
+    for cid, lab, ox, oz, col in MAP_CITIES:
+        xi, zi = (ox + 384 + 2736) // 1000, (oz + 384 + 624) // 1000
+        W.set(tx + xi, ty, tz + zi, f"minecraft:{col}_concrete")
+        W.set(tx + xi, ty + 1, tz + zi, f"minecraft:{col}_stained_glass")
+    sign(W, tx + 8, ty + 1, tz + 13, ["KINGDOM 1:1000", "gray rim = Pipeline wall", "yellow = main base", "purple = HQ (you are here)"], rot=0)
+    sign(W, tx + 8, ty + 1, tz - 1, ["NORTH", "^", "", ""], rot=8)
+    # consoles: button + impulse command block in the north and south walls
+    items = [(c[0], c[1]) for c in MAP_CITIES] + [("kingdom", "Kingdom"), ("all", "ALL MAPS")]
+    for i, (cid, lab) in enumerate(items):
+        wall_z, face_z, btn_face, sgn = (z0, z0 + 1, "south", "south") if i < 7 else (z1, z1 - 1, "north", "north")
+        x = x0 + 2 + (i % 7) * 3
+        W.set(x, ty + 1, wall_z, "minecraft:command_block[conditional=false,facing=up]")
+        W.tile(x, ty + 1, wall_z, {"id": "minecraft:command_block", "Command": f"execute as @p run riftmap {cid}", "auto": Byte(0), "TrackOutput": Byte(0),
+                                   "powered": Byte(0), "conditionMet": Byte(0), "SuccessCount": 0, "LastOutput": "", "UpdateLastExecution": Byte(1), "LastExecution": Long(0)})
+        W.set(x, ty + 1, face_z, f"minecraft:polished_blackstone_button[face=wall,facing={btn_face},powered=false]")
+        W.set(x, ty + 2, face_z, f"minecraft:crimson_wall_sign[facing={sgn},waterlogged=false]")
+        W.tile(x, ty + 2, face_z, {"id": "minecraft:sign", "is_waxed": Byte(1), "front_text": {"has_glowing_text": Byte(1), "color": "purple", "messages": ["MAP", lab, "press button", ""]},
+                                   "back_text": {"has_glowing_text": Byte(0), "color": "black", "messages": ["", "", "", ""]}})
 
 
 def pad(W, key, x, y, z):

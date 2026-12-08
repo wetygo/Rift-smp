@@ -1,8 +1,23 @@
-== build: 2026-12-07T23:19Z   (static analysis / model tests only - NOT run in Minecraft)
+== build: 2026-12-08T00:18Z   (static analysis / model tests only - NOT run in Minecraft)
 == validate
-shape/palette/tiles: ((384, 768, 768), 358, 933)
+shape/palette/tiles: ((384, 768, 768), 371, 964)
 datapack lint errors: 0
-schematic errors: 0  gate rows: 0
+schematic errors: 14  gate rows: 0
+    14 command block
+   SC: command block at 352,166,246 calls unknown function: execute as @p run riftmap hq
+   SC: command block at 355,166,246 calls unknown function: execute as @p run riftmap pandora
+   SC: command block at 358,166,246 calls unknown function: execute as @p run riftmap redstone
+   SC: command block at 361,166,246 calls unknown function: execute as @p run riftmap ithaca
+   SC: command block at 364,166,246 calls unknown function: execute as @p run riftmap frostholm
+   SC: command block at 367,166,246 calls unknown function: execute as @p run riftmap sandspire
+   SC: command block at 370,166,246 calls unknown function: execute as @p run riftmap emberforge
+   SC: command block at 352,166,268 calls unknown function: execute as @p run riftmap skyreach
+   SC: command block at 355,166,268 calls unknown function: execute as @p run riftmap gearhold
+   SC: command block at 358,166,268 calls unknown function: execute as @p run riftmap mycelia
+   SC: command block at 361,166,268 calls unknown function: execute as @p run riftmap endreach
+   SC: command block at 364,166,268 calls unknown function: execute as @p run riftmap jade
+   SC: command block at 367,166,268 calls unknown function: execute as @p run riftmap kingdom
+   SC: command block at 370,166,268 calls unknown function: execute as @p run riftmap all
 {'ladder': 3529, 'hopper': 618, 'chest': 15145, 'dispenser': 42, 'iron_door': 8, 'furnace': 1521, 'crafter': 6, 'command_blocks_ok': 161}
 consistency errors: 0 {'sorters': 2, 'doors': 0, 'farms': 4, 'pulses': 6}
 annex regions checked: 120  errors: 0
@@ -58,28 +73,28 @@ annex regions checked: 120  errors: 0
   OK   Sky Dock 7 ship - WARSHIP-3 TALON {'size': (56, 37, 95), 'palette': 5, 'tiles': 0, 'entities': 0}
   OK   Sky Dock 8 tower - WARSHIP-4 AEGIS {'size': (11, 168, 6), 'palette': 22, 'tiles': 5, 'entities': 0}
   OK   Sky Dock 8 ship - WARSHIP-4 AEGIS {'size': (56, 37, 95), 'palette': 5, 'tiles': 0, 'entities': 0}
-  OK   BAT lava window - Archivist 1 {'size': (7, 9, 7), 'palette': 357, 'tiles': 1, 'entities': 0}
-  OK   BAT lava window - Archivist 2 {'size': (7, 9, 7), 'palette': 357, 'tiles': 1, 'entities': 0}
-  OK   BAT lava window - Veil 1 {'size': (7, 9, 7), 'palette': 357, 'tiles': 1, 'entities': 0}
-  OK   BAT lava window - Veil 2 {'size': (7, 9, 7), 'palette': 357, 'tiles': 1, 'entities': 0}
-  OK   BAT lava window - Unstables 1 {'size': (7, 9, 7), 'palette': 357, 'tiles': 1, 'entities': 0}
-  OK   BAT lava window - Unstables 2 {'size': (7, 9, 7), 'palette': 357, 'tiles': 1, 'entities': 0}
-  OK   BAT lava window - Royal Citadel 1 {'size': (6, 9, 7), 'palette': 357, 'tiles': 1, 'entities': 0}
-  OK   BAT lava window - Royal Citadel 2 {'size': (6, 9, 7), 'palette': 357, 'tiles': 1, 'entities': 0}
-  OK   BAT lava window - Royal Citadel 3 {'size': (6, 9, 7), 'palette': 357, 'tiles': 1, 'entities': 0}
-  OK   BAT lava window - Royal Citadel 4 {'size': (6, 9, 7), 'palette': 357, 'tiles': 1, 'entities': 0}
-  OK   BAT lava window - Royal Citadel 5 {'size': (6, 9, 7), 'palette': 357, 'tiles': 1, 'entities': 0}
-  OK   BAT lava window - Royal Citadel 6 {'size': (6, 9, 7), 'palette': 357, 'tiles': 1, 'entities': 0}
-  OK   BAT mail post - The Archivist {'size': (5, 5, 6), 'palette': 356, 'tiles': 3, 'entities': 0}
-  OK   BAT mail post - Veil {'size': (5, 5, 6), 'palette': 356, 'tiles': 3, 'entities': 0}
-  OK   BAT mail post - Wildcards {'size': (5, 5, 6), 'palette': 356, 'tiles': 3, 'entities': 0}
-  OK   BAT mail post - The Unstables {'size': (5, 5, 6), 'palette': 356, 'tiles': 3, 'entities': 0}
-  OK   BAT mail post - Abstracters {'size': (5, 5, 6), 'palette': 356, 'tiles': 3, 'entities': 0}
-  OK   BAT mail post - Royal Citadel {'size': (5, 5, 6), 'palette': 356, 'tiles': 3, 'entities': 0}
-  OK   BAT mail post - Storage Nexus {'size': (5, 5, 6), 'palette': 356, 'tiles': 3, 'entities': 0}
-  OK   BAT mail post - Security {'size': (5, 5, 6), 'palette': 356, 'tiles': 3, 'entities': 0}
-  OK   BAT mail post - Central Plaza {'size': (5, 5, 6), 'palette': 356, 'tiles': 3, 'entities': 0}
-  OK   Sky Fleet cargo bus (hopper line to Sorter A) {'size': (628, 4, 371), 'palette': 359, 'tiles': 1519, 'entities': 0}
+  OK   BAT lava window - Archivist 1 {'size': (7, 9, 7), 'palette': 369, 'tiles': 1, 'entities': 0}
+  OK   BAT lava window - Archivist 2 {'size': (7, 9, 7), 'palette': 369, 'tiles': 1, 'entities': 0}
+  OK   BAT lava window - Veil 1 {'size': (7, 9, 7), 'palette': 369, 'tiles': 1, 'entities': 0}
+  OK   BAT lava window - Veil 2 {'size': (7, 9, 7), 'palette': 369, 'tiles': 1, 'entities': 0}
+  OK   BAT lava window - Unstables 1 {'size': (7, 9, 7), 'palette': 369, 'tiles': 1, 'entities': 0}
+  OK   BAT lava window - Unstables 2 {'size': (7, 9, 7), 'palette': 369, 'tiles': 1, 'entities': 0}
+  OK   BAT lava window - Royal Citadel 1 {'size': (6, 9, 7), 'palette': 369, 'tiles': 1, 'entities': 0}
+  OK   BAT lava window - Royal Citadel 2 {'size': (6, 9, 7), 'palette': 369, 'tiles': 1, 'entities': 0}
+  OK   BAT lava window - Royal Citadel 3 {'size': (6, 9, 7), 'palette': 369, 'tiles': 1, 'entities': 0}
+  OK   BAT lava window - Royal Citadel 4 {'size': (6, 9, 7), 'palette': 369, 'tiles': 1, 'entities': 0}
+  OK   BAT lava window - Royal Citadel 5 {'size': (6, 9, 7), 'palette': 369, 'tiles': 1, 'entities': 0}
+  OK   BAT lava window - Royal Citadel 6 {'size': (6, 9, 7), 'palette': 369, 'tiles': 1, 'entities': 0}
+  OK   BAT mail post - The Archivist {'size': (5, 5, 6), 'palette': 369, 'tiles': 3, 'entities': 0}
+  OK   BAT mail post - Veil {'size': (5, 5, 6), 'palette': 369, 'tiles': 3, 'entities': 0}
+  OK   BAT mail post - Wildcards {'size': (5, 5, 6), 'palette': 369, 'tiles': 3, 'entities': 0}
+  OK   BAT mail post - The Unstables {'size': (5, 5, 6), 'palette': 369, 'tiles': 3, 'entities': 0}
+  OK   BAT mail post - Abstracters {'size': (5, 5, 6), 'palette': 369, 'tiles': 3, 'entities': 0}
+  OK   BAT mail post - Royal Citadel {'size': (5, 5, 6), 'palette': 369, 'tiles': 3, 'entities': 0}
+  OK   BAT mail post - Storage Nexus {'size': (5, 5, 6), 'palette': 369, 'tiles': 3, 'entities': 0}
+  OK   BAT mail post - Security {'size': (5, 5, 6), 'palette': 369, 'tiles': 3, 'entities': 0}
+  OK   BAT mail post - Central Plaza {'size': (5, 5, 6), 'palette': 369, 'tiles': 3, 'entities': 0}
+  OK   Sky Fleet cargo bus (hopper line to Sorter A) {'size': (628, 4, 371), 'palette': 372, 'tiles': 1519, 'entities': 0}
   OK   Mega Hall - FURNACE ARRAY {'size': (72, 155, 42), 'palette': 14, 'tiles': 737, 'entities': 0}
   OK   Mega Hall - FARM HALL {'size': (80, 155, 42), 'palette': 21, 'tiles': 51, 'entities': 0}
   OK   Mega Hall - STORAGE VAULT {'size': (104, 155, 46), 'palette': 31, 'tiles': 302, 'entities': 0}

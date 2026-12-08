@@ -94,6 +94,76 @@ Ground surface (first walkable layer) is local y = 96 = world y 32.
 | `alarm/room_8 with storage cfg origin` | 522, 142, 583 | +522, 78, +583 |
 | `alarm/room_9 with storage cfg origin` | 523, 142, 583 | +523, 78, +583 |
 
+## command blocks: `as @p run riftmap all/` (1)
+| function | local x,y,z | world offset (y-64) |
+|---|---|---|
+| `as @p run riftmap all` | 370, 166, 268 | +370, 102, +268 |
+
+## command blocks: `as @p run riftmap emberforge/` (1)
+| function | local x,y,z | world offset (y-64) |
+|---|---|---|
+| `as @p run riftmap emberforge` | 370, 166, 246 | +370, 102, +246 |
+
+## command blocks: `as @p run riftmap endreach/` (1)
+| function | local x,y,z | world offset (y-64) |
+|---|---|---|
+| `as @p run riftmap endreach` | 361, 166, 268 | +361, 102, +268 |
+
+## command blocks: `as @p run riftmap frostholm/` (1)
+| function | local x,y,z | world offset (y-64) |
+|---|---|---|
+| `as @p run riftmap frostholm` | 364, 166, 246 | +364, 102, +246 |
+
+## command blocks: `as @p run riftmap gearhold/` (1)
+| function | local x,y,z | world offset (y-64) |
+|---|---|---|
+| `as @p run riftmap gearhold` | 355, 166, 268 | +355, 102, +268 |
+
+## command blocks: `as @p run riftmap hq/` (1)
+| function | local x,y,z | world offset (y-64) |
+|---|---|---|
+| `as @p run riftmap hq` | 352, 166, 246 | +352, 102, +246 |
+
+## command blocks: `as @p run riftmap ithaca/` (1)
+| function | local x,y,z | world offset (y-64) |
+|---|---|---|
+| `as @p run riftmap ithaca` | 361, 166, 246 | +361, 102, +246 |
+
+## command blocks: `as @p run riftmap jade/` (1)
+| function | local x,y,z | world offset (y-64) |
+|---|---|---|
+| `as @p run riftmap jade` | 364, 166, 268 | +364, 102, +268 |
+
+## command blocks: `as @p run riftmap kingdom/` (1)
+| function | local x,y,z | world offset (y-64) |
+|---|---|---|
+| `as @p run riftmap kingdom` | 367, 166, 268 | +367, 102, +268 |
+
+## command blocks: `as @p run riftmap mycelia/` (1)
+| function | local x,y,z | world offset (y-64) |
+|---|---|---|
+| `as @p run riftmap mycelia` | 358, 166, 268 | +358, 102, +268 |
+
+## command blocks: `as @p run riftmap pandora/` (1)
+| function | local x,y,z | world offset (y-64) |
+|---|---|---|
+| `as @p run riftmap pandora` | 355, 166, 246 | +355, 102, +246 |
+
+## command blocks: `as @p run riftmap redstone/` (1)
+| function | local x,y,z | world offset (y-64) |
+|---|---|---|
+| `as @p run riftmap redstone` | 358, 166, 246 | +358, 102, +246 |
+
+## command blocks: `as @p run riftmap sandspire/` (1)
+| function | local x,y,z | world offset (y-64) |
+|---|---|---|
+| `as @p run riftmap sandspire` | 367, 166, 246 | +367, 102, +246 |
+
+## command blocks: `as @p run riftmap skyreach/` (1)
+| function | local x,y,z | world offset (y-64) |
+|---|---|---|
+| `as @p run riftmap skyreach` | 352, 166, 268 | +352, 102, +268 |
+
 ## command blocks: `industry/` (18)
 | function | local x,y,z | world offset (y-64) |
 |---|---|---|

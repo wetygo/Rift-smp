@@ -1,6 +1,9 @@
 # Installation
 
-## QUICK INSTALL (current - world files, no Litematica needed)
+## MOD INSTALL (current: mod 1.2.0, no data pack)
+See `RIFTBREK_MOD_PACKAGE.zip` -> INSTALL_MOD.txt: Fabric + `mods/riftbrek-vanguard-1.2.0.jar` + `fabric-api.jar`, world files from `RIFTBREK_ALL_WORLD_FILES.zip` (MergeBase.java for an existing world). The mod carries all functions, so step 3 below (data pack) is NOT needed. Maps: `/riftmap all`, Map Room in the HQ throne hall (docs/MAPS.md).
+
+## QUICK INSTALL (older - world files + data pack)
 Minecraft Java 1.21.11. Back up your world first, and close it / stop the server.
 1. Unzip `RIFTBREK_ALL_WORLD_FILES.zip` into a new folder (it holds `region/` and `entities/`).
 2. Into an EXISTING world, merge safely (Java 17+):

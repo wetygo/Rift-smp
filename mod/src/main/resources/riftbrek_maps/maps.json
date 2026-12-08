@@ -1,0 +1,106 @@
+[
+ {
+  "id": "hq",
+  "title": "RIFTBREK HQ",
+  "cx": 8576,
+  "cz": 8576,
+  "ox": 8192,
+  "oz": 8192
+ },
+ {
+  "id": "pandora",
+  "title": "Pandora",
+  "cx": 10624,
+  "cz": 8576,
+  "ox": 10240,
+  "oz": 8192
+ },
+ {
+  "id": "redstone",
+  "title": "Redstone City",
+  "cx": 11648,
+  "cz": 8576,
+  "ox": 11264,
+  "oz": 8192
+ },
+ {
+  "id": "ithaca",
+  "title": "Ithaca City",
+  "cx": 12672,
+  "cz": 8576,
+  "ox": 12288,
+  "oz": 8192
+ },
+ {
+  "id": "frostholm",
+  "title": "Frostholm",
+  "cx": 8576,
+  "cz": 10112,
+  "ox": 8192,
+  "oz": 9728
+ },
+ {
+  "id": "sandspire",
+  "title": "Sandspire",
+  "cx": 9600,
+  "cz": 10112,
+  "ox": 9216,
+  "oz": 9728
+ },
+ {
+  "id": "emberforge",
+  "title": "Emberforge",
+  "cx": 10624,
+  "cz": 10112,
+  "ox": 10240,
+  "oz": 9728
+ },
+ {
+  "id": "skyreach",
+  "title": "Skyreach",
+  "cx": 6528,
+  "cz": 7040,
+  "ox": 6144,
+  "oz": 6656
+ },
+ {
+  "id": "gearhold",
+  "title": "Gearhold",
+  "cx": 7552,
+  "cz": 7040,
+  "ox": 7168,
+  "oz": 6656
+ },
+ {
+  "id": "mycelia",
+  "title": "Mycelia",
+  "cx": 8576,
+  "cz": 7040,
+  "ox": 8192,
+  "oz": 6656
+ },
+ {
+  "id": "endreach",
+  "title": "Endreach",
+  "cx": 9600,
+  "cz": 7040,
+  "ox": 9216,
+  "oz": 6656
+ },
+ {
+  "id": "jade",
+  "title": "Jade Dynasty",
+  "cx": 10624,
+  "cz": 7040,
+  "ox": 10240,
+  "oz": 6656
+ },
+ {
+  "id": "kingdom",
+  "title": "Kingdom overview",
+  "cx": 5672,
+  "cz": 5448,
+  "ox": -2736,
+  "oz": -624
+ }
+]
