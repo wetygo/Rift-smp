@@ -610,11 +610,9 @@ def build(root):
 
     # ------------------------------------------------------------------ zones (run by command blocks)
     P.fn("zone/visible", [
-        "# secure zone: non-Veil players must be visible. Veil stay invisible (tick keeps re-applying it).",
-        "execute as @a[distance=..48,tag=!rb_veil] run effect clear @s minecraft:invisibility"])
+        "# invisibility is allowed for every player everywhere (the old forced-visible zone was removed on request); nothing to do."])
     P.fn("zone/visible_wide", [
-        "# same as zone/visible but 100 blocks wide: used by the faction wings and the citadel (up to 192 blocks across)",
-        "execute as @a[distance=..100,tag=!rb_veil] run effect clear @s minecraft:invisibility"])
+        "# invisibility is allowed for every player everywhere (the old forced-visible zone was removed on request); nothing to do."])
     P.fn("zone/chunkban", [
         "# SAFE SIMULATED 'chunk ban square' - no chunk is touched. Unauthorised players are slowed, warned, then ejected.",
         "# square is 48x48; the command block sits at its centre, 1 block below the paving",

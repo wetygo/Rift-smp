@@ -1,2 +1,1 @@
-# secure zone: non-Veil players must be visible. Veil stay invisible (tick keeps re-applying it).
-execute as @a[distance=..48,tag=!rb_veil] run effect clear @s minecraft:invisibility
+# invisibility is allowed for every player everywhere (the old forced-visible zone was removed on request); nothing to do.
