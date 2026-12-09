@@ -59,14 +59,10 @@ public final class RiftMaps {
         try (InputStream in = RiftMaps.class.getResourceAsStream("/riftbrek_maps/" + e.id() + ".png")) {
             BufferedImage img = ImageIO.read(in);
             ServerLevel lvl = src.getLevel();
-            ItemStack st = MapItem.create(lvl, e.cx(), e.cz(), (byte) 3, false, false);
+            ItemStack st = MapItem.create(lvl, e.cx(), e.cz(), (byte) 3, true, false);
             MapItemSavedData d = MapItem.getSavedData(st, lvl);
             for (int y = 0; y < 128; y++) for (int x = 0; x < 128; x++) d.colors[x + y * 128] = nearest(img.getRGB(x, y));
             d.setDirty();
-            MapItemSavedData lk = d.locked();
-            net.minecraft.world.level.saveddata.maps.MapId nid = lvl.getFreeMapId();
-            lvl.setMapData(nid, lk);
-            st.set(net.minecraft.core.component.DataComponents.MAP_ID, nid);
             st.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, Component.literal("RIFTBREK MAP - " + e.title()).withStyle(ChatFormatting.LIGHT_PURPLE));
             if (!pl.getInventory().add(st)) pl.drop(st, false);
             return true;
