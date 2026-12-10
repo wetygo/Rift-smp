@@ -26,7 +26,7 @@ import java.util.List;
 
 /** /riftmap <id|all|list>: hands out locked map items painted from the bundled city pictures (no terrain scanning, works anywhere). */
 public final class RiftMaps {
-    private record Entry(String id, String title, int cx, int cz) {}
+    private record Entry(String id, String title, int cx, int cz, int scale) {}
     private static final List<Entry> ENTRIES = new ArrayList<>();
     private static int[] palR, palG, palB; private static int[] palId;
 
@@ -34,7 +34,7 @@ public final class RiftMaps {
         if (!ENTRIES.isEmpty()) return;
         try (InputStream in = RiftMaps.class.getResourceAsStream("/riftbrek_maps/maps.json")) {
             JsonArray arr = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonArray();
-            for (JsonElement e : arr) { var o = e.getAsJsonObject(); ENTRIES.add(new Entry(o.get("id").getAsString(), o.get("title").getAsString(), o.get("cx").getAsInt(), o.get("cz").getAsInt())); }
+            for (JsonElement e : arr) { var o = e.getAsJsonObject(); ENTRIES.add(new Entry(o.get("id").getAsString(), o.get("title").getAsString(), o.get("cx").getAsInt(), o.get("cz").getAsInt(), o.has("scale") ? o.get("scale").getAsInt() : 3)); }
         } catch (Exception ex) { RiftBrek.LOG.error("maps.json missing", ex); }
         List<int[]> p = new ArrayList<>();
         for (int id = 4; id < 248; id++) {
@@ -59,7 +59,7 @@ public final class RiftMaps {
         try (InputStream in = RiftMaps.class.getResourceAsStream("/riftbrek_maps/" + e.id() + ".png")) {
             BufferedImage img = ImageIO.read(in);
             ServerLevel lvl = src.getLevel();
-            ItemStack st = MapItem.create(lvl, e.cx(), e.cz(), (byte) 3, true, false);
+            ItemStack st = MapItem.create(lvl, e.cx(), e.cz(), (byte) e.scale(), true, false);
             MapItemSavedData d = MapItem.getSavedData(st, lvl);
             for (int y = 0; y < 128; y++) for (int x = 0; x < 128; x++) d.colors[x + y * 128] = nearest(img.getRGB(x, y));
             d.setDirty();

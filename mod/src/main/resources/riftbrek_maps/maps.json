@@ -102,5 +102,14 @@
   "cz": 5448,
   "ox": -2736,
   "oz": -624
+ },
+ {
+  "id": "camp",
+  "title": "Camp Half-Blood (district + 12 isles)",
+  "cx": 5680,
+  "cz": 14400,
+  "ox": 5296,
+  "oz": 14016,
+  "scale": 4
  }
 ]

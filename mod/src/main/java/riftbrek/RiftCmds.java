@@ -10,6 +10,12 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonParser;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
 
 /** Every RIFTBREK action as a real slash command (wraps the data-pack functions that ship inside the mod). */
@@ -76,6 +82,7 @@ public final class RiftCmds {
         rift.then(Commands.literal("help").executes(c -> help(c.getSource())));
         d.getRoot().getChild("rift");                                    // (the existing origin/city/verify subcommands are merged below by Brigadier)
         d.register(rift);
+        d.register(camp());
 
         // ---------- player commands (everyone) ----------
         d.register(trig("idbook", 1)); d.register(trig("kit", 2)); d.register(trig("roster", 3)); d.register(trig("ledger", 4));
@@ -97,6 +104,39 @@ public final class RiftCmds {
             .then(Commands.literal("all").executes(c -> run(c.getSource(), "trigger rb_req set 41")))
             .then(Commands.literal("leaders").executes(c -> run(c.getSource(), "trigger rb_req set 42")))
             .then(Commands.literal("announce").executes(c -> run(c.getSource(), "trigger rb_req set 43"))));
+    }
+
+    private record Place(String id, String title, int x, int y, int z) {}
+    private static final List<Place> PLACES = new ArrayList<>();
+
+    private static void loadPlaces() {
+        if (!PLACES.isEmpty()) return;
+        try (var in = RiftCmds.class.getResourceAsStream("/riftbrek_camp.json")) {
+            JsonArray arr = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonArray();
+            for (JsonElement e : arr) { var o = e.getAsJsonObject(); PLACES.add(new Place(o.get("id").getAsString(), o.get("title").getAsString(), o.get("x").getAsInt(), o.get("y").getAsInt(), o.get("z").getAsInt())); }
+        } catch (Exception ex) { RiftBrek.LOG.error("riftbrek_camp.json missing", ex); }
+    }
+
+    /** /camp = list every place with its coordinates (everyone); /camp <place> = teleport there (operators only: ordinary access is by foot over the bridges) */
+    public static LiteralArgumentBuilder<CommandSourceStack> camp() {
+        return Commands.literal("camp")
+            .executes(c -> campList(c.getSource()))
+            .then(Commands.argument("place", StringArgumentType.word()).suggests((c, b) -> { loadPlaces(); PLACES.forEach(p -> b.suggest(p.id())); return b.buildFuture(); })
+                .requires(RiftCmds::admin)
+                .executes(c -> {
+                    loadPlaces();
+                    String id = arg(c, "place");
+                    for (Place p : PLACES) if (p.id().equals(id)) { run(c.getSource(), "tp @s " + p.x() + " " + p.y() + " " + p.z()); return 1; }
+                    c.getSource().sendFailure(Component.literal("unknown place - /camp lists them"));
+                    return 0;
+                }));
+    }
+
+    private static int campList(CommandSourceStack s) {
+        loadPlaces();
+        s.sendSuccess(() -> Component.literal("[CAMP HALF-BLOOD] walk from the Pipeline south gate down the boulevard; stairs to the F9 hub, 12 bridges to the isles. Operators: /camp <id> teleports.").withStyle(ChatFormatting.LIGHT_PURPLE), false);
+        for (Place p : PLACES) s.sendSuccess(() -> Component.literal(String.format("%-14s %d %d %d  %s", p.id(), p.x(), p.y(), p.z(), p.title())).withStyle(ChatFormatting.GRAY), false);
+        return PLACES.size();
     }
 
     private static int help(CommandSourceStack s) {

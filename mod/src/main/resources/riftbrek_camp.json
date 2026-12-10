@@ -1,0 +1,266 @@
+[
+ {
+  "id": "camp",
+  "title": "Camp Half-Blood entrance (approach road)",
+  "x": 5680,
+  "y": 77,
+  "z": 14310,
+  "kind": "district"
+ },
+ {
+  "id": "olympus",
+  "title": "Mount Olympus - F1 entrance hall",
+  "x": 5680,
+  "y": 77,
+  "z": 14314,
+  "kind": "district"
+ },
+ {
+  "id": "hub",
+  "title": "Olympus transit hub (F9 terrace, 12 gates)",
+  "x": 5680,
+  "y": 181,
+  "z": 14304,
+  "kind": "district"
+ },
+ {
+  "id": "council",
+  "title": "Council of Olympus (F15)",
+  "x": 5680,
+  "y": 259,
+  "z": 14431,
+  "kind": "district"
+ },
+ {
+  "id": "hades",
+  "title": "Temple of Hades (B3)",
+  "x": 5670,
+  "y": 47,
+  "z": 14417,
+  "kind": "district"
+ },
+ {
+  "id": "hestia",
+  "title": "Temple of Hestia and hearth (F8)",
+  "x": 5694,
+  "y": 168,
+  "z": 14396,
+  "kind": "district"
+ },
+ {
+  "id": "labyrinth",
+  "title": "Labyrinth (B1)",
+  "x": 5597,
+  "y": 67,
+  "z": 14329,
+  "kind": "district"
+ },
+ {
+  "id": "ctf",
+  "title": "Capture the flag field",
+  "x": 5481,
+  "y": 78,
+  "z": 14659,
+  "kind": "district"
+ },
+ {
+  "id": "elytra",
+  "title": "Elytra launch tower",
+  "x": 5909,
+  "y": 77,
+  "z": 14343,
+  "kind": "district"
+ },
+ {
+  "id": "isle_zeus",
+  "title": "Isle of Zeus - Thunderpeak (arrival platform)",
+  "x": 5888,
+  "y": 181,
+  "z": 13731,
+  "kind": "isle"
+ },
+ {
+  "id": "temple_zeus",
+  "title": "Temple of Zeus (door)",
+  "x": 5888,
+  "y": 184,
+  "z": 13584,
+  "kind": "temple"
+ },
+ {
+  "id": "isle_hera",
+  "title": "Isle of Hera - Crown of Olympus (arrival platform)",
+  "x": 6256,
+  "y": 181,
+  "z": 13955,
+  "kind": "isle"
+ },
+ {
+  "id": "temple_hera",
+  "title": "Temple of Hera (door)",
+  "x": 6256,
+  "y": 184,
+  "z": 13808,
+  "kind": "temple"
+ },
+ {
+  "id": "isle_poseidon",
+  "title": "Isle of Poseidon - Tideheart (arrival platform)",
+  "x": 6348,
+  "y": 181,
+  "z": 14192,
+  "kind": "isle"
+ },
+ {
+  "id": "temple_poseidon",
+  "title": "Temple of Poseidon (door)",
+  "x": 6480,
+  "y": 184,
+  "z": 14176,
+  "kind": "temple"
+ },
+ {
+  "id": "isle_demeter",
+  "title": "Isle of Demeter - Golden Harvest (arrival platform)",
+  "x": 6348,
+  "y": 181,
+  "z": 14608,
+  "kind": "isle"
+ },
+ {
+  "id": "temple_demeter",
+  "title": "Temple of Demeter (door)",
+  "x": 6480,
+  "y": 184,
+  "z": 14592,
+  "kind": "temple"
+ },
+ {
+  "id": "isle_athena",
+  "title": "Isle of Athena - Wisdom's Reach (arrival platform)",
+  "x": 6256,
+  "y": 181,
+  "z": 14844,
+  "kind": "isle"
+ },
+ {
+  "id": "temple_athena",
+  "title": "Temple of Athena (door)",
+  "x": 6256,
+  "y": 184,
+  "z": 14960,
+  "kind": "temple"
+ },
+ {
+  "id": "isle_apollo",
+  "title": "Isle of Apollo - Sunspire (arrival platform)",
+  "x": 5888,
+  "y": 181,
+  "z": 15068,
+  "kind": "isle"
+ },
+ {
+  "id": "temple_apollo",
+  "title": "Temple of Apollo (door)",
+  "x": 5888,
+  "y": 184,
+  "z": 15184,
+  "kind": "temple"
+ },
+ {
+  "id": "isle_artemis",
+  "title": "Isle of Artemis - Moonwood (arrival platform)",
+  "x": 5472,
+  "y": 181,
+  "z": 15068,
+  "kind": "isle"
+ },
+ {
+  "id": "temple_artemis",
+  "title": "Temple of Artemis (door)",
+  "x": 5472,
+  "y": 184,
+  "z": 15184,
+  "kind": "temple"
+ },
+ {
+  "id": "isle_ares",
+  "title": "Isle of Ares - Ironcrest (arrival platform)",
+  "x": 5104,
+  "y": 181,
+  "z": 14844,
+  "kind": "isle"
+ },
+ {
+  "id": "temple_ares",
+  "title": "Temple of Ares (door)",
+  "x": 5104,
+  "y": 184,
+  "z": 14960,
+  "kind": "temple"
+ },
+ {
+  "id": "isle_hephaestus",
+  "title": "Isle of Hephaestus - Forgeheart (arrival platform)",
+  "x": 5011,
+  "y": 181,
+  "z": 14608,
+  "kind": "isle"
+ },
+ {
+  "id": "temple_hephaestus",
+  "title": "Temple of Hephaestus (door)",
+  "x": 4880,
+  "y": 184,
+  "z": 14592,
+  "kind": "temple"
+ },
+ {
+  "id": "isle_aphrodite",
+  "title": "Isle of Aphrodite - Roseglass (arrival platform)",
+  "x": 5011,
+  "y": 181,
+  "z": 14192,
+  "kind": "isle"
+ },
+ {
+  "id": "temple_aphrodite",
+  "title": "Temple of Aphrodite (door)",
+  "x": 4880,
+  "y": 184,
+  "z": 14176,
+  "kind": "temple"
+ },
+ {
+  "id": "isle_hermes",
+  "title": "Isle of Hermes - Crossroads (arrival platform)",
+  "x": 5104,
+  "y": 181,
+  "z": 13955,
+  "kind": "isle"
+ },
+ {
+  "id": "temple_hermes",
+  "title": "Temple of Hermes (door)",
+  "x": 5104,
+  "y": 184,
+  "z": 13808,
+  "kind": "temple"
+ },
+ {
+  "id": "isle_dionysus",
+  "title": "Isle of Dionysus - Festival Isle (arrival platform)",
+  "x": 5472,
+  "y": 181,
+  "z": 13731,
+  "kind": "isle"
+ },
+ {
+  "id": "temple_dionysus",
+  "title": "Temple of Dionysus (door)",
+  "x": 5472,
+  "y": 184,
+  "z": 13584,
+  "kind": "temple"
+ }
+]
