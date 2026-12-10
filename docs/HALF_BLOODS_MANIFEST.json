@@ -1,0 +1,37 @@
+{
+ "created": "2026-12-10",
+ "minecraft": "1.21.11",
+ "loader": "fabric 0.19.5",
+ "fabric_api": "0.141.6+1.21.11",
+ "mod": "riftbrek-vanguard 1.2.0",
+ "files": {
+  "dist/RIFTBREK_HALF_BLOODS_MASTER.litematic": {
+   "sha256": "bf135cee8767fe69c4ded7661f1590c260e4c1245a673c39a1e04f109bac136c",
+   "bytes": 21603901
+  },
+  "dist/RIFTBREK_HALF_BLOODS_WORLD_FILES.zip": {
+   "sha256": "57ffa36701693e34c8f6164ea5be38afc698eee0d4d359ce388af34205a97338",
+   "bytes": 21656467
+  },
+  "dist/RIFTBREK_MOD_PACKAGE.zip": {
+   "sha256": "c42282825dcf28ce06e1697af13f5d62a7daa344dcc0b40d0b4d0599a66b4481",
+   "bytes": 3249182
+  },
+  "dist/riftbrek-vanguard-1.2.0.jar": {
+   "sha256": "1e20a1cfe1384da257bbd0b8ba84e012dd8d5af7b4b4b018037c849bb67c92d6",
+   "bytes": 968192
+  },
+  "dist/RIFTBREK_Vanguard_Datapack.zip": {
+   "sha256": "a00d83ea9cfd1ba1bb49757913bd3bd4b1afe0eb68920b21ee7fb6a3a0326e98",
+   "bytes": 784694
+  },
+  "docs/HALF_BLOODS.md": {
+   "sha256": "e2b39ec3c10382f014c3586e09968bf13a81da60b7c942d29b25dbb707659875",
+   "bytes": 10678
+  },
+  "docs/HALF_BLOODS_MATERIALS.csv": {
+   "sha256": "6806a8f15921d4fab8e69c376bac9724c6b24d43196c9479a0a7c472b403ab0b",
+   "bytes": 5916
+  }
+ }
+}

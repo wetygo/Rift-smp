@@ -22,7 +22,7 @@ w("**Status words (from the spec): not started / built / static checked / runtim
 w("")
 w("## 1. Pipeline expansion")
 w("The kingdom wall (X -2736..14079, Z -624..11519) is unchanged. A **second ring, the Pipeline South Annex**, was added directly south of it: outer faces **X -2736..14079, Z 11520..16943** (16,816 x 5,424), same 16 thick / 71 high wall, powered-rail walkway on top, 4 gatehouses, towers, lettering. "
-  "Its north gate (x 5660..5671) lines up exactly with the old south gate, so you walk through both. 154 region files; none overlaps your house file `r.-4.0`; existing worlds are merged with `MergeBase.java` (chunk-safe). "
+  "Its north gate (x 5660..5671) lines up exactly with the old south gate, so you walk through both. 88 region files for the ring (107 in the whole zip); none overlaps your house file `r.-4.0`; existing worlds are merged with `MergeBase.java` (chunk-safe). "
   "This leaves ~5,400 x 16,800 blocks of free room for further giant projects.")
 w("")
 w("## 2. Coordinates and vertical plan (north = -Z, world y = local y - 64; build limits -64..319)")

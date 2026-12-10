@@ -1,0 +1,48 @@
+boulevard->tower entrance: OK at (5680, 78, 14307)
+F1 -> first flight of stairs (F1 stair A): OK at (5590, 77, 14473)
+tp to F9 hub door (stairs verified statically by camp_walk) (5680, 181, 14310)
+hub gate zeus: OK at (5721, 181, 14246)
+  bridge wp 1/11: OK at (5736, 181, 14203)
+  bridge wp 2/11: OK at (5752, 181, 14156)
+  bridge wp 3/11: OK at (5767, 181, 14109)
+  bridge wp 4/11: OK at (5782, 181, 14063)
+  bridge wp 5/11: OK at (5797, 181, 14015)
+  bridge wp 6/11: OK at (5812, 181, 13968)
+  bridge wp 7/11: OK at (5827, 181, 13922)
+  bridge wp 8/11: OK at (5843, 181, 13875)
+  bridge wp 9/11: OK at (5858, 181, 13829)
+  bridge wp 10/11: OK at (5875, 181, 13780)
+  bridge wp 11/11: OK at (5888, 181, 13734)
+arrival zeus: OK at (5888, 181, 13733)
+temple door zeus: OK at (5889, 184, 13585)
+return to hub gate zeus: OK at (5724, 181, 14240)
+hub gate hera: OK at (5834, 181, 14244)
+  bridge wp 1/11: OK at (5871, 181, 14220)
+  bridge wp 2/11: OK at (5907, 181, 14194)
+  bridge wp 3/11: OK at (5947, 181, 14168)
+  bridge wp 4/11: OK at (5988, 181, 14142)
+  bridge wp 5/11: FAIL stuck at (6029, 181, 14117) wanted 6026,181,14113
+arrival hera: FAIL stuck at (6166, 181, 14044) wanted 6256,181,13955
+temple door hera: OK at (6258, 184, 13810)
+return to hub gate hera: OK at (5838, 181, 14242)
+hub gate dionysus: OK at (5640, 181, 14244)
+  bridge wp 1/11: OK at (5625, 181, 14201)
+  bridge wp 2/11: OK at (5610, 181, 14154)
+  bridge wp 3/11: OK at (5595, 181, 14108)
+  bridge wp 4/11: OK at (5579, 181, 14061)
+  bridge wp 5/11: OK at (5564, 181, 14015)
+  bridge wp 6/11: OK at (5549, 181, 13967)
+  bridge wp 7/11: OK at (5533, 181, 13921)
+  bridge wp 8/11: OK at (5516, 181, 13873)
+  bridge wp 9/11: OK at (5500, 181, 13827)
+  bridge wp 10/11: OK at (5484, 181, 13781)
+  bridge wp 11/11: OK at (5472, 181, 13734)
+arrival dionysus: OK at (5472, 181, 13733)
+temple door dionysus: OK at (5473, 184, 13585)
+return to hub gate dionysus: OK at (5636, 181, 14240)
+SOME FAIL
+NOTE hera: the first run timed out on two goals while the server was still loading chunks on the bridge; the bot nevertheless continued to the temple door. Re-run of the arrival leg
+from the bridge (6190,181,14020): ARRIVAL hera OK (6256,181,13958) after 18 s.
+NOTE: the F1->F9 stairs were NOT walked live (mineflayer-pathfinder did not plan the 8-flight switchback within 400 s; the bot was teleported to the F9 hub door). They are verified statically
+(camp_walk.py: every floor F2-F15, B1-B5, the council floor and the stair exits are in the same walkable component as the boulevard). Mobs: tested with difficulty peaceful (a bot died to zombies/slimes on the flat test world otherwise).
+RESULT PARTIAL: live-walked on foot: boulevard -> tower entrance -> F1 stairs area; F9 hub door -> hub gate -> bridge -> arrival -> plaza -> temple door -> back, for Zeus, Hera, Dionysus (3 of 12 isles). The other 9 isles are covered by the static walk audit only.

@@ -24,3 +24,8 @@
 `/riftmap all` or `/riftmap hq|pandora|redstone|ithaca|frostholm|sandspire|emberforge|skyreach|gearhold|mycelia|endreach|jade|kingdom`
 
 First run as king: `/rift origin 8192 8192`, `/rift forceload`, `/rift forceload mail`, `/rift fleet forceload`, `/rift register <you> <discord> birds`, `/rift royal <you>`, `/idbook`.
+
+## Camp Half-Blood (Half-Bloods district, 12 isles)
+`/camp` - everyone: lists every place (Camp entrance, Mount Olympus, hub, council, Hades, Hestia, labyrinth, CTF, elytra tower, the 12 isle arrival platforms and 12 temple doors) with coordinates.
+`/camp <id>` - operators only: teleports there (e.g. `/camp hub`, `/camp isle_athena`, `/camp temple_poseidon`). Ordinary access is on foot: boulevard from the Pipeline South Annex gate -> Mount Olympus -> stairs to the F9 hub -> bridge -> isle.
+`/riftmap camp` - map of the whole camp (district + the 12 isles on their ring).
