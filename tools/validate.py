@@ -97,6 +97,9 @@ def check_world(a, pal, tiles, fn_ids):
         if tid == "command_block":
             if "command_block" not in n:
                 errs.append(f"command TE without command block at {x},{y},{z}: {n}")
+            if re.match(r"execute as @p run riftmap [a-z]+$", t["Command"]):          # RIFTBREK mod command (map room consoles)
+                cmd_ok += 1
+                continue
             m = re.match(r"function (riftbrek:[a-z0-9_/]+)(?: with storage \S+ \S+)?$", t["Command"])
             if not m or m.group(1) not in fn_ids:
                 errs.append(f"command block at {x},{y},{z} calls unknown function: {t['Command']}")

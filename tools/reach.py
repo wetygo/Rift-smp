@@ -35,6 +35,7 @@ pts = {
     "citadel entrance hall": (360, GY, 340),
     "castle floor 3 (royal)": (383, GY + 24, 300),
     "citadel throne room": (383, GY + 24, 250),
+    "MAP ROOM (throne hall)": (352, GY + 24, 258),
     "plaza": (383, GY, 450),
     "archivist lobby": (127, GY, 262),
     "archivist floor3": (127, GY + 22, 200),
