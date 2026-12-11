@@ -28,8 +28,8 @@ def slab(m, t="bottom"):
 
 def hopper_tile(W, x, y, z, facing="down", items=None, kind="hopper"):
     W.set(x, y, z, "minecraft:hopper[enabled=true,facing=%s]" % facing)
-    if items:
-        W.tile(x, y, z, {"id": M("hopper"), "Items": [{"Slot": Byte(s), "id": it, "count": c} for s, (it, c) in items.items()]})
+    # always write the block entity: a hopper without one only starts ticking once something touches it (found in the live test)
+    W.tile(x, y, z, {"id": M("hopper"), "Items": [{"Slot": Byte(s), "id": it, "count": c} for s, (it, c) in (items or {}).items()]})
 
 
 def cont(W, x, y, z, kind, items=None, facing=None):
@@ -864,7 +864,7 @@ def B2(b, Y, k):
     for xc, flt in zip(cx0, filters):
         hopper_tile(W, xc, Y + 2, zs, "west", {0: (flt, 1), 1: ("minecraft:stick", 6), 2: ("minecraft:stick", 5), 3: ("minecraft:stick", 5), 4: ("minecraft:stick", 5)})
         W.set(xc - 1, Y + 2, zs, PBB)
-        W.set(xc, Y + 1, zs, "minecraft:hopper[enabled=false,facing=down]")
+        hopper_tile(W, xc, Y + 1, zs, "down"); W.set(xc, Y + 1, zs, "minecraft:hopper[enabled=false,facing=down]")
         cont(W, xc, Y, zs, "chest", facing="south")
         W.set(xc + 1, Y + 2, zs, "minecraft:comparator[facing=west,mode=compare,powered=false]")
         W.set(xc + 2, Y + 1, zs, PBB)
