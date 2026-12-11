@@ -608,6 +608,11 @@ def lift(b):
     W = b.W; y = stand(12)
     # carve connector from hall to ramp (z 145..151) 5 wide
     carve(W, 122, 145, 126, 151, y, 5)
+    for z in range(145, 152):
+        if (z - 68) % 3 == 0:
+            W.set(124, y - 1, z, "minecraft:redstone_block"); W.set(124, y, z, "minecraft:powered_rail[powered=true,shape=north_south,waterlogged=false]")
+        else:
+            W.set(124, y, z, "minecraft:rail[shape=north_south,waterlogged=false]")
     W.fill(121, y - 1, 145, 127, y - 1, 151, SOL) if False else None
     # ramp
     for i in range(68):

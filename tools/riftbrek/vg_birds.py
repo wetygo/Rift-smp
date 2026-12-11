@@ -393,7 +393,7 @@ def F5(b, y, k):
         if abs(x - 144) < 4: continue
         for z in (160, 170):
             W.set(x, y, z, "minecraft:barrel[facing=up,open=false]"); W.set(x, y + 1, z, "minecraft:polished_blackstone_slab[type=bottom,waterlogged=false]")
-    # kit tray: nine dispensers (one item type each) -> hopper row -> tray chest; stone button + dust bus; datapack pad (command block calls the existing function)
+    # kit tray: nine droppers (one item type each; droppers insert into the hopper, dispensers would drop on the floor) -> hopper row -> tray chest; stone button + dust bus; datapack pad (command block calls the existing function)
     KX, KZ = 125, 116
     W.fill(KX - 1, y, KZ - 1, KX + 11, y, KZ + 2, QZ)
     kit = [("minecraft:shield", 1, "purple"), ("minecraft:iron_helmet", 1, None), ("minecraft:iron_chestplate", 1, None), ("minecraft:iron_leggings", 1, None),
@@ -405,8 +405,8 @@ def F5(b, y, k):
             e = {"Slot": Byte(s), "id": it, "count": n}
             if col: e["components"] = {"minecraft:base_color": col}
             items.append(e)
-        W.set(x, y + 1, KZ, "minecraft:dispenser[facing=south,triggered=false]")
-        W.tile(x, y + 1, KZ, {"id": "minecraft:dispenser", "Items": items})
+        W.set(x, y + 1, KZ, "minecraft:dropper[facing=south,triggered=false]")
+        W.tile(x, y + 1, KZ, {"id": "minecraft:dropper", "Items": items})
         W.set(x, y + 1, KZ + 1, "minecraft:hopper[facing=east,enabled=true]" if i < 8 else "minecraft:hopper[facing=south,enabled=true]")
         W.set(x, y + 2, KZ, DUST % ("side" if i < 8 else "none", "none", "none", "side", 0))
     W.set(KX + 8, y + 2, KZ, DUST % ("none", "none", "none", "side", 0))

@@ -210,21 +210,23 @@ def hidden_door(b, y, a=140, Z=124):
 
 
 def lighting_circuit(b, y, x0=118, x1=202, z=110):
-    """F9: a lever switches a cove of redstone lamps flush in the face of a cove wall (plane z): lamps at y+2, dust on top at y+3 (lamp powered by the dust above), a repeater
-    every 12 cells (signal decay 15), lever on a post at the west end.  Shipped OFF."""
+    """F9: a lever on the south face of block B (x0-1) switches a cove of redstone lamps flush in the face of a cove wall (plane z): lamps at y+1, dust on top at y+2 (a lamp is
+    powered by the dust above it; B strongly powers the first dust), a repeater every 12 cells (signal decay 15).  Shipped OFF."""
     W = b.W; Y = y
-    W.fill(x0 - 1, Y, z, x1 + 1, Y + 5, z, WC)
+    W.fill(x0 - 2, Y, z, x1 + 1, Y + 5, z, WC)
     cells = set()
     for x in range(x0, x1 + 1):
-        W.set(x, Y + 2, z, "minecraft:redstone_lamp[lit=false]")
+        W.set(x, Y + 1, z, "minecraft:redstone_lamp[lit=false]")
         if (x - x0) % 12 == 11:
-            W.set(x, Y + 3, z, "minecraft:repeater[delay=1,facing=west,locked=false,powered=false]")
+            W.set(x, Y + 2, z, "minecraft:repeater[delay=1,facing=west,locked=false,powered=false]")
         else:
-            cells.add((x, Y + 3, z))
-    W.set(x0 - 1, Y + 3, z, "minecraft:lever[face=floor,facing=east,powered=false]")
-    wire(W, cells, {}, extra={(x0, Y + 3, z): ("west",)})
-    G["lighting"] = dict(lever=[x0 - 1, Y + 3, z], lamps=[[x, Y + 2, z] for x in (x0, x0 + 20, x0 + 40, x0 + 60, x1)], y=Y + 2, x0=x0, x1=x1, z=z)
-    b.sites["lighting lever (council hall)"] = (x0 - 1, Y, z + 2)
+            cells.add((x, Y + 2, z))
+    cells.add((x0 - 1, Y + 2, z))
+    W.set(x0 - 1, Y + 1, z, M("stone_bricks"))
+    W.set(x0 - 1, Y + 1, z + 1, "minecraft:lever[face=wall,facing=south,powered=false]")
+    wire(W, cells, {})
+    G["lighting"] = dict(lever=[x0 - 1, Y + 1, z + 1], lamps=[[x, Y + 1, z] for x in (x0, x0 + 20, x0 + 40, x0 + 60, x1)], y=Y + 1, x0=x0, x1=x1, z=z, block=[x0 - 1, Y + 1, z])
+    b.sites["lighting lever (council hall)"] = (x0 - 1, Y, z + 3)
 
 
 def kit_pad(b, Y, x=100, z=250):

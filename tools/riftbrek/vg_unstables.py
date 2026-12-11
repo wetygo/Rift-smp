@@ -624,9 +624,9 @@ def B4(b, y, k):
     W.fill(60, y, 142, 108, y, 145, QZ) if False else W.fill(60, y, 141, 108, y, 143, conc("white"))
     for x in range(35, 111):                                     # blue ice lane for boats (z 148)
         W.set(x, y - 1, 148, M("blue_ice")); W.set(x, y - 1, 147, M("blue_ice")); W.set(x, y - 1, 149, M("blue_ice"))
-    cont(W, 70, y, 152, "dispenser", {0: (M("oak_boat"), 4)}, "north")
+    cont(W, 70, y, 150, "dispenser", {0: (M("oak_boat"), 4)}, "north")
     W.set(70, y, 153, M("stone_bricks")); W.set(70, y, 154, "minecraft:lever[face=floor,facing=east,powered=false]") if False else None
-    W.set(71, y, 152, M("stone_bricks")); W.set(72, y, 152, "minecraft:stone_button[face=wall,facing=east,powered=false]")
+    W.set(71, y, 150, M("stone_bricks")); W.set(72, y, 150, "minecraft:stone_button[face=wall,facing=east,powered=false]")
     # south rail line x 140 from the stub, buffer at z 190
     for z in range(190, 253):
         if z % 3 == 0:
@@ -640,8 +640,8 @@ def B4(b, y, k):
     W.fill(142, y, 195, 145, y, 245, conc("white"))
     sg(W, 62, y + 1, 138, ["RAIL + ICE TERMINAL", "B4 = transit y101", "west line > Birds", "south line > Abstr."], rot=0)
     sg(W, 150, y + 1, 188, ["SOUTH LINE", "rail x140 / ice x148", "", ""], rot=0)
-    INFO["transit"] = dict(rail_w=(36, y, 140), rail_s=(140, y, 251), boat_dispenser=(70, y, 152), boat_button=(72, y, 152), y=y)
-    b.sites["rail platform west"] = (80, y, 142); b.sites["rail platform south"] = (143, y, 200); b.sites["ice dock"] = (72, y, 150)
+    INFO["transit"] = dict(rail_w=(36, y, 140), rail_s=(140, y, 251), boat_dispenser=(70, y, 150), boat_button=(72, y, 150), y=y)
+    b.sites["rail platform west"] = (80, y, 142); b.sites["rail platform south"] = (143, y, 200); b.sites["ice dock"] = (72, y, 152)
     b.transit_stubs(level=4, sides=("west", "south"))
 
 

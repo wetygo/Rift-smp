@@ -23,7 +23,7 @@ def main():
                 if not (0 <= y2 < sy and 0 <= z2 < a.shape[1] and 0 <= x2 < a.shape[2]): continue
                 if not stand[y2, z2, x2]: continue
                 if dy == 1 and not P[min(y + 2, sy - 1), z, x]: continue
-                if dy == -1 and not (P[y + 1, z2, x2] and P[min(y + 2, sy - 1), z2, x2]): continue
+                if dy == -1 and not (P[y + 1, z2, x2] and P[y, z2, x2]): continue
                 yield (x2, y2, z2)
     segs = []
     for spec in sys.argv[5:]:

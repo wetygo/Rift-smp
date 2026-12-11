@@ -8,9 +8,8 @@ from riftbrek import hb_light as A
 if __name__ == "__main__":
     bad = 0
     for path in sys.argv[1:]:
-        cells, L, a, P, names, pal = A.analyse(path)
-        far = A.far_cells(cells, L)
-        print("%s: standable roofed cells %d, light sources %d, cells >8 from a light: %d" % (os.path.basename(path), len(cells), len(L), len(far)))
+        far, ncell, nlight = A.analyse_banded(path)
+        print("%s: standable roofed cells %d, light sources %d, cells >8 from a light: %d" % (os.path.basename(path), ncell, nlight, len(far)))
         if len(far):
             bad += 1
             keys, cnt = np.unique(far // 16, axis=0, return_counts=True)

@@ -21,6 +21,23 @@ def analyse(path, rad=8.0):
     return analyse_arr(a, pal)
 
 
+def analyse_banded(path, rad=8.0, band=96, ov=10):
+    """memory-friendly audit of a big canvas: z bands with overlap"""
+    import sys, os
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+    import validate
+    d, r, pal, a = validate.load_litematic(path)
+    nz = a.shape[1]; far_all = []; nc = nl = 0
+    for z0 in range(0, nz, band):
+        lo, hi = max(0, z0 - ov), min(nz, z0 + band + ov)
+        cells, L, _, _, names, _ = analyse_arr(a[:, lo:hi, :], pal)
+        far = far_cells(cells, L, rad)
+        keep = lambda c: c[(c[:, 1] + lo >= z0) & (c[:, 1] + lo < z0 + band)]
+        far = keep(far); far[:, 1] += lo
+        far_all.append(far); nc += len(keep(cells)); nl += len(L)
+    return np.concatenate(far_all) if far_all else np.zeros((0, 3), int), nc, nl
+
+
 def analyse_arr(a, pal, rad=8.0):
     names = [n.split(":")[1] for n, p in pal]
     props = [p for n, p in pal]
@@ -45,7 +62,12 @@ def analyse_arr(a, pal, rad=8.0):
     sy = a.shape[0]
     P = ns[a]
     # standable: feet cell passable, head passable, below solid (non-passable), floor not water/lava
-    feet = P[1:-1]; head = P[2:]; below = ~P[:-2]
+    liq = np.zeros(npal + 1, bool)
+    for i, n in enumerate(names):
+        if n in ("water", "lava", "bubble_column", "kelp", "seagrass", "tall_seagrass"):
+            liq[i] = True
+    PL = P | liq[a]
+    feet = P[1:-1]; head = P[2:]; below = ~PL[:-2]
     st = np.zeros_like(P); st[1:-1] = feet & head & below
     # roofed: any non-passable block above in the column
     leaf = np.zeros(npal + 1, bool)
@@ -128,5 +150,17 @@ def lightfix(W, rad=8.0, log=print):
         log("lightfix pass %d: %d floor lanterns placed" % (it + 1, len(placed)))
     cells, L, a, P, names, pal = analyse_arr(W.a, W.palette)
     far = far_cells(cells, L, rad)
+    if len(far):                                                      # last resort (farms etc): a fence post with a lantern on it in place of the crop / feet cell
+        fe = W.B("minecraft:oak_fence[east=false,north=false,south=false,waterlogged=false,west=false]"); lant = W.B("minecraft:lantern[hanging=false,waterlogged=false]")
+        n = 0
+        while len(far):
+            y, z, x = far[0]
+            if W.a[y + 2, z, x] == 0 and names[W.a[y + 1, z, x]] in ("air", "cave_air") if W.a[y + 1, z, x] < len(names) else False:
+                W.a[y, z, x] = fe; W.a[y + 1, z, x] = lant; n += 1
+            d = np.sqrt(((far - far[0]) ** 2).sum(1))
+            far = far[d > rad - 1.5]
+        log("lightfix: %d lantern posts placed (last resort)" % n)
+        cells, L, a, P, names, pal = analyse_arr(W.a, W.palette)
+        far = far_cells(cells, L, rad)
     log("lightfix result: %d standable roofed cells still more than %g from a light" % (len(far), rad))
     return total, far
