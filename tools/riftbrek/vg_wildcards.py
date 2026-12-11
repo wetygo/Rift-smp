@@ -278,7 +278,7 @@ def F1(b, Y, k):
         W.fill(35, Y + 10, z, 284, Y + 10, z, BC)
         W.fill(35, Y + 11, z, 284, Y + 11, z, M("iron_bars"))
         for x in range(60, 285, 40):
-            W.fill(x, Y + 8, z, x, Y + 9, z, M("chain[axis=y,waterlogged=false]"))
+            W.fill(x, Y + 8, z, x, Y + 9, z, M("iron_chain[axis=y,waterlogged=false]"))
             W.set(x, Y + 7, z, M("lantern[hanging=true]"))
     for x in range(56, 270, 30):
         for z in (70, 200):

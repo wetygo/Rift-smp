@@ -338,7 +338,7 @@ def logic_lock(b, y, x0, zw, kinds, name, plates=False):
     for (x, yy, z) in cells:
         if yy > y:
             W.set(x, yy - 1, z, BRK)
-    wire(W, cells, {}, extra=extra)
+    wire(W, cells, {c: 15 for c in cells}, extra=extra)
     cb = xl + 2
     W.set(cb, ry, zr, M("stone_bricks"))
     W.set(cb, ry, zw - 1, "minecraft:redstone_wall_torch[facing=south,lit=false]")
@@ -481,12 +481,12 @@ def F4(b, y, k):
         W.fill(101, y, z, 100 + n, y, z, PBB)
         INFO.setdefault("push", []).append(dict(lever=(98, y, z), piston=(100, y, z), n=n))
     sg(W, 106, y + 1, 108, ["PISTON PUSH LIMIT", "row 1: 12 blocks", "row 2: 13 blocks", "(limit is 12)"], rot=0)
-    # quasi-connectivity: lever is diagonal to the piston
-    W.set(138, y + 1, 100, M("stone_bricks")); W.set(139, y + 1, 100, "minecraft:lever[face=wall,facing=east,powered=false]")
+    # quasi-connectivity: lever > dust, the dust is DIAGONALLY above the piston (it powers the cell above the piston, not the piston)
+    W.set(137, y + 1, 100, M("stone_bricks")); W.set(138, y + 1, 100, "minecraft:lever[face=wall,facing=east,powered=false]")
+    wire(W, {(139, y + 1, 100)}, {}, extra={(139, y + 1, 100): ("west", "east")}); W.set(139, y, 100, PBB)
     W.set(140, y, 100, "minecraft:piston[extended=false,facing=east]"); W.set(141, y, 100, PBB)
-    W.fill(138, y, 100, 138, y, 100, PBB)
-    INFO["quasi"] = dict(lever=(139, y + 1, 100), piston=(140, y, 100))
-    sg(W, 140, y + 1, 103, ["QUASI-CONNECTIVITY", "lever is NOT next to", "the piston, yet it", "extends"], rot=0)
+    INFO["quasi"] = dict(lever=(138, y + 1, 100), piston=(140, y, 100))
+    sg(W, 140, y + 1, 103, ["QUASI-CONNECTIVITY", "dust is diagonal", "to the piston, yet", "it extends"], rot=0)
     b.sites["lab4 push"] = (104, y, 110); b.sites["lab4 quasi"] = (140, y, 104)
     # hopper rate bench: chest > hopper > chest
     cont(W, 180, y + 2, 100, "chest", None, "south"); W.set(180, y + 1, 100, "minecraft:hopper[facing=down,enabled=true]"); cont(W, 180, y, 100, "chest", None, "south")

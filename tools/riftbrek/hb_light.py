@@ -74,13 +74,18 @@ def far_cells(cells, L, rad=8.0):
 
 BAD_FLOOR = ("stairs", "slab", "wall", "fence", "pane", "bars", "trapdoor", "chest", "barrel", "bed", "table", "lantern", "leaves", "glass", "door", "carpet", "sign", "banner", "rail",
              "hopper", "dispenser", "dropper", "lectern", "campfire", "furnace", "smoker", "anvil", "grindstone", "water", "lava", "farmland", "ice", "snow", "piston", "command", "lever",
-             "button", "plate", "repeater", "comparator", "observer", "target", "cauldron", "head", "frame", "flower", "pot", "ender", "enchanting", "composter", "sapling", "vine")
+             "button", "plate", "repeater", "comparator", "observer", "target", "cauldron", "head", "frame", "flower", "pot", "ender", "enchanting", "composter", "sapling", "vine", "redstone", "lamp", "note", "ice", "magma", "target", "soul")
+
+
+BAD2 = ("stairs", "slab", "chest", "barrel", "bed", "door", "trapdoor", "water", "lava", "hopper", "dispenser", "dropper", "lectern", "furnace", "smoker", "anvil", "piston",
+        "command", "lever", "button", "plate", "repeater", "comparator", "observer", "cauldron", "head", "frame", "pot", "enchanting", "composter", "rail", "sign", "banner", "bars",
+        "fence", "wall", "lantern", "campfire", "note_block", "jukebox", "target", "grindstone", "table", "loom", "stonecutter", "ender", "vine", "sapling", "redstone", "lamp", "note", "ice", "glass", "leaves", "farmland", "magma", "soul")
 
 
 def lightfix(W, rad=8.0, log=print):
     """embed sea lanterns in the floor (a flush white inlay: nothing is blocked, the nave stays clear) until every standable roofed cell is within `rad` of a light."""
     total = 0
-    for it in range(3):
+    for it in range(4):
         cells, L, a, P, names, pal = analyse_arr(W.a, W.palette)
         far = far_cells(cells, L, rad)
         if it == 0:
@@ -89,12 +94,14 @@ def lightfix(W, rad=8.0, log=print):
             break
         bad = np.zeros(len(names) + 1, bool)
         for i, n in enumerate(names):
-            if any(k in n for k in BAD_FLOOR):
+            if any(k in n for k in (BAD_FLOOR if it < 2 else BAD2)):
                 bad[i] = True
         bad[len(names)] = True
         # candidate: any standable roofed cell whose floor block is a plain full block
         fl = cells.copy(); fl[:, 0] -= 1
         ok = ~bad[a[fl[:, 0], fl[:, 1], fl[:, 2]]]
+        if it >= 2:
+            ok &= np.array([names[a[c[0], c[1], c[2]]] in ("air", "cave_air") if a[c[0], c[1], c[2]] < len(names) else True for c in cells])
         cand = cells[ok]
         if len(cand) == 0:
             break

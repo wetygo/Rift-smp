@@ -3,7 +3,7 @@ F1 surface pavilion (anonymous checkpoint + HIDDEN piston-door entrance) and B1.
 usage: PYTHONPATH=tools python3 -m riftbrek.vg_veil <outdir>        (also writes <outdir>/door_open/ : same building with the hidden door retracted, for the walk audit)
 All identities in this build are anonymous sample data; access is decided server side by the datapack (riftbrek:door/*, riftbrek:kit/*)."""
 import os, sys
-from .nbt import Byte
+from .nbt import Byte, Short
 from . import vg_common as V
 from . import build_common as C
 from .vg_common import Building, security_door
@@ -47,8 +47,8 @@ def wsign(W, x, y, z, lines, wall, color="purple"):
 
 def hopper(W, x, y, z, facing, items=None, enabled=True):
     W.set(x, y, z, "minecraft:hopper[enabled=%s,facing=%s]" % ("true" if enabled else "false", facing))
-    if items is not None:
-        W.tile(x, y, z, {"id": "minecraft:hopper", "Items": [{"Slot": Byte(i), "id": nm, "count": c} for i, (nm, c) in enumerate(items)]})
+    W.tile(x, y, z, {"id": "minecraft:hopper", "TransferCooldown": 0,
+                     "Items": [{"Slot": Byte(i), "id": nm, "count": c} for i, (nm, c) in enumerate(items or [])]})
 
 
 def dust(W, cells):
@@ -400,6 +400,7 @@ def l7(b, y, k):
     for i in range(8):
         x = bx + 2 * i
         W.set(x, y + 1, 60, "minecraft:brewing_stand[has_bottle_0=false,has_bottle_1=false,has_bottle_2=false]")
+        W.tile(x, y + 1, 60, {"id": "minecraft:brewing_stand", "Items": [], "BrewTime": Short(0), "Fuel": Byte(0)})
         hopper(W, x, y + 2, 60, "down")
         V.chest(W, x, y + 3, 60, "south")
     SC["brew_stand"] = (bx, y + 1, 60); SC["brew_hopper"] = (bx, y + 2, 60); SC["brew_chest"] = (bx, y + 3, 60)
@@ -448,26 +449,33 @@ def sorter(b, y):
     W.set(ox - 1, y + 2, oz - 2, "minecraft:lever[face=wall,facing=north,powered=false]")
     W.set(ox - 1, y + 1, oz, SOL); W.set(ox - 1, y, oz, SOL)
     SC["sorter_input"] = (ox - 1, y + 3, oz); SC["sorter_shutdown"] = (ox - 1, y + 2, oz - 2)
-    cells = {}
     for m, item in enumerate(mods):
         mx = ox + 4 * m
-        W.set(mx, y, oz, "minecraft:chest[facing=west,type=single,waterlogged=false]")
-        hopper(W, mx, y + 1, oz, "down", items=[(item, 18)] + [(j, 1) for j in junk], enabled=False)
+        # F: filter hopper, never locked, faces an empty cell (no output); O below it pulls the surplus and is locked by the torch/dust circuit
+        hopper(W, mx, y + 1, oz, "north", items=[(item, 18)] + [(j, 1) for j in junk])
+        hopper(W, mx, y, oz, "south", enabled=False)
+        W.set(mx, y, oz + 1, "minecraft:chest[facing=west,type=single,waterlogged=false]")
         W.set(mx + 1, y + 1, oz, "minecraft:comparator[facing=west,mode=compare,powered=false]")
         W.set(mx + 2, y + 1, oz, SOL)
         W.set(mx + 2, y + 1, oz - 1, "minecraft:redstone_wall_torch[facing=north,lit=true]")
-        for (dx, dz) in ((2, -2), (1, -2), (0, -2), (0, -1)):
-            W.set(mx + dx, y, oz + dz, SOL)
-        cells[(mx + 2, y + 1, oz - 2)] = 15; cells[(mx + 1, y + 1, oz - 2)] = 14; cells[(mx, y + 1, oz - 2)] = 13; cells[(mx, y + 1, oz - 1)] = 12
+        W.set(mx + 2, y, oz - 2, SOL); W.set(mx + 1, y, oz - 2, SOL)
         for dz in (1, 2, 3):
             W.set(mx + 1, y, oz + dz, SOL)
         W.set(mx + 1, y + 1, oz + 4, "minecraft:redstone_block")
-        cells[(mx + 1, y + 1, oz + 3)] = 15; cells[(mx + 1, y + 1, oz + 2)] = 14; cells[(mx + 1, y + 1, oz + 1)] = 13
+        def wire(x_, y_, z_, p, **c):
+            d = {"east": "none", "north": "none", "south": "none", "west": "none"}; d.update(c)
+            W.set(x_, y_, z_, "minecraft:redstone_wire[east=%s,north=%s,power=%d,south=%s,west=%s]" % (d["east"], d["north"], p, d["south"], d["west"]))
+        wire(mx + 2, y + 1, oz - 2, 15, east="side", west="side")
+        wire(mx + 1, y + 1, oz - 2, 14, east="side", west="side")
+        wire(mx, y, oz - 2, 13, east="up", south="side")
+        wire(mx, y, oz - 1, 12, north="side", south="side")
+        wire(mx + 1, y + 1, oz + 3, 15, north="side", south="side")
+        wire(mx + 1, y + 1, oz + 2, 14, north="side", south="side")
+        wire(mx + 1, y + 1, oz + 1, 13, north="side", south="side")
         for dx in range(4):
             hopper(W, mx + dx, y + 2, oz, "east")
-        SC.setdefault("sorter_out", []).append((mx, y, oz))
+        SC.setdefault("sorter_out", []).append((mx, y, oz + 1))
         SC.setdefault("sorter_filter", []).append((mx, y + 1, oz, item))
-    dust(W, cells)
     ex = ox + 4 * n
     hopper(W, ex, y + 2, oz, "down")
     V.chest(W, ex, y + 1, oz, "south"); W.set(ex, y, oz, SOL)

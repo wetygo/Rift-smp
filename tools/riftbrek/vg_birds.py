@@ -203,7 +203,7 @@ DUST = "minecraft:redstone_wire[east=%s,north=%s,south=%s,west=%s,power=%d]"
 def sorter(b, S):
     """B2: eight-lane hopper-filter sorter.  Row of hoppers (all facing east) at S+2 carries items; under each lane's row hopper sits the filter hopper F (filter item + 4 unstackable
     blockers, facing a solid block so it never ejects) which is the only hopper that accepts that item.  The hopper D under F pulls the surplus into the lane chest; D is locked by a
-    repeater until F holds >= 19 of the item (comparator K = F minus reference R through comparator K0, redstone torch inverter, dust, repeater).  Unmatched items reach the overflow chest."""
+    repeater until F holds >= 19 of the item (comparators K, K0, K2 form an inverter chain, repeater, dust, repeater).  Unmatched items reach the overflow chest."""
     W = b.W
     X0, Z = 116, 138
     items = ["minecraft:cobblestone", "minecraft:dirt", "minecraft:sand", "minecraft:iron_ingot", "minecraft:redstone", "minecraft:coal", "minecraft:oak_log", "minecraft:wheat_seeds"]
@@ -219,15 +219,18 @@ def sorter(b, S):
         W.set(L, S, Z - 1, BL)
         W.set(L, S + 1, Z - 1, "minecraft:comparator[facing=south,mode=subtract,powered=false]")      # K: rear = F (south), output north into P
         W.tile(L, S + 1, Z - 1, {"id": "minecraft:comparator", "OutputSignal": 0})
-        W.set(L, S, Z - 2, BL); W.set(L, S + 1, Z - 2, BL)               # P
-        W.set(L - 1, S + 1, Z - 2, "minecraft:redstone_wall_torch[facing=west,lit=true]")
+        W.set(L, S, Z - 2, BL); W.set(L + 1, S, Z - 2, BL); W.set(L - 1, S, Z - 2, BL)
+        W.set(L, S + 1, Z - 2, "minecraft:comparator[facing=east,mode=subtract,powered=true]")      # K2 = R2 (1) - K  -> inverter without a torch (no torch burn-out at high item rates)
+        W.tile(L, S + 1, Z - 2, {"id": "minecraft:comparator", "OutputSignal": 1})
+        hopper(W, L + 1, S + 1, Z - 2, "down", True, [("minecraft:dirt", 1)])                      # R2: reference holding a single item = signal 1
+        W.set(L - 1, S + 1, Z - 2, "minecraft:repeater[delay=1,facing=east,locked=false,powered=true]")   # Rb: boolean boost into the dust line
         W.set(L + 1, S, Z - 1, BL)
         W.set(L + 1, S + 1, Z - 1, "minecraft:comparator[facing=east,mode=compare,powered=true]")     # K0: rear = R (east), output west into K's side
         W.tile(L + 1, S + 1, Z - 1, {"id": "minecraft:comparator", "OutputSignal": 12})
         W.set(L + 2, S, Z - 1, BL)
         hopper(W, L + 2, S + 1, Z - 1, "down", True, pat)                # R reference
         W.set(L - 2, S, Z - 2, BL); W.set(L - 2, S, Z - 1, BL)
-        W.set(L - 2, S + 1, Z - 2, DUST % ("side", "none", "side", "none", 15))      # U (torch east, U2 south)
+        W.set(L - 2, S + 1, Z - 2, DUST % ("side", "none", "side", "none", 15))      # U (repeater east, U2 south)
         W.set(L - 2, S + 1, Z - 1, DUST % ("none", "side", "side", "none", 14))      # U2
         W.set(L - 2, S, Z, DUST % ("side", "up", "none", "none", 13))                # V (descends from U2; repeater east)
         W.set(L - 1, S, Z, "minecraft:repeater[delay=1,facing=west,locked=false,powered=true]")

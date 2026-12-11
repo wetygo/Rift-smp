@@ -218,7 +218,7 @@ def lighting_circuit(b, y, x0=118, x1=202, z=110):
     for x in range(x0, x1 + 1):
         W.set(x, Y + 2, z, "minecraft:redstone_lamp[lit=false]")
         if (x - x0) % 12 == 11:
-            W.set(x, Y + 3, z, "minecraft:repeater[delay=1,facing=east,locked=false,powered=false]")
+            W.set(x, Y + 3, z, "minecraft:repeater[delay=1,facing=west,locked=false,powered=false]")
         else:
             cells.add((x, Y + 3, z))
     W.set(x0 - 1, Y + 3, z, "minecraft:lever[face=floor,facing=east,powered=false]")
@@ -292,7 +292,7 @@ def status_board(b, Y, xs, z_chest, names, feed=None, extra_x=None):
     for i, x in enumerate(xs):
         if not (feed and feed == x):
             cont(W, x, Y, z_chest, "chest", None, facing="south")
-        W.set(x, Y, z_chest - 1, "minecraft:comparator[facing=north,mode=compare,powered=false]")
+        W.set(x, Y, z_chest - 1, "minecraft:comparator[facing=south,mode=compare,powered=false]")
         cells = set()
         for j in range(15):
             zz = z_chest - 2 - j
