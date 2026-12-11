@@ -625,45 +625,43 @@ def bay_cane(b, x0, z0, Y, door, plant, key):
 
 
 def bay_gen(b, x0, z0, Y, door, kind, key):
+    """vertical generator: lava SOURCE directly above the gap cell, water source beside the gap (no source touches the other fluid; the lava source's lower neighbour is the gap, which
+    is excluded from the lava-water reaction).  Lava flowing down into the gap meets the water -> cobblestone (or basalt over soul soil with blue ice).  Mined from the south face."""
     W = b.W
     zs = z0 + 8
     gx = x0 + 10
-    W.fill(gx - 3, Y, zs - 2, gx + 6, Y + 8, zs + 3, AIR)
-    base = Y + 3 if kind != "cobblestone" else Y + 2
-    # basin: water | gap | lava on a plinth, all rimmed
-    for dz in (-1, 0, 1):
-        W.fill(gx - 2, Y, zs + dz, gx + 2, base - 1, zs + dz, PBB)
-    for dz in (-1, 1):
-        W.fill(gx - 2, base, zs + dz, gx + 2, base + 1, zs + dz, PBB)
-    W.set(gx - 2, base, zs, PBB) if False else None
+    base = Y + 3 if kind == "stone" else Y + 2
+    W.fill(gx - 4, Y, zs - 2, gx + 4, Y + 9, zs + 8, AIR)
+    W.fill(gx - 3, Y, zs - 1, gx + 2, base + 2, zs, PBB)                  # body: rimmed
+    W.fill(gx - 3, base, zs + 1, gx - 1, base + 2, zs + 1, PBB); W.fill(gx + 1, base, zs + 1, gx + 2, base + 2, zs + 1, PBB)   # side walls of the front cell
+    for i in range(base - Y):                                              # access ramp in front (south)
+        W.fill(gx - 1, Y, zs + 1 + i, gx + 1, base - 1 - i, zs + 1 + i, PBB)
+    W.fill(gx - 3, base + 2, zs - 1, gx + 2, base + 2, zs, PBB)
+    gap = (gx, base, zs)
+    W.fill(gx - 3, base, zs - 1, gx + 2, base + 1, zs - 1, PBB)
+    W.set(gx, base + 1, zs, M("lava[level=0]")); W.set(gx, base + 2, zs, M("tinted_glass"))
     if kind == "basalt":
-        W.fill(gx - 3, base, zs, gx + 3, base + 1, zs, PBB)
-        W.set(gx - 2, base, zs, M("lava[level=0]")); W.set(gx - 2, base + 1, zs, M("tinted_glass"))
-        W.set(gx - 1, base - 1, zs, M("soul_soil")); W.set(gx - 1, base, zs, M("basalt[axis=y]")); W.set(gx - 1, base + 1, zs, AIR)
-        W.set(gx, base, zs, M("blue_ice")); W.set(gx, base + 1, zs, PBB)
-        W.set(gx - 3, base, zs, PBB)
-        FARM[key] = dict(gap=(gx - 1, base, zs), lava=(gx - 2, base, zs), ice=(gx, base, zs))
-        note = ["BASALT", "lava + soul soil", "+ blue ice", "mine by hand"]
+        W.set(gx, base - 1, zs, M("soul_soil")); W.set(gx, base, zs, M("basalt[axis=y]")); W.set(gx + 1, base, zs, M("blue_ice"))
+        W.set(gx - 1, base, zs, PBB)
+        FARM[key] = dict(gap=(gx, base, zs), lava=(gx, base + 1, zs), ice=(gx + 1, base, zs))
+        note = ["BASALT", "lava above, soul soil", "below, blue ice beside", "mine from south"]
     else:
-        W.set(gx - 2, base, zs, M("water[level=0]")); W.set(gx - 2, base + 1, zs, PBB)
-        W.set(gx - 1, base, zs, M("cobblestone")); W.set(gx - 1, base + 1, zs, AIR)
-        W.set(gx, base, zs, M("lava[level=0]")); W.set(gx, base + 1, zs, M("tinted_glass"))
-        W.set(gx + 1, base, zs, PBB); W.set(gx + 1, base + 1, zs, PBB); W.set(gx - 3, base, zs, PBB); W.set(gx - 3, base + 1, zs, PBB)
-        # water at gx-2 and lava at gx: gap (gx-1) between them -> cobblestone forms in the gap
-        hopper_tile(W, gx - 1, base - 1, zs, "down")
-        FARM[key] = dict(gap=(gx - 1, base, zs), lava=(gx, base, zs), water=(gx - 2, base, zs), hopper=(gx - 1, base - 1, zs))
+        W.set(gx - 1, base, zs, M("water[level=0]")); W.set(gx - 1, base + 1, zs, PBB)
+        W.set(gx + 1, base, zs, PBB)
+        W.set(gx, base, zs, M("cobblestone"))
+        hopper_tile(W, gx, base - 1, zs, "down")
+        FARM[key] = dict(gap=(gx, base, zs), lava=(gx, base + 1, zs), water=(gx - 1, base, zs), hopper=(gx, base - 1, zs))
         if kind == "cobblestone":
-            W.set(gx - 1, base - 2, zs, M("chest[facing=south,type=single,waterlogged=false]"))
-            FARM[key]["chest"] = (gx - 1, base - 2, zs)
+            cont(W, gx, base - 2, zs, "chest", facing="south")
+            FARM[key]["chest"] = (gx, base - 2, zs)
         else:
-            W.set(gx - 1, base - 2, zs, M("furnace[facing=south,lit=false]"))
-            hopper_tile(W, gx - 1, base - 3, zs, "east")
-            W.set(gx, base - 3, zs, M("chest[facing=south,type=single,waterlogged=false]"))
-            hopper_tile(W, gx - 1, base - 2, zs + 1, "north") if False else None
-            hopper_tile(W, gx - 2, base - 2, zs, "east")
-            cont(W, gx - 2, base - 1, zs, "chest", {0: ("minecraft:coal", 64)}, facing="south")
-            FARM[key]["furnace"] = (gx - 1, base - 2, zs); FARM[key]["out_chest"] = (gx, base - 3, zs)
-        note = [kind.upper(), "water | gap | lava", "mine gap by hand", "hopper collects"]
+            W.set(gx, base - 2, zs, M("furnace[facing=south,lit=false]"))
+            hopper_tile(W, gx, base - 3, zs, "east")
+            cont(W, gx + 1, base - 3, zs, "chest", facing="south")
+            hopper_tile(W, gx - 1, base - 2, zs, "east")
+            cont(W, gx - 1, base - 1, zs, "chest", {0: ("minecraft:coal", 64)}, facing="south")
+            FARM[key]["furnace"] = (gx, base - 2, zs); FARM[key]["out_chest"] = (gx + 1, base - 3, zs)
+        note = [kind.upper(), "lava above gap,", "water beside; mine", "from south, hopper"]
     C.sign(W, x0 + 2, Y, z0 + (24 if door == "south" else 3), note, rot=0)
 
 
