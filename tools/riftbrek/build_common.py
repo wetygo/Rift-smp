@@ -232,7 +232,7 @@ def stairwell(W, x0, z0, y0, floors, fh, material="polished_blackstone_brick"):
                 W.set(x, yf + n1 + i, z, st("north"))
         W.fill(x0 + 2, yf, z0, x0 + 2, yf + fh - 2, z0 + n1 - 1, BRK)       # divider between the flights
         ys = yf + fh - 1                                                     # slab cells over the last 3 steps of flight B
-        for i in range(max(n2 - 3, 0), n2):
+        for i in range(max(n2 - 4, 0), n2):                                   # one more hole cell than before: the step under the slab edge was unclimbable (live stair walk)
             z = z0 + n1 - 1 - i
             for x in (x0 + 3, x0 + 4):
                 W.set(x, ys, z, st("north") if i == n2 - 1 else AIR)
