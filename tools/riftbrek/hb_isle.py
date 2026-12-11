@@ -30,30 +30,120 @@ def landing_cells(side):
     return [(x, z) for x in range(SIZE - 40, SIZE) for z in range(c - 9, c + 10)]
 
 
+def gate_beside(W, x, y, z, tier, facing="south"):
+    """iron door in a wall that runs along X (passage along Z).  The power slot (iron_bars closed / redstone_block open) and the repeating command block
+    sit BESIDE the door (slot next to the lower half, command block on top of it): the datapack door function uses `distance=..3` from the command block
+    and `setblock ~ ~-1 ~`, so a block above the doorway would be 3.5 blocks from a player's feet and never open (found in the live test)."""
+    for yy in (y, y + 1):
+        W.set(x, yy, z, "minecraft:iron_door[facing=%s,half=%s,hinge=left,open=false,powered=false]" % (facing, "lower" if yy == y else "upper"))
+    W.set(x + 1, y, z, "minecraft:iron_bars")
+    C.cmdblock(W, x + 1, y + 1, z, "function riftbrek:door/%s" % tier)
+    W.set(x - 1, y + 1, z, "minecraft:sea_lantern")
+    C.GATES.append((tier, 1, x, y, z))
+
+
 def furnish_complex(isle, x0, z0, x1, z1, y0, fh, floors, god):
+    """leader complex: f0 office (public) + switched lamp circuit, f1 storage (member door), f2 private suite (leader door), f3 equipment room.
+    East room x0+9..x0+19; a wall at z0+5 splits an anteroom (stairs lobby side) from the room; the gate door is at x0+14."""
     W = isle.W
-    fx0, fx1, fz0, fz1 = x0 + 10, x1 - 3, z0 + 3, z1 - 3
+    ex0, ex1, zw = x0 + 9, x0 + 19, z0 + 5
+    dx = x0 + 14
     for f in range(floors):
         yb = y0 + f * fh
+        if f >= 1 and f <= 2:                                       # gated rooms: partition + door
+            W.fill(ex0, yb, zw, ex1, yb + fh - 2, zw, "minecraft:polished_blackstone_bricks")
+            W.fill(dx, yb, zw, dx, yb + 2, zw, 0)
+            gate_beside(W, dx, yb, zw, "member" if f == 1 else "leader")
+            sign(W, dx - 2, yb, zw - 1, ["STORAGE" if f == 1 else "PRIVATE SUITE", "member door" if f == 1 else "leader door", "datapack tier", ""], rot=8)
+            fz0 = zw + 1
+        else:
+            fz0 = z0 + 3
+        fz1 = z1 - 3
+        fx0, fx1 = ex0 + 1, ex1 - 1
+        for (lxx, lzz) in ((x0 + 6, z0 + 2), (x0 + 16, z0 + 2), (x0 + 3, z0 + 14), (x0 + 16, z1 - 2), (x0 + 6, z0 + 8)):
+            W.set(lxx, yb - 1, lzz, "minecraft:sea_lantern")          # flush floor lights
         if f == 0:                                                  # OFFICE
             for x in range(fx0 + 1, fx1 - 1, 3):
                 W.set(x, yb, fz0 + 1, "minecraft:lectern[facing=south,has_book=false,powered=false]"); W.set(x, yb, fz0 + 3, st("oak", "north"))
             W.fill(fx0, yb, fz1, fx1, yb + 3, fz1, "minecraft:bookshelf")
             W.set(fx0 + 1, yb, fz1 - 2, "minecraft:crafting_table")
-        elif f == 1:                                                # STORAGE
+            # switched redstone lamp circuit: lever -> 3 dust -> repeater -> 4 dust, a redstone lamp under every dust (tested live in the district copy of this circuit)
+            zz = fz1 - 4
+            W.set(ex0, yb, zz, "minecraft:lever[face=floor,facing=east,powered=false]")
+            for xx in range(ex0 + 1, ex0 + 9):
+                if xx == ex0 + 4:
+                    W.set(xx, yb - 1, zz, "minecraft:stone_bricks"); W.set(xx, yb, zz, "minecraft:repeater[facing=west,delay=1,locked=false,powered=false]")
+                else:
+                    W.set(xx, yb - 1, zz, "minecraft:redstone_lamp[lit=false]")
+                    W.set(xx, yb, zz, "minecraft:redstone_wire[east=side,west=side,north=none,south=none,power=0]")
+            sign(W, ex0 + 1, yb, zz - 2, ["LIGHT SWITCH", "lever -> lamp row", "(redstone)", ""], rot=0)
+            isle.sites["office"] = (fx0 + 2, yb, fz0 + 6)
+        elif f == 1:                                                # STORAGE ROOM
             for x in range(fx0, fx1, 2):
-                W.set(x, yb, fz0, "minecraft:chest[facing=south,type=single,waterlogged=false]"); W.set(x, yb, fz1, "minecraft:barrel[facing=up,open=false]")
-                W.set(x, yb + 1, fz0, "minecraft:chest[facing=south,type=single,waterlogged=false]") if False else None
-            W.set(fx0, yb, fz0 + 3, "minecraft:ender_chest[facing=south,waterlogged=false]")
+                if x != dx and x != dx - 1:
+                    W.set(x, yb, fz0 + 1, "minecraft:chest[facing=south,type=single,waterlogged=false]")
+                W.set(x, yb, fz1, "minecraft:barrel[facing=north,open=false]")
+                W.set(x, yb + 1, fz1, "minecraft:barrel[facing=north,open=false]")
+            W.set(fx0, yb, fz0 + 4, "minecraft:ender_chest[facing=south,waterlogged=false]")
+            isle.sites["storage"] = (dx, yb, fz0 + 6)
         elif f == 2:                                                # LEADER SUITE
             bed(W, fx0 + 1, yb, fz0 + 1, "south", "purple")
             W.set(fx1 - 1, yb, fz0 + 1, "minecraft:chest[facing=south,type=single,waterlogged=false]")
             for x in range(fx0 + 2, fx0 + 7):
                 W.set(x, yb, fz1 - 1, st("quartz", "north"))
-            W.set(fx0 + 4, yb, fz1 - 3, "minecraft:smooth_quartz"); W.set(fx1 - 1, yb, fz1 - 1, "minecraft:enchanting_table") if False else None
+            W.set(fx0 + 4, yb, fz1 - 3, "minecraft:smooth_quartz")
             W.set(fx1 - 1, yb, fz1 - 1, "minecraft:furnace[facing=north,lit=false]")
-        else:                                                       # TERRACE ROOM
-            W.fill(fx0, yb, fz0, fx0, yb + 1, fz1, "minecraft:bookshelf")
+            isle.sites["private suite"] = (dx, yb, fz0 + 6)
+        else:                                                       # EQUIPMENT ROOM
+            for x in range(fx0, fx1, 3):
+                W.set(x, yb, fz0 + 1, "minecraft:chest[facing=south,type=single,waterlogged=false]"); W.set(x + 1, yb, fz0 + 1, "minecraft:anvil[facing=east]")
+                W.set(x, yb, fz1, "minecraft:barrel[facing=north,open=false]"); W.set(x + 1, yb, fz1, "minecraft:grindstone[face=floor,facing=south]")
+            W.set(fx0, yb, fz0 + 4, "minecraft:smithing_table"); W.set(fx0 + 2, yb, fz0 + 4, "minecraft:loom[facing=south]")
+            W.set(fx1, yb, fz0 + 4, "minecraft:fletching_table")
+            sign(W, dx, yb, fz0 + 8, ["EQUIPMENT ROOM", NAME[god], "armour & tools", ""], rot=0)
+            isle.sites["equipment room"] = (dx, yb, fz0 + 9)
+
+
+def elytra_pads(isle, god):
+    """a launch platform on a stair-tower (13 steps, 1:1) and a landing platform: both with signs; elytra are optional (every place is reachable on foot)"""
+    W = isle.W
+    yb = DECK
+    sx, sz = 100, 268                                              # stair start
+    for i in range(13):
+        for zz in (sz, sz + 1):
+            W.fill(sx + i, yb + 1, zz, sx + i, yb + i, zz, "minecraft:quartz_bricks") if i > 0 else None
+            W.set(sx + i, yb + 1 + i, zz, st("quartz", "east"))
+        if i % 4 == 0:
+            W.set(sx + i, yb + 2 + i, sz - 1, CL.wall("quartz")); W.set(sx + i, yb + 3 + i, sz - 1, CL.lantern(False))
+    px0, px1, pz0, pz1 = 113, 121, 266, 274
+    W.fill(px0, yb + 13, pz0, px1, yb + 13, pz1, "minecraft:smooth_quartz")
+    for (x, z) in ((px0, pz0), (px1, pz0), (px0, pz1), (px1, pz1), ((px0 + px1) // 2, pz0), ((px0 + px1) // 2, pz1)):
+        W.fill(x, yb + 1, z, x, yb + 12, z, "minecraft:quartz_pillar[axis=y]")
+    for x in range(px0, px1 + 1):
+        for z in (pz0, pz1):
+            W.set(x, yb + 14, z, CL.wall("quartz"))
+    for z in range(pz0, pz1 + 1):
+        if not (268 <= z <= 269):
+            W.set(px0, yb + 14, z, CL.wall("quartz"))
+    W.set(px0, yb + 15, pz0, CL.lantern(False)); W.set(px0, yb + 15, pz1, CL.lantern(False)); W.set(px1, yb + 15, pz0, CL.lantern(False)); W.set(px1, yb + 15, pz1, CL.lantern(False))
+    for (lx_, lz_) in ((px0 + 1, 268), (px0 + 4, 270), (px0 + 7, 272), (px0 + 1, 262)):
+        W.set(lx_, yb + 12, lz_, CL.lantern(True)) if lz_ != 262 else None
+    sign(W, px0 + 2, yb + 14, 270, ["ELYTRA LAUNCH", NAME[god], "run off the east edge", "(not needed for access)"], rot=4)
+    isle.sites["elytra launch"] = (px0 + 3, yb + 14, 270)
+    # landing platform
+    lx, lz = 190, 275
+    for dx_ in range(-8, 9):
+        for dz_ in range(-8, 9):
+            r = math.hypot(dx_, dz_)
+            if r <= 8:
+                W.set(lx + dx_, yb, lz + dz_, "minecraft:smooth_quartz" if r > 3 else "minecraft:purple_concrete")
+                W.a[yb + 1:yb + 4, lz + dz_, lx + dx_] = 0
+            if 7 < r <= 8:
+                W.set(lx + dx_, yb + 1, lz + dz_, "minecraft:hay_block")
+    W.set(lx, yb, lz, "minecraft:target")
+    W.set(lx + 9, yb + 1, lz, "minecraft:oak_fence[east=false,north=false,south=false,waterlogged=false,west=false]"); W.set(lx + 9, yb + 2, lz, CL.lantern(False))
+    sign(W, lx + 6, yb + 1, lz + 5, ["ELYTRA LANDING", NAME[god], "aim for the target", ""], rot=0)
+    isle.sites["elytra landing"] = (lx - 5, yb + 1, lz)
 
 
 def build_isle(god, out):
@@ -76,6 +166,7 @@ def build_isle(god, out):
                  ["LEADER COMPLEX", NAME[god], "1 office  2 storage", "3 suite"])
     mhx, mhz = 95, 95
     mh = isle.flatten(mhx - 8, mhz - 8, mhx + 8, mhz + 8, level=DECK, blend=10); isle.reserve(mhx - 10, mhz - 10, mhx + 10, mhz + 10)
+    padl = isle.flatten(92, 255, 215, 295, level=DECK, blend=10); isle.reserve(92, 255, 215, 295)
     isle.clamp_slopes()
     isle.commit_terrain()
     log("floating terrain: %d land columns" % int(isle.land.sum()))
@@ -121,7 +212,8 @@ def build_isle(god, out):
     isle.sites.pop("tower inside LEADER COMPLEX", None)
     x0c, z0c = cx_t - 11, cz_t - 11
     furnish_complex(isle, x0c, z0c, x0c + 21, z0c + 21, DECK + 2, 10, fl_n, god)
-    log("leader complex (office, storage, suite) top y=%d" % top)
+    log("leader complex (office, storage, suite, equipment) top y=%d" % top)
+    elytra_pads(isle, god)
     # ---- maintenance access: a hut on the isle, stairs down through the rock to a service chamber under the plaza side ----
     y = mh
     hut = (mhx - 5, mhz - 5, mhx + 5, mhz + 5)
@@ -193,6 +285,8 @@ def build_isle(god, out):
 
 def save(isle, out, god):
     os.makedirs(out, exist_ok=True)
+    from .hb_light import lightfix
+    lightfix(isle.W, log=lambda m: print("  [%s] %s" % (god, m), flush=True))
     path = os.path.join(out, "RIFTBREK_ISLE_%s.litematic" % god.upper())
     bits, total = isle.W.save(path, "ISLE OF " + god.upper(), "RIFTBREK Design", "floating Olympian isle %s (%s)" % (god, NAME[god]), region_name="Isle of " + god.title())
     json.dump(dict(sites=isle.sites, doors=isle.doors), open(path.replace(".litematic", ".sites.json"), "w"))

@@ -76,6 +76,7 @@ def build():
         z0 = 70 + row * 90
         isle.flatten(x0, z0, x0 + 22, z0 + 18, level=G, blend=8)
         cabin_plots.append((c, x0, z0))
+    isle.flatten(578, 336, 650, 460, level=G, blend=10); isle.flatten(680, 296, 725, 330, level=G, blend=8)
     isle.clamp_slopes(); isle.commit_terrain()
     log("terrain done")
     # ---- underground shell B5..B1 (5 levels of 10), top slab = the ground line --------------------------
@@ -126,6 +127,10 @@ def build():
     # ---- underground levels ----------------------------------------------------------------------------------
     b1_maze(isle, sites); b2_storage(isle, sites); b3_hades(isle, sites); b4_rail(isle, sites); b5_vaults(isle, sites)
     log("5 underground levels")
+    from . import hb_gaps as GP
+    GP.secret_study(W, fy(3)); GP.bookshelf_door(W, fy(3)); GP.lamp_circuit(W, fy(3))
+    GP.quest_board(W, fy(6), sites); GP.b2_core(W, by(2), sites); GP.b4_stub(W, by(4), CX, CX, sites)
+    log("gap closers: hidden door, lamp row, quest board, B2 chute + kit pad, B4 east stub")
     # ---- hub terrace at F9 and the bridge gates ---------------------------------------------------------------
     hub(isle, sites)
     cells, piers = HB.bridge_cells()
@@ -594,10 +599,17 @@ def camp(isle, cabin_plots, S):
     W.fill(CX - 22, GY + 23, gz - 1, CX + 21, GY + 26, gz + 5, "minecraft:smooth_quartz")
     sign(W, CX + 2, GY, gz + 8, ["CAMP HALF-BLOOD", "Greek temples - Mount Olympus", "", ""], rot=0)
     isle.reserve(0, 0, 0, 0)
+    from . import hb_gaps as GP
+    from .camp_temple import seated_statue as _ss
+    PALG = dict(PAL)
+    GP.temple_garden(isle, 590, 350, S, list(H.ORDER) + ["hestia", "hades"], PALG, _ss)
+    GP.pegasus_landing(W, G, S); GP.ctf_midline(W, G, CX)
 
 
 def save(isle, out):
     os.makedirs(out, exist_ok=True)
+    from .hb_light import lightfix
+    lightfix(isle.W, log=lambda m: print("  [district] %s" % m, flush=True))
     path = os.path.join(out, "RIFTBREK_HALF_BLOODS_DISTRICT.litematic")
     bits, total = isle.W.save(path, "HALF-BLOODS DISTRICT", "RIFTBREK Design", "Mount Olympus 15 floors + 5 underground + hub + camp", region_name="Half-Bloods district")
     json.dump(dict(sites=isle.sites, doors=isle.doors), open(path.replace(".litematic", ".sites.json"), "w"))

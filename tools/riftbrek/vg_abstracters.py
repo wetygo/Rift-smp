@@ -124,7 +124,6 @@ def register_arena(b, n, name, floor, x0, z0, x1, z1, ya):
 def f1(b, Y, k):
     """F1 main tournament arena + reception.  Arena region 1 (64 x 64) sits under an open atrium that F2's spectator stands overlook."""
     W = b.W
-    W.fill(35, Y - 1, 35, 284, Y - 1, 284, DT)
     # ---- main tournament arena (region 1): x128..191, z90..153
     ax0, az0, ax1, az1 = 128, 90, 191, 153
     checker_floor(W, ax0, az0, ax1, az1, Y - 1)
@@ -179,7 +178,7 @@ def f1(b, Y, k):
             W.set(x, cy, z, "minecraft:redstone_lamp[lit=false]")
         for x in range(103, 218):
             if (x - 103) % 14 == 0:
-                W.set(x, cy + 1, z, repeater("east"))
+                W.set(x, cy + 1, z, repeater("west"))
             else:
                 W.set(x, cy + 1, z, dust(e="side", w="side") if x < 217 else dust(w="side"))
         W.set(102, cy + 1, z, dust(e="side", n="side" if z > 266 else "none", s="side" if z < 278 else "none"))
@@ -243,7 +242,6 @@ def f1(b, Y, k):
 def f2(b, Y, k):
     """F2 spectator stands: tiered, glass-fronted stands around the atrium over the F1 main arena"""
     W = b.W
-    W.fill(35, Y - 1, 35, 284, Y - 1, 284, DT)
     # glass-front wall on the rim of the atrium hole (x120..199, z82..161) 4 high
     for y in range(Y, Y + 5):
         box(W, 120, y, 82, 199, y, 161, PG)
@@ -288,7 +286,6 @@ def f2(b, Y, k):
     room(b, "F2 stands west wing", 100, Y, 180, 110, 40, 6, door="south", sign_lines=["STANDS", "CONCOURSE"])
     floor_lights(b, 48, 38, 271, 258, Y, 8, 3)
     b.sites["F2 stands"] = (119, Y, 100)
-    b.sites["F2 stands rim"] = (121, Y, 120)
     b.sites["F2 stands north"] = (160, Y, 79)
     # open the hall between stairs and stands: stands row top at Y+2 (headroom ok to Y+11)
 
@@ -296,7 +293,6 @@ def f2(b, Y, k):
 def f3(b, Y, k):
     """F3 obstacle course: three parallel timed lanes: hurdles, platform hops at Y+4, wall climb on ladders, balance beam, drop gate"""
     W = b.W
-    W.fill(35, Y - 1, 35, 284, Y - 1, 284, DT)
     for lane, lx in enumerate((60, 118, 176)):
         # lane floor stripe
         W.fill(lx, Y - 1, 50, lx + 15, Y - 1, 240, BKC if lane % 2 == 0 else PUC)
@@ -371,7 +367,6 @@ def f3(b, Y, k):
 def f4(b, Y, k):
     """F4 general PvP arenas: arena A (region 2) and arena B (region 3), 32 x 32 each, plus duel pods"""
     W = b.W
-    W.fill(35, Y - 1, 35, 284, Y - 1, 284, DT)
     for (n, name, ax0, az0, tag) in ((2, "General arena A", 56, 100, "A"), (3, "General arena B", 232, 100, "B")):
         ax1, az1 = ax0 + 31, az0 + 31
         checker_floor(W, ax0, az0, ax1, az1, Y - 1, a=BKC, b_=PUC, tile=4, edge=WHC)
@@ -409,7 +404,6 @@ def f4(b, Y, k):
 def f5(b, Y, k):
     """F5 crystal PvP arena (region 4) 48 x 48. Obsidian pillars (no bedrock). End crystals are ENTITIES: pedestal tops are marked (end_rod + sign), datapack summons them."""
     W = b.W
-    W.fill(35, Y - 1, 35, 284, Y - 1, 284, DT)
     ax0, az0, ax1, az1 = 56, 150, 103, 197
     checker_floor(W, ax0, az0, ax1, az1, Y - 1, a=BKC, b_=PT, tile=6, edge=WHC)
     peds = []
@@ -450,7 +444,6 @@ def f5(b, Y, k):
 def f6(b, Y, k):
     """F6 mace PvP arena (region 5) 48 x 48: tall step-towers for smash attacks, landing pads, cover"""
     W = b.W
-    W.fill(35, Y - 1, 35, 284, Y - 1, 284, DT)
     ax0, az0, ax1, az1 = 216, 150, 263, 197
     checker_floor(W, ax0, az0, ax1, az1, Y - 1, a=BKC, b_=WHC, tile=6, edge=PUC)
     for (tx, tz) in ((ax0 + 6, az0 + 6), (ax1 - 10, az0 + 6), (ax0 + 6, az1 - 10), (ax1 - 10, az1 - 10), (ax0 + 20, az0 + 20)):
@@ -490,7 +483,6 @@ def f6(b, Y, k):
 def f7(b, Y, k):
     """F7 archery range: 12 lanes (4 wide) shooting north at real `target` blocks (bank = region 6, 48 x 16), three firing lines"""
     W = b.W
-    W.fill(35, Y - 1, 35, 284, Y - 1, 284, DT)
     lx0, lx1 = 112, 159
     rz0, rz1 = 44, 59                                           # target field (region 6)
     W.fill(lx0, Y - 1, rz0, lx1, Y - 1, 150, BKC)
@@ -538,7 +530,6 @@ def f7(b, Y, k):
 def f8(b, Y, k):
     """F8 armory: weapon racks (real chests with items), grindstones, anvils, smithing tables, repair bay"""
     W = b.W
-    W.fill(35, Y - 1, 35, 284, Y - 1, 284, DT)
     cats = [("SWORDS", [("minecraft:diamond_sword", 1), ("minecraft:netherite_sword", 1), ("minecraft:iron_sword", 1)]),
             ("AXES / MACES", [("minecraft:diamond_axe", 1), ("minecraft:netherite_axe", 1), ("minecraft:mace", 1)]),
             ("BOWS", [("minecraft:bow", 1), ("minecraft:crossbow", 1), ("minecraft:arrow", 64), ("minecraft:spectral_arrow", 64)]),
@@ -568,7 +559,6 @@ def f8(b, Y, k):
 def f9(b, Y, k):
     """F9 member barracks: 3 pair-blocks of 19 four-bed rooms, mess hall, gym, commons"""
     W = b.W
-    W.fill(35, Y - 1, 35, 284, Y - 1, 284, DT)
     cols = ["purple", "white", "black"]
     n = 0
     for pair, a in enumerate((44, 72, 100)):
@@ -610,7 +600,6 @@ def f9(b, Y, k):
 def f10(b, Y, k):
     """F10 commander's suite (+ hidden piston door to the war-room vault), briefing deck, roof stairs and airship dock approach"""
     W = b.W
-    W.fill(35, Y - 1, 35, 284, Y - 1, 284, DT)
     # ---- suite: x90..229, z170..250 interior; walls x89, x230, z169, z251
     sx0, sx1, sz0, sz1 = 90, 229, 170, 250
     W.fill(sx0 - 1, Y, sz0 - 1, sx1 + 1, Y + 8, sz0 - 1, BR); W.fill(sx0 - 1, Y, sz1 + 1, sx1 + 1, Y + 8, sz1 + 1, BR)
@@ -791,7 +780,6 @@ def roof(b):
 def b1(b, Y, k):
     """B1 automatic arena reset systems: control room with one button + command block station per arena, reset-all, status panels"""
     W = b.W
-    W.fill(35, Y - 1, 35, 284, Y - 1, 284, DT)
     cx0, cz0, cw, cd = 56, 100, 110, 40
     room(b, "B1 reset control room", cx0, Y, cz0, cw, cd, 8, door="south", sign_lines=["ARENA RESET", "CONTROL"])
     # stations along the north wall (z=cz0): command block with the button on its south face
@@ -833,7 +821,6 @@ def b1(b, Y, k):
 def b2(b, Y, k):
     """B2 kit distribution: four kit bays; button -> 9 droppers -> hopper line -> kit chest (real vanilla redstone, tested live)"""
     W = b.W
-    W.fill(35, Y - 1, 35, 284, Y - 1, 284, DT)
     kits = {
         "STANDARD": [("minecraft:diamond_sword", 1), ("minecraft:shield", 1), ("minecraft:bow", 1), ("minecraft:arrow", 64), ("minecraft:diamond_helmet", 1),
                      ("minecraft:diamond_chestplate", 1), ("minecraft:diamond_leggings", 1), ("minecraft:diamond_boots", 1), ("minecraft:golden_apple", 8)],
@@ -884,7 +871,6 @@ def b2(b, Y, k):
 def b3(b, Y, k):
     """B3 equipment storage: bulk racks (real chests), intake chute -> hopper conveyor -> bank chests -> overflow chest"""
     W = b.W
-    W.fill(35, Y - 1, 35, 284, Y - 1, 284, DT)
     room(b, "B3 storage hall", 60, Y, 60, 160, 90, 8, door="south", sign_lines=["EQUIPMENT", "STORAGE"])
     for r in range(5):
         z = 66 + r * 16
@@ -896,13 +882,13 @@ def b3(b, Y, k):
     # intake -> conveyor -> bank -> overflow : intake chest at x70, hopper line east along z=140 (y+1), bank hoppers feed chests below... simple cascade
     z = 150 - 4
     ix = 70
-    C.chest(W, ix, Y + 2, z, "east")                       # intake chest (put returned gear here)
-    W.set(ix, Y + 1, z, BKC); W.set(ix, Y, z, BKC)
-    for j in range(1, 13):
-        C.hopper(W, ix + j, Y + 2, z, "east")
-        W.set(ix + j, Y + 1, z, BKC); W.set(ix + j, Y, z, BKC)
-    C.chest(W, ix + 13, Y + 2, z, "west")                  # overflow / end chest
-    W.set(ix + 13, Y + 1, z, BKC); W.set(ix + 13, Y, z, BKC)
+    C.chest(W, ix, Y + 2, z, "east")                       # intake chest (put returned gear here) - sits on top of the first hopper
+    W.set(ix, Y, z, BKC)
+    for j in range(0, 13):
+        C.hopper(W, ix + j, Y + 1, z, "east")              # hopper line: the first one pulls from the chest above it
+        W.set(ix + j, Y, z, BKC)
+    C.chest(W, ix + 13, Y + 1, z, "west")                  # end chest (overflow: the line simply backs up when it is full, nothing is lost)
+    W.set(ix + 13, Y, z, BKC)
     W.fill(ix - 1, Y, z - 1, ix + 14, Y, z - 1, PUC) if False else None
     sign(W, ix, Y + 3, z + 1, ["RETURN CHUTE", "intake -> conveyor", "-> end chest"], rot=8) if False else sign(W, ix + 6, Y + 3, z + 1, ["RETURN CHUTE", "intake > hoppers", "> end chest"], wall="south")
     b.sites["B3 intake chest"] = (ix, Y, z + 2)
@@ -914,7 +900,6 @@ def b3(b, Y, k):
 def b4(b, Y, k):
     """B4 railway + ice-boat terminal on the shared transit level (stand y = 101)"""
     W = b.W
-    W.fill(35, Y - 1, 35, 284, Y - 1, 284, DT)
     cx = b.cx
     rx, ix_ = cx + 4 - 8, cx + 4                          # rail lane x = cx-4 = 156 ; ice lane x = cx+4 = 164
     rx = cx - 4
@@ -966,8 +951,8 @@ def b4(b, Y, k):
 def b5(b, Y, k):
     """B5 backup arenas: one sealed replica vault under each arena (same x/z columns, layers y 90..98), plus maintenance halls"""
     W = b.W
-    W.fill(35, Y - 1, 35, 284, Y - 1, 284, DT)
     NOTES["vaults"] = []
+    floor_lights(b, 48, 38, 271, 258, Y, 8, 3)                  # BEFORE the copy so the vault replicas are not overwritten
     for a in sorted(ARENAS, key=lambda a: a["n"]):
         x0, z0, x1, z1, ya = a["x0"], a["z0"], a["x1"], a["z1"], a["ya"]
         W.a[Y - 1:Y + 8, z0:z1 + 1, x0:x1 + 1] = W.a[ya - 1:ya + 8, z0:z1 + 1, x0:x1 + 1]
@@ -995,7 +980,6 @@ def b5(b, Y, k):
     for x in range(174, 254, 8):
         W.fill(x, Y, 220, x + 2, Y, 221, QB); W.set(x + 1, Y + 1, 220, "minecraft:lectern[facing=south,has_book=false,powered=false]")
     sign(W, 162, Y + 1, 205, ["BACKUP VAULTS", "are replicas of the", "arenas above them"], rot=8)
-    floor_lights(b, 48, 38, 271, 258, Y, 8, 3)
     b.sites["B5 hall"] = (160, Y, 210)
 
 

@@ -31,11 +31,17 @@ def hopper(W, x, y, z, facing="down", items=None):
         W.tile(x, y, z, {"id": "minecraft:hopper", "Items": [{"Slot": Byte(s), "id": nm, "count": c} for s, (nm, c) in items]})
 
 
+OPP = {"north": "south", "south": "north", "east": "west", "west": "east"}
+
+
 def comparator(W, x, y, z, facing, mode="compare"):
+    """facing = direction of the OUTPUT (vanilla's block state points at the input side, so it is flipped here)"""
+    facing = OPP[facing]
     W.set(x, y, z, f"minecraft:comparator[facing={facing},mode={mode},powered=false]")
 
 
 def repeater(W, x, y, z, facing, delay=1):
+    facing = OPP[facing]
     W.set(x, y, z, f"minecraft:repeater[delay={delay},facing={facing},locked=false,powered=false]")
 
 
@@ -185,3 +191,124 @@ def overflow_guard(W, info, z, y0=131):
     fill_solid(W, hx, y0, z + 2, hx, y0 + 2, z + 2); dust(W, hx, y0 + 3, z + 2)
     info["guard"] = dict(D3=(tx, y0 + 1, z + 1), Cr=(tx + 1, y0 + 1, z + 1), R2=(tx + 2, y0 + 1, z + 1))
     return info
+
+
+# ------------------------------------------------------------------------------------------------------------------------------ B3: smelter bank
+SMELT_UNITS = ["furnace"] * 6 + ["blast_furnace"] * 2
+
+
+def smelter_bank(W, x0, z, y0=111, kinds=SMELT_UNITS, fuel_each=32):
+    """bus row (hoppers facing east) at y0+4; per unit: Hin (pulls from the bus, y0+3) -> furnace (y0+2) -> Hout (y0+1) -> chest (y0); fuel barrel (y0+3) over a side hopper (y0+2) pushing into the furnace.
+    The Hin hopper wins items from the bus (an idle hopper under a bus hopper grabs an arriving item before the bus hopper's 8-tick cooldown ends); a full unit lets items travel on to the next unit.
+    The bus end feeds the SMELT OVERFLOW chest.  Only smeltable items may be fed (a furnace input slot accepts any item - an unsmeltable item would block that unit)."""
+    n = len(kinds)
+    info = dict(units=[], head=(x0, y0 + 4, z))
+    xs = [x0 + 2 + 3 * i for i in range(n)]
+    for x in range(x0, xs[-1] + 3):
+        hopper(W, x, y0 + 4, z, facing="east")
+    for i, k in enumerate(kinds):
+        x = xs[i]
+        hopper(W, x, y0 + 3, z, facing="down")
+        W.set(x, y0 + 2, z, f"minecraft:{k}[facing=north,lit=false]")
+        hopper(W, x, y0 + 1, z, facing="down")
+        chest_items(W, x, y0, z, facing="north")
+        hopper(W, x + 1, y0 + 2, z, facing="west")
+        barrel_(W, x + 1, y0 + 3, z, items=[(0, ("minecraft:coal", fuel_each))])
+        fill_solid(W, x + 1, y0 + 1, z, x + 1, y0, z, BRK)
+        fill_solid(W, x + 2, y0, z, x + 2, y0 + 3, z, BRK)                     # divider (also carries the bus up above)
+        C.sign(W, x, y0 + 1, z - 1, [k.replace("_", " ").upper(), "unit %d" % (i + 1), "out chest below", ""], wall="north", wood="crimson") if False else None
+        info["units"].append(dict(hin=(x, y0 + 3, z), furnace=(x, y0 + 2, z), hout=(x, y0 + 1, z), chest=(x, y0, z), fuel=(x + 1, y0 + 3, z), kind=k))
+    ex = xs[-1] + 3
+    hopper(W, ex, y0 + 4, z, facing="down")
+    hopper(W, ex, y0 + 3, z, facing="down")
+    chest_items(W, ex, y0 + 2, z, facing="north")
+    fill_solid(W, ex, y0, z, ex, y0 + 1, z, BRK)
+    info["overflow"] = (ex, y0 + 2, z)
+    info["bus_end"] = ex
+    info["intake_barrel"] = (x0, y0 + 5, z)
+    barrel_(W, x0, y0 + 5, z)                                                    # SMELT IN
+    fill_solid(W, x0, y0 + 3, z, x0, y0, z, BRK)
+    return info
+
+
+def crafter_cell(W, x, z, y0=111):
+    """one crafter: hopper (feed) above, recipe = stone bricks (2x2 of stone: slots 0,1,3,4 enabled), output chest east, lever = pulse.  Crafter slots 2,5,6,7,8 disabled."""
+    fill_solid(W, x - 1, y0, z - 1, x + 3, y0, z + 1, BRK)
+    W.set(x, y0 + 1, z, "minecraft:crafter[crafting=false,orientation=east_up,triggered=false]")
+    W.tile(x, y0 + 1, z, {"id": "minecraft:crafter", "disabled_slots": [2, 5, 6, 7, 8], "crafting_ticks_remaining": 0, "triggered": 0, "Items": []})
+    hopper(W, x, y0 + 2, z, facing="down")
+    barrel_(W, x, y0 + 3, z)                                                     # CRAFTER IN (stone)
+    chest_items(W, x + 1, y0 + 1, z, facing="west")                              # CRAFTER OUT
+    fill_solid(W, x, y0 + 1, z + 1, x, y0 + 1, z + 1, BRK)
+    lever(W, x, y0 + 2, z + 1, face="wall", facing="south") if False else None
+    W.set(x, y0 + 1, z - 1, "minecraft:lever[face=wall,facing=north,powered=false]") if False else None
+    # pulse lever on the south block at crafter level (adjacent: powers the crafter)
+    W.set(x - 1, y0 + 1, z, "minecraft:lever[face=floor,facing=east,powered=false]")
+    return dict(crafter=(x, y0 + 1, z), feed=(x, y0 + 3, z), out=(x + 1, y0 + 1, z), lever=(x - 1, y0 + 1, z))
+
+
+# ------------------------------------------------------------------------------------------------------------------------------ doors, lighting, kit pad
+def piston_door(W, dx, yb, wz, mat="minecraft:black_concrete", lever_side="south"):
+    """flush 2 x 2 door in the wall plane z = wz (wall 1 thick, mat = a pushable block - NOT obsidian).  Doorway cells dx, dx+1 (x) and yb, yb+1 (y).
+    Sticky pistons at dx-2 (facing east) and dx+3 (facing west), two high each; retracted they hold the door blocks in the pockets dx-1 / dx+2, extended (powered) the heads push them into the doorway.
+    Power: a lintel row (conductor blocks at yb+2) with a redstone-dust row on top (yb+3), powered by a redstone TORCH standing on the block at dx-3 (inverter);
+    a lever on the south face of that block switches the torch off (= door opens).  The lower pistons are powered by Java quasi-connectivity from the lintel block above the upper pistons."""
+    W.fill(dx - 4, yb, wz, dx + 5, yb + 4, wz, mat)
+    W.fill(dx, yb, wz, dx + 1, yb + 1, wz, 0)
+    for y in (yb, yb + 1):
+        W.set(dx - 2, y, wz, "minecraft:sticky_piston[extended=false,facing=east]")
+        W.set(dx + 3, y, wz, "minecraft:sticky_piston[extended=false,facing=west]")
+        W.set(dx - 1, y, wz, mat)
+        W.set(dx + 2, y, wz, mat)
+    W.fill(dx - 2, yb + 2, wz, dx + 3, yb + 2, wz, SOLID)
+    for x in range(dx - 2, dx + 4):
+        dust(W, x, yb + 3, wz)
+    W.set(dx - 3, yb + 2, wz, SOLID)
+    W.set(dx - 3, yb + 3, wz, "minecraft:redstone_torch[lit=true]")
+    lever(W, dx - 3, yb + 2, wz + 1, face="wall", facing="south")
+    return dict(lever=(dx - 3, yb + 2, wz + 1), pistons=[(dx - 2, yb, wz), (dx - 2, yb + 1, wz), (dx + 3, yb, wz), (dx + 3, yb + 1, wz)], doorway=[(dx, yb, wz), (dx + 1, yb + 1, wz)], torch=(dx - 3, yb + 3, wz))
+
+
+def lamp_wall(W, x0, y, zmid, length, front="south", mat=BRK):
+    """redstone-lamp light wall: 3-thick wall along x (z = zmid-1..zmid+1), lamps in the face row y, conductor blocks behind them (row y, plane zmid), dust row on top (y+1, plane zmid)
+    powered from the east end through a block with a lever on the face (front side).  Dust powers the block under it, the powered block powers the lamp in front of it."""
+    W.fill(x0, y - 2, zmid - 1, x0 + length + 2, y + 3, zmid + 1, mat)
+    fz = zmid + 1 if front == "south" else zmid - 1
+    for x in range(x0 + 1, x0 + length + 1):
+        lamp(W, x, y, fz, False)
+        W.set(x, y, zmid, SOLID)
+        dust(W, x, y + 1, zmid)
+    ex = x0 + length + 1
+    W.set(ex, y, zmid, SOLID)
+    dust(W, ex, y + 1, zmid)
+    lever(W, ex, y, fz, face="wall", facing=front)
+    return dict(lever=(ex, y, fz), lamps=[(x, y, fz) for x in range(x0 + 1, x0 + length + 1)], dust=[(x, y + 1, zmid) for x in range(x0 + 1, ex + 1)])
+
+
+KIT_ITEMS = [("minecraft:shield", 1), ("minecraft:iron_sword", 1), ("minecraft:iron_pickaxe", 1), ("minecraft:iron_axe", 1), ("minecraft:iron_shovel", 1),
+             ("minecraft:cooked_beef", 8), ("minecraft:torch", 16), ("minecraft:oak_boat", 1)]
+
+
+def kit_pad(W, x, y, z, items=KIT_ITEMS, stock=3):
+    """dispenser kit pad: 8 dispensers (one item type each, `stock` stacks of their item loaded) in a row at y+2 firing DOWN into hoppers (y+1) that flow east into the KIT TRAY chest.
+    One button pulse fires all 8 once = one kit.  Dust row on top of the dispensers (y+3), stone button on a pillar at the west end powers the dust."""
+    n = len(items)
+    for i, (it, c) in enumerate(items):
+        dx = x + 2 * i
+        W.set(dx, y + 2, z, "minecraft:dispenser[facing=down,triggered=false]")
+        W.tile(dx, y + 2, z, {"id": "minecraft:dispenser", "Items": [{"Slot": Byte(s), "id": it, "count": c if c > 1 else 1} for s in range(stock)]})
+        hopper(W, dx, y + 1, z, facing="east")
+        hopper(W, dx + 1, y + 1, z, facing="east")
+        W.set(dx + 1, y + 2, z, SOLID)
+    for dx in range(x, x + 2 * n):
+        dust(W, dx, y + 3, z)
+    ex = x + 2 * n
+    hopper(W, ex, y + 1, z, facing="east")
+    chest_items(W, ex + 1, y + 1, z, facing="south")
+    fill_solid(W, x, y, z, ex + 1, y, z, BRK)
+    # button: pillar block west of the dust row, button on the south face, pillar top touches the dust row end
+    W.set(x - 1, y + 3, z, SOLID)
+    W.fill(x - 1, y + 1, z, x - 1, y + 2, z, SOLID)
+    W.set(x - 1, y + 3, z, "minecraft:stone_button[face=wall,facing=south,powered=false]") if False else None
+    W.set(x - 1, y + 3, z + 1, "minecraft:stone_button[face=wall,facing=south,powered=false]")
+    return dict(button=(x - 1, y + 3, z + 1), dispensers=[(x + 2 * i, y + 2, z) for i in range(n)], tray=(ex + 1, y + 1, z), dust_start=(x, y + 3, z))

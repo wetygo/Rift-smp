@@ -74,7 +74,7 @@ def far_cells(cells, L, rad=8.0):
 
 BAD_FLOOR = ("stairs", "slab", "wall", "fence", "pane", "bars", "trapdoor", "chest", "barrel", "bed", "table", "lantern", "leaves", "glass", "door", "carpet", "sign", "banner", "rail",
              "hopper", "dispenser", "dropper", "lectern", "campfire", "furnace", "smoker", "anvil", "grindstone", "water", "lava", "farmland", "ice", "snow", "piston", "command", "lever",
-             "button", "plate", "repeater", "comparator", "observer", "target", "cauldron", "head", "frame", "flower", "pot", "ender", "enchanting", "composter", "sapling", "grass", "path", "vine")
+             "button", "plate", "repeater", "comparator", "observer", "target", "cauldron", "head", "frame", "flower", "pot", "ender", "enchanting", "composter", "sapling", "vine")
 
 
 def lightfix(W, rad=8.0, log=print):
@@ -107,7 +107,7 @@ def lightfix(W, rad=8.0, log=print):
             if not remaining[i]:
                 continue
             c = far_t[i]
-            dd, j = ct.query(c, k=1, distance_upper_bound=3.2)
+            dd, j = ct.query(c, k=1, distance_upper_bound=6.0)
             if not np.isfinite(dd):
                 continue                                   # no plain floor near: left for the report
             lamp = cand[j]

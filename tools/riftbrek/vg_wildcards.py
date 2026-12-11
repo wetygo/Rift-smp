@@ -10,7 +10,7 @@ import numpy as np
 from . import vg_common as V
 from .vg_common import Building, room, bed, chest, barrel, lectern, sign, door_block, stairs, LAMP, WHITE, PURPLE, BLACK, PANE
 from . import build_common as C
-from .nbt import Byte
+from .nbt import Byte, IntArray
 
 KEY = "wildcards"
 M = lambda n: "minecraft:" + n
@@ -309,7 +309,7 @@ def sub_rooms(b, Y, specs, h=8):
 def F3(b, Y, k):
     """construction materials warehouse: racked aisles of barrels, receiving dock, crane beam, labelled bays"""
     W = b.W
-    for z in range(56, 250, 24):
+    for z in range(56, 230, 24):
         for x in range(60, 262, 22):
             for dz in (0, 3):
                 W.fill(x, Y, z + dz, x + 15, Y, z + dz, PBB)               # rack base
@@ -321,7 +321,7 @@ def F3(b, Y, k):
                 W.fill(x, Y + 1, z + dz, x, Y + 8, z + dz, PBB); W.fill(x + 15, Y + 1, z + dz, x + 15, Y + 8, z + dz, PBB)
             W.fill(x, Y + 9, z - 1, x + 15, Y + 9, z + 4, AIR)
             C.sign(W, x + 7, Y + 3, z - 1 if False else z + 2, ["BAY %d-%d" % (z // 24, x // 22), "stone  wood  glass", "metal  redstone", ""], wall="south") if False else None
-    for z in range(56, 250, 24):
+    for z in range(56, 230, 24):
         C.sign(W, 52, Y + 2, z + 1, ["AISLE %d" % (z // 24), "construction", "materials", ""], rot=4)
     W.fill(35, Y + 10, 120, 284, Y + 10, 120, BC)
     b.sites["warehouse aisle"] = (58, Y, 62 + 1)
@@ -360,11 +360,14 @@ def F5(b, Y, k):
         for zz in (z0 + 1, z1 - 1):
             W.set(x, Y + 8, zz, M("sea_lantern"))
     # observation gallery south of the bay
-    rm(b, 90, Y, 114, 130, 14, "flying-machine gallery", door="south", h=7, kind="none")
+    rm(b, 90, Y, 113, 130, 14, "flying-machine gallery", door="south", h=7, kind="none")
     for x in range(95, 215, 6):
         W.set(x, Y, 120, stairs("quartz", "north")); W.set(x, Y, 124, stairs("quartz", "north"))
+    for x in range(92, 215, 12):
+        W.fill(x, Y + 2, 112, x + 7, Y + 6, 112, GLASS)
+    W.fill(100, Y, 111, 102, Y + 2, 112, AIR)
     # control room + gate into the bay (west end)
-    rm(b, 52, Y, 114, 24, 14, "flying-machine control room", door="south", h=7, kind="office")
+    rm(b, 52, Y, 113, 24, 14, "flying-machine control room", door="south", h=7, kind="office")
     W.fill(x0 - 2, Y, z0 + 4, x0 + 2, Y + 2, z0 + 6, AIR)                  # door through the end stop (obsidian) for the engineers
     # sample machine: LABELLED MODEL (not tested) - 2 sticky pistons, 2 slime, 2 observers = 6 blocks, far below the push limit of 12
     sx, sz = 120, 105
@@ -487,7 +490,7 @@ def F10(b, Y, k):
             W.fill(sx + i, Y + i + 1, sz + dz, sx + i, Y + i + 3, sz + dz, AIR)
     roofy = Y + 12                                                           # roof slab of F10
     for dz in (0, 1):
-        W.fill(sx + 10, roofy, sz + dz, sx + 15, roofy, sz + dz, AIR)
+        W.fill(sx + 10, roofy, sz + dz, sx + 12, roofy, sz + dz, AIR)
     W.fill(sx + 13, roofy + 1, sz, sx + 15, roofy + 3, sz + 1, AIR)
     b.sites["roof stair foot"] = (sx - 1, Y, sz)
     b.sites["F10"] = (160, Y, 264)
@@ -508,3 +511,511 @@ def F10(b, Y, k):
 
 
 # stand-ins: F2 / B1..B5 are defined in the chunks below
+
+
+# ------------------------------------------------------------------------------------------------ F2 industrial farms (24 bays)
+FARM = {}      # coordinates for the live tests / doc
+
+CROPS = {"wheat": ("wheat[age=0]", "wheat_seeds"), "carrots": ("carrots[age=0]", "carrot"), "potatoes": ("potatoes[age=0]", "potato"), "beetroot": ("beetroots[age=0]", "beetroot_seeds")}
+
+
+def lamp_post(W, x, y, z):
+    W.set(x, y, z, M("lantern[hanging=false]"))
+
+
+def bay_crop(b, x0, z0, Y, door, crop, key):
+    """water-flush crop farm: 6 rows of farmland (hydrated by covered troughs), crops uprooted by a dispenser-placed water stream and carried into pickup hoppers -> collector hoppers -> chest"""
+    W = b.W
+    W.fill(x0, Y, z0, x0 + 49, Y, z0 + 27, PBB)                            # raised platform, stand Y+1
+    zs = z0 + 2 if door == "south" else z0 + 12
+    xa = x0 + 8
+    zr_list = []
+    for zw in range(zs, zs + 13, 4):                                         # walls
+        W.fill(xa - 1, Y, zw, xa + 7, Y + 1, zw, PBB)
+        for xx in range(xa, xa + 7, 3):
+            lamp_post(W, xx, Y + 2, zw)
+    for zt in (zs + 2, zs + 6, zs + 10):                                     # covered troughs
+        W.fill(xa - 1, Y, zt, xa - 1, Y + 1, zt, PBB)
+        for xx in range(xa, xa + 6):
+            W.set(xx, Y, zt, "minecraft:water[level=0]"); W.set(xx, Y + 1, zt, PBB)
+        W.fill(xa + 6, Y, zt, xa + 6, Y + 1, zt, PBB)
+        for zr in (zt - 1, zt + 1):
+            zr_list.append(zr)
+    crop_state, _ = CROPS[crop]
+    for zr in zr_list:
+        for xx in range(xa, xa + 6):
+            W.set(xx, Y, zr, "minecraft:farmland[moisture=7]")
+            if xx > xa:
+                W.set(xx, Y + 1, zr, "minecraft:" + crop_state)
+        cont(W, xa - 1, Y + 1, zr, "dispenser", {0: ("minecraft:water_bucket", 1)}, facing="east")
+        W.set(xa - 1, Y, zr, PBB)
+        hopper_tile(W, xa + 6, Y, zr, "east")
+        W.set(xa - 2, Y + 1, zr, "minecraft:lever[face=wall,facing=west,powered=false]") if False else None
+    for zz in range(zs + 1, zs + 12):
+        W.set(xa + 7, Y + 1, zz, PBB)
+        hopper_tile(W, xa + 7, Y, zz, "south")
+    W.set(xa + 7, Y, zs + 12, M("chest[facing=north,type=single,waterlogged=false]"))
+    W.set(xa + 7, Y + 1, zs + 12, PBB)
+    # one lever per dispenser (outside the wall, pillar west of the dispenser)
+    for zr in zr_list:
+        W.set(xa - 2, Y, zr, PBB); W.set(xa - 2, Y + 1, zr, "minecraft:lever[face=floor,facing=east,powered=false]")
+        # lever on floor-face sits on block (xa-2,Y); dispenser is at xa-1 -> weak power reaches the dispenser by adjacency
+    C.sign(W, x0 + 2, Y + 1, z0 + (24 if door == "south" else 3), [crop.upper(), "water-flush farm", "6 rows, hoppers->chest", "lever = flush"], rot=0)
+    FARM[key] = dict(x0=x0, z0=z0, Y=Y, xa=xa, rows=zr_list, chest=(xa + 7, Y, zs + 12), dispenser=[(xa - 1, Y + 1, zr) for zr in zr_list], lever=[(xa - 2, Y + 1, zr) for zr in zr_list],
+                     crop_cells=[(xx, Y + 1, zr_list[0]) for xx in range(xa + 1, xa + 6)], pickup=(xa + 6, Y, zr_list[0]), farmland=(xa + 3, Y, zr_list[0]))
+
+
+def bay_stem(b, x0, z0, Y, door, crop, key):
+    W = b.W
+    W.fill(x0, Y, z0, x0 + 49, Y, z0 + 27, PBB)
+    zs = z0 + 3 if door == "south" else z0 + 14
+    stem = {"pumpkin": "pumpkin_stem[age=7]", "melon": "melon_stem[age=7]"}[crop]
+    cells = set(); pw = {}
+    for u in range(7):
+        p = x0 + 5 + 6 * u
+        for zr, tz in ((zs, zs + 1), (zs + 2, zs + 1)):
+            W.fill(p - 1, Y, zs - 1, p + 2, Y + 1, zs - 1, PBB); W.fill(p - 1, Y, zs + 3, p + 2, Y + 1, zs + 3, PBB)
+            W.set(p - 1, Y, zr, PBB); W.set(p - 1, Y + 1, zr, PBB); W.set(p + 2, Y, zr, PBB); W.set(p + 2, Y + 1, zr, PBB)
+            W.set(p, Y, zr, "minecraft:farmland[moisture=7]"); W.set(p + 1, Y, zr, "minecraft:farmland[moisture=7]")
+            W.set(p, Y + 1, zr, "minecraft:" + stem)
+            W.set(p, Y + 2, zr, "minecraft:observer[facing=down,powered=false]")
+            W.set(p + 1, Y + 2, zr, "minecraft:piston[extended=false,facing=down]")
+            cells |= {(p, Y + 3, zr), (p + 1, Y + 3, zr)}
+        W.fill(p - 1, Y, zs + 1, p + 2, Y, zs + 1, PBB)
+        W.set(p, Y, zs + 1, M("water")); W.set(p + 1, Y, zs + 1, M("water"))
+        W.fill(p - 1, Y + 1, zs + 1, p + 2, Y + 1, zs + 1, PBB)
+        W.set(p + 1, Y + 4, zs, M("sea_lantern")) if False else None
+        lamp_post(W, p - 1, Y + 2, zs - 1)
+    wire(W, cells, {})
+    C.sign(W, x0 + 2, Y + 1, z0 + (24 if door == "south" else 3), [crop.upper() + "S", "observer + piston", "harvester (breaks fruit)", "collect by hand"], rot=0)
+    FARM[key] = dict(x0=x0, z0=z0, Y=Y, stem=(x0 + 5, Y + 1, zs), fruit=(x0 + 6, Y + 1, zs), piston=(x0 + 6, Y + 2, zs), observer=(x0 + 5, Y + 2, zs))
+
+
+def bay_cane(b, x0, z0, Y, door, plant, key):
+    W = b.W
+    W.fill(x0, Y, z0, x0 + 49, Y, z0 + 27, PBB)
+    zs = z0 + 4 if door == "south" else z0 + 14
+    soil = "sand" if plant in ("sugar_cane", "cactus") else "podzol"
+    for u in range(6):
+        p = x0 + 6 + 7 * u
+        z = zs
+        W.fill(p - 1, Y, z - 1, p + 3, Y + 1, z + 3, PBB)
+        W.set(p, Y, z, M(soil))
+        W.set(p + 1, Y, z + 1, M("water")) if False else None
+        W.set(p, Y, z + 1, M("water"))
+        W.set(p, Y + 1, z + 1, PBB)
+        state = {"sugar_cane": "sugar_cane[age=0]", "bamboo": "bamboo[age=0,leaves=none,stage=0]", "cactus": "cactus[age=0]"}[plant]
+        W.set(p, Y + 1, z, "minecraft:" + state)
+        if plant == "cactus":
+            for (cx_, cz_) in ((p - 1, z), (p + 1, z), (p, z - 1), (p, z + 1)):
+                W.set(cx_, Y + 1, cz_, AIR)
+            continue
+        W.fill(p + 1, Y + 1, z, p + 1, Y + 2, z, PBB) if False else None
+        W.set(p + 1, Y + 1, z, PBB)
+        W.set(p + 1, Y + 2, z, "minecraft:piston[extended=false,facing=west]")
+        W.set(p + 1, Y + 3, z, "minecraft:observer[facing=west,powered=false]")
+        W.set(p + 2, Y + 3, z, PBB)
+        W.set(p + 2, Y + 1, z, PBB)
+        wire(W, {(p + 2, Y + 2, z)}, {})
+        lamp_post(W, p - 1, Y + 2, z - 1)
+    p = x0 + 6
+    C.sign(W, x0 + 2, Y + 1, z0 + (24 if door == "south" else 3), [plant.upper().replace("_", " "), "planter row (6)", "observer harvest" if plant != "cactus" else "manual harvest", "collect by hand"], rot=0)
+    FARM[key] = dict(x0=x0, z0=z0, Y=Y, soil=(p, Y, zs), plant=(p, Y + 1, zs), piston=(p + 1, Y + 2, zs), observer=(p + 1, Y + 3, zs), dust=(p + 2, Y + 2, zs), block=(p + 2, Y + 3, zs))
+    W.set(p + 2, Y + 3, zs, PBB)
+
+
+def bay_gen(b, x0, z0, Y, door, kind, key):
+    W = b.W
+    zs = z0 + 8
+    gx = x0 + 10
+    W.fill(gx - 3, Y, zs - 2, gx + 6, Y + 8, zs + 3, AIR)
+    base = Y + 3 if kind != "cobblestone" else Y + 2
+    # basin: water | gap | lava on a plinth, all rimmed
+    for dz in (-1, 0, 1):
+        W.fill(gx - 2, Y, zs + dz, gx + 2, base - 1, zs + dz, PBB)
+    for dz in (-1, 1):
+        W.fill(gx - 2, base, zs + dz, gx + 2, base + 1, zs + dz, PBB)
+    W.set(gx - 2, base, zs, PBB) if False else None
+    if kind == "basalt":
+        W.fill(gx - 3, base, zs, gx + 3, base + 1, zs, PBB)
+        W.set(gx - 2, base, zs, M("lava[level=0]")); W.set(gx - 2, base + 1, zs, M("tinted_glass"))
+        W.set(gx - 1, base - 1, zs, M("soul_soil")); W.set(gx - 1, base, zs, M("basalt[axis=y]")); W.set(gx - 1, base + 1, zs, AIR)
+        W.set(gx, base, zs, M("blue_ice")); W.set(gx, base + 1, zs, PBB)
+        W.set(gx - 3, base, zs, PBB)
+        FARM[key] = dict(gap=(gx - 1, base, zs), lava=(gx - 2, base, zs), ice=(gx, base, zs))
+        note = ["BASALT", "lava + soul soil", "+ blue ice", "mine by hand"]
+    else:
+        W.set(gx - 2, base, zs, M("water[level=0]")); W.set(gx - 2, base + 1, zs, PBB)
+        W.set(gx - 1, base, zs, M("cobblestone")); W.set(gx - 1, base + 1, zs, AIR)
+        W.set(gx, base, zs, M("lava[level=0]")); W.set(gx, base + 1, zs, M("tinted_glass"))
+        W.set(gx + 1, base, zs, PBB); W.set(gx + 1, base + 1, zs, PBB); W.set(gx - 3, base, zs, PBB); W.set(gx - 3, base + 1, zs, PBB)
+        # water at gx-2 and lava at gx: gap (gx-1) between them -> cobblestone forms in the gap
+        hopper_tile(W, gx - 1, base - 1, zs, "down")
+        FARM[key] = dict(gap=(gx - 1, base, zs), lava=(gx, base, zs), water=(gx - 2, base, zs), hopper=(gx - 1, base - 1, zs))
+        if kind == "cobblestone":
+            W.set(gx - 1, base - 2, zs, M("chest[facing=south,type=single,waterlogged=false]"))
+            FARM[key]["chest"] = (gx - 1, base - 2, zs)
+        else:
+            W.set(gx - 1, base - 2, zs, M("furnace[facing=south,lit=false]"))
+            hopper_tile(W, gx - 1, base - 3, zs, "east")
+            W.set(gx, base - 3, zs, M("chest[facing=south,type=single,waterlogged=false]"))
+            hopper_tile(W, gx - 1, base - 2, zs + 1, "north") if False else None
+            hopper_tile(W, gx - 2, base - 2, zs, "east")
+            cont(W, gx - 2, base - 1, zs, "chest", {0: ("minecraft:coal", 64)}, facing="south")
+            FARM[key]["furnace"] = (gx - 1, base - 2, zs); FARM[key]["out_chest"] = (gx, base - 3, zs)
+        note = [kind.upper(), "water | gap | lava", "mine gap by hand", "hopper collects"]
+    C.sign(W, x0 + 2, Y, z0 + (24 if door == "south" else 3), note, rot=0)
+
+
+def bay_tree(b, x0, z0, Y, door, key):
+    W = b.W
+    for i in range(5):
+        for j in range(2):
+            x, z = x0 + 6 + 8 * i, z0 + 6 + 12 * j
+            W.fill(x - 2, Y, z - 2, x + 2, Y, z + 2, M("dirt"))
+            W.set(x, Y + 1, z, M("oak_sapling[stage=0]"))
+            lamp_post(W, x + 2, Y + 1, z + 2)
+    C.sign(W, x0 + 2, Y, z0 + (24 if door == "south" else 3), ["WOOD", "10 oak plots, 12 high", "bay (small trees)", "chop by hand"], rot=0)
+
+
+def bay_pen(b, x0, z0, Y, door, animal, key):
+    W = b.W
+    W.fill(x0 + 4, Y - 1, z0 + 3, x0 + 24, Y - 1, z0 + 20, M("grass_block[snowy=false]"))
+    for x in range(x0 + 4, x0 + 25):
+        for z in (z0 + 3, z0 + 20):
+            W.set(x, Y, z, M("oak_fence"))
+    for z in range(z0 + 3, z0 + 21):
+        for x in (x0 + 4, x0 + 24):
+            W.set(x, Y, z, M("oak_fence"))
+    W.fill(x0 + 8, Y, z0 + 8, x0 + 11, Y, z0 + 9, M("hay_block[axis=x]"))
+    lamp_post(W, x0 + 6, Y, z0 + 5)
+    hopper_tile(W, x0 + 14, Y - 0, z0 + 12, "south") if False else None
+    C.sign(W, x0 + 2, Y, z0 + (24 if door == "south" else 3), [animal.upper(), "fenced pen on grass", "MOBS: spawn eggs", "not placed here"], rot=0)
+
+
+def bay_remote(b, x0, z0, Y, door, name, why, where, key):
+    W = b.W
+    W.fill(x0 + 6, Y, z0 + 6, x0 + 14, Y, z0 + 12, BC)
+    W.fill(x0 + 6, Y + 1, z0 + 6, x0 + 14, Y + 1, z0 + 6, PBB)
+    cont(W, x0 + 10, Y + 1, z0 + 9, "chest", facing="south")
+    hopper_tile(W, x0 + 10, Y, z0 + 9, "down") if False else None
+    C.sign(W, x0 + 8, Y + 1, z0 + 8, [name.upper(), "REMOTE SITE", "not built here", "not functional here"], rot=0)
+    C.sign(W, x0 + 2, Y, z0 + (24 if door == "south" else 3), [name.upper(), why[:15], where[:15], "delivery chest"], rot=0)
+    FARM[key] = dict(remote=True, why=why, where=where)
+
+
+def bay_misc(b, x0, z0, Y, door, kind, key):
+    W = b.W
+    zs = z0 + 8
+    if kind == "moss":
+        W.fill(x0 + 5, Y, zs, x0 + 24, Y, zs + 10, M("moss_block"))
+        for x in range(x0 + 6, x0 + 24, 4):
+            W.set(x, Y + 1, zs + 2, M("azalea[waterlogged=false]")) if False else W.set(x, Y + 1, zs + 2, M("moss_carpet"))
+        cont(W, x0 + 26, Y, zs + 4, "dispenser", {0: ("minecraft:bone_meal", 64)}, facing="west")
+        W.set(x0 + 26, Y + 1, zs + 4, "minecraft:stone_button[face=floor,facing=east,powered=false]")
+        W.set(x0 + 25, Y, zs + 4, M("moss_block"))
+        note = ["MOSS", "moss bed + bone-meal", "dispenser (manual)", "not tested"]
+    elif kind == "honey":
+        for i in range(4):
+            W.set(x0 + 8 + 4 * i, Y, zs, M("campfire[facing=south,lit=false,signal_fire=false,waterlogged=false]"))
+            W.set(x0 + 8 + 4 * i, Y + 1, zs, M("bee_nest[facing=south,honey_level=0]"))
+        cont(W, x0 + 30, Y, zs, "dispenser", {0: ("minecraft:glass_bottle", 16)}, facing="west")
+        note = ["HONEY", "hives on campfires", "BEES NOT PLACED", "entities: describe"]
+    elif kind == "kelp":
+        W.fill(x0 + 5, Y, zs, x0 + 16, Y + 6, zs + 8, GLASS)
+        W.fill(x0 + 6, Y, zs + 1, x0 + 15, Y + 6, zs + 7, M("water"))
+        W.fill(x0 + 6, Y, zs + 1, x0 + 15, Y, zs + 7, M("sand"))
+        W.fill(x0 + 6, Y + 1, zs + 1, x0 + 15, Y + 6, zs + 7, M("water"))
+        W.fill(x0 + 5, Y + 7, zs, x0 + 16, Y + 7, zs + 8, GLASS)
+        for x in range(x0 + 7, x0 + 15, 2):
+            W.set(x, Y + 1, zs + 3, M("kelp[age=0]"))
+        note = ["KELP", "sealed glass tank", "growth only: manual", "harvest by hand"]
+    elif kind == "paper":
+        W.fill(x0 + 6, Y, zs, x0 + 14, Y, zs + 6, PBB)
+        hopper_tile(W, x0 + 10, Y + 2, zs + 3, "down", None)
+        W.set(x0 + 10, Y + 3, zs + 3, M("chest[facing=south,type=single,waterlogged=false]"))
+        W.set(x0 + 10, Y + 1, zs + 3, "minecraft:crafter[crafting=false,orientation=up_north,triggered=false]")
+        W.tile(x0 + 10, Y + 1, zs + 3, {"id": M("crafter"), "disabled_slots": IntArray([3, 4, 5, 6, 7, 8])})
+        note = ["PAPER", "crafter: 3 cane->paper", "see B3 for tested", "module"]
+    C.sign(W, x0 + 2, Y, z0 + (24 if door == "south" else 3), note, rot=0)
+    FARM[key] = dict(kind=kind)
+
+
+FARM_MAP = [
+    ("wheat", "crop"), ("carrots", "crop"), ("potatoes", "crop"), ("beetroot", "crop"),
+    ("pumpkins", "stem"), ("melons", "stem"), ("sugar cane", "cane"), ("bamboo", "cane"),
+    ("cobblestone", "gen"), ("stone", "gen"), ("basalt", "gen"), ("wood", "tree"),
+    ("moss", "misc"), ("iron", "remote"), ("gold", "remote"), ("wool", "pen"),
+    ("leather", "pen"), ("experience", "remote"), ("paper", "misc"), ("gunpowder", "remote"),
+    ("honey", "misc"), ("slime", "remote"), ("kelp", "misc"), ("cactus", "cane"),
+]
+REMOTE = {"iron": ("iron golem: spawn rules", "village/Overworld"), "gold": ("zombified piglins: Nether", "Nether gold biome"), "experience": ("hostile mob grinder: dark+mob cap", "dark tower remote"),
+          "gunpowder": ("creepers spawn in dark", "dark remote site"), "slime": ("slime chunks / swamp", "swamp or slime chunk")}
+
+
+def F2(b, Y, k):
+    W = b.W
+    ZR = (44, 79, 111, 146, 178, 213)
+    XC = (50, 105, 160, 215)
+    for r, z0 in enumerate(ZR):
+        for c, x0 in enumerate(XC):
+            name, typ = FARM_MAP[r * 4 + c]
+            door = "south" if r % 2 == 0 else "north"
+            key = name.replace(" ", "_")
+            room(W, x0, Y, z0, 50, 28, 12, wall_m=WC, door=door, door_w=5)
+            for lx in range(x0 + 4, x0 + 48, 8):
+                for lz in range(z0 + 4, z0 + 26, 8):
+                    W.set(lx, Y + 11, lz, M("sea_lantern"))
+            xc = x0 + 25
+            dz_ = z0 + 28 if door == "south" else z0 - 1
+            W.fill(xc - 2, Y + 3, dz_, xc + 2, Y + 3, dz_, AIR)
+            if door == "south":
+                C.sign(W, xc, Y + 4, z0 + 29, ["FARM: " + name.upper(), typ, "", ""], wall="south")
+                b.sites["farm " + name] = (xc, Y, z0 + 27)
+            else:
+                C.sign(W, xc, Y + 4, z0 - 2, ["FARM: " + name.upper(), typ, "", ""], wall="north")
+                b.sites["farm " + name] = (xc, Y, z0)
+            if typ == "crop":
+                bay_crop(b, x0, z0, Y, door, key if key in CROPS else key, key)
+            elif typ == "stem":
+                bay_stem(b, x0, z0, Y, door, "pumpkin" if name == "pumpkins" else "melon", key)
+            elif typ == "cane":
+                bay_cane(b, x0, z0, Y, door, {"sugar cane": "sugar_cane", "bamboo": "bamboo", "cactus": "cactus"}[name], key)
+            elif typ == "gen":
+                bay_gen(b, x0, z0, Y, door, name, key)
+            elif typ == "tree":
+                bay_tree(b, x0, z0, Y, door, key)
+            elif typ == "pen":
+                bay_pen(b, x0, z0, Y, door, "sheep (wool)" if name == "wool" else "cows (leather)", key)
+            elif typ == "remote":
+                bay_remote(b, x0, z0, Y, door, name, *REMOTE[name], key)
+            else:
+                bay_misc(b, x0, z0, Y, door, key if key in ("moss", "honey", "kelp", "paper") else name, key)
+    # west aisle and corridor ends are open; floor sign
+    b.sites["F2"] = (160, Y, 264)
+
+
+# ------------------------------------------------------------------------------------------------ B1 machine controls
+CT = {}
+
+
+def B1(b, Y, k):
+    """master shutdown + per-machine isolation switches (torch logic): RUN_k = NOT( NOT master OR NOT iso_k ).  lever ON = run.  Status lamps: RUN lamp per machine, SHUTDOWN lamp at the bus end"""
+    W = b.W
+    room(W, 52, Y, 52, 110, 24, 8, wall_m=WC, door="south", door_w=5)
+    doorway_sign(b, 52, Y, 52, 110, 24, "south", ["B1 MACHINE CONTROLS", "master + isolation", "", ""])
+    b.sites["B1 control hall"] = (107, Y, 75)
+    z0 = 58
+    names = ["sorter", "furnace bank", "crafter", "rail depot", "farm pumps", "lighting", "hangar cranes", "backup bus"]
+    xs = 56
+    W.set(xs, Y, z0 + 1, PBB)                                                       # KM
+    W.set(xs, Y, z0 + 2, "minecraft:lever[face=wall,facing=south,powered=true]")    # master lever (on)
+    W.set(xs, Y, z0, "minecraft:redstone_wall_torch[facing=north,lit=false]")
+    xk = [64 + 6 * i for i in range(8)]
+    bus = set(); reps = {69, 81, 93, 105}
+    for x in range(xs + 1, xk[-1] + 2):
+        if x in reps:
+            W.set(x, Y, z0, "minecraft:repeater[delay=1,facing=west,locked=false,powered=false]")
+        else:
+            bus.add((x, Y, z0))
+    W.set(xk[-1] + 2, Y, z0, "minecraft:redstone_lamp[lit=false]")
+    wire(W, bus, {}, extra={(xs + 1, Y, z0): ("west",)})
+    CT.update(master=(xs, Y, z0 + 2), master_torch=(xs, Y, z0), bus_end_lamp=(xk[-1] + 2, Y, z0), iso=[], lamps=[], blocks=[], run_torch=[])
+    for i, x in enumerate(xk):
+        W.set(x, Y, z0 + 1, "minecraft:repeater[delay=1,facing=north,locked=false,powered=false]")
+        W.set(x, Y, z0 + 2, PBB)                                                    # B_k
+        W.set(x + 3, Y, z0 + 2, PBB)                                                # KI
+        W.set(x + 3, Y, z0 + 3, "minecraft:lever[face=wall,facing=south,powered=true]")
+        W.set(x + 2, Y, z0 + 2, "minecraft:redstone_wall_torch[facing=west,lit=false]")
+        wire(W, {(x + 1, Y, z0 + 2)}, {}, extra={(x + 1, Y, z0 + 2): ("east",)})
+        W.set(x, Y, z0 + 3, "minecraft:redstone_wall_torch[facing=south,lit=true]")
+        run = {(x, Y, z0 + 4), (x, Y, z0 + 5), (x, Y, z0 + 6)}
+        wire(W, run, {(x, Y, z0 + 4): 15, (x, Y, z0 + 5): 14, (x, Y, z0 + 6): 13}, extra={(x, Y, z0 + 4): ("north",)})
+        W.set(x, Y, z0 + 7, "minecraft:redstone_lamp[lit=true]")
+        C.sign(W, x, Y + 1, z0 + 9, [names[i].upper(), "lever ON = run", "lamp = RUN", ""], rot=0)
+        CT["iso"].append((x + 3, Y, z0 + 3)); CT["lamps"].append((x, Y, z0 + 7)); CT["blocks"].append((x, Y, z0 + 2)); CT["run_torch"].append((x, Y, z0 + 3))
+    C.sign(W, xs, Y + 1, z0 + 4, ["MASTER SHUTDOWN", "lever OFF = stop all", "SD lamp at bus end", ""], rot=4)
+    b.sites["B1 master lever"] = (xs, Y, z0 + 3)
+    # relay and service rooms
+    rm(b, 52, Y, 90, 40, 20, "relay and wiring room", door="south", h=7, kind="workshop")
+    rm(b, 100, Y, 90, 40, 20, "controls library", door="south", h=7, kind="office")
+    b.sites["B1"] = (160, Y, 264)
+
+
+# ------------------------------------------------------------------------------------------------ B2 materials storage with hopper sorter core
+SO = {}
+
+
+def B2(b, Y, k):
+    """small real sorter core: input chest -> hopper line -> 3 filter channels (filter hopper below the line, comparator + threshold dust + repeaters, torch-locked collector hopper, chest)
+    -> overflow chest at the end.  Plus bulk storage aisles of chests/barrels (empty)."""
+    W = b.W
+    xs, zs = 60, 100
+    room(W, 52, Y, 90, 90, 30, 9, wall_m=WC, door="south", door_w=5)
+    doorway_sign(b, 52, Y, 90, 90, 30, "south", ["B2 MATERIAL STORAGE", "sorter core + bulk", "", ""])
+    b.sites["B2 sorter hall"] = (97, Y, 118)
+    filters = ["minecraft:cobblestone", "minecraft:oak_log", "minecraft:iron_ingot"]
+    cx0 = [xs + 6 + 8 * i for i in range(3)]
+    xend = cx0[-1] + 8
+    W.fill(xs - 1, Y, zs - 1, xend + 1, Y, zs + 4, PBB)
+    for x in range(xs - 1, xend + 1):
+        hopper_tile(W, x, Y + 3, zs, "east")
+    cont(W, xs - 1, Y + 4, zs, "chest", facing="south")
+    cont(W, xend + 1, Y + 3, zs, "chest", facing="west")
+    SO.update(input=(xs - 1, Y + 4, zs), overflow=(xend + 1, Y + 3, zs), ch=[], filters=filters)
+    for xc, flt in zip(cx0, filters):
+        hopper_tile(W, xc, Y + 2, zs, "west", {0: (flt, 1), 1: ("minecraft:stick", 6), 2: ("minecraft:stick", 5), 3: ("minecraft:stick", 5), 4: ("minecraft:stick", 5)})
+        W.set(xc - 1, Y + 2, zs, PBB)
+        W.set(xc, Y + 1, zs, "minecraft:hopper[enabled=false,facing=down]")
+        cont(W, xc, Y, zs, "chest", facing="south")
+        W.set(xc + 1, Y + 2, zs, "minecraft:comparator[facing=west,mode=compare,powered=false]")
+        W.set(xc + 2, Y + 1, zs, PBB)
+        wire(W, {(xc + 2, Y + 2, zs)}, {(xc + 2, Y + 2, zs): 1}, extra={(xc + 2, Y + 2, zs): ("west",)})
+        W.set(xc + 3, Y, zs, PBB); W.set(xc + 3, Y, zs + 1, PBB); W.set(xc + 3, Y, zs + 2, PBB); W.set(xc + 2, Y, zs + 2, PBB); W.set(xc + 1, Y, zs + 2, PBB)
+        wire(W, {(xc + 3, Y + 1, zs), (xc + 2, Y + 2, zs)}, {(xc + 2, Y + 2, zs): 1}, extra={(xc + 3, Y + 1, zs): ("south",), (xc + 2, Y + 2, zs): ("west",)})
+        W.set(xc + 3, Y + 1, zs + 1, "minecraft:repeater[delay=1,facing=north,locked=false,powered=false]")
+        wire(W, {(xc + 3, Y + 1, zs + 2), (xc + 2, Y + 1, zs + 2)}, {}, extra={(xc + 3, Y + 1, zs + 2): ("north",), (xc + 2, Y + 1, zs + 2): ("west",)})
+        W.set(xc + 1, Y + 1, zs + 2, "minecraft:repeater[delay=1,facing=east,locked=false,powered=false]")
+        W.set(xc, Y + 1, zs + 2, PBB)                                                # B
+        W.set(xc, Y + 1, zs + 1, "minecraft:redstone_wall_torch[facing=north,lit=true]")
+        SO["ch"].append(dict(x=xc, F=(xc, Y + 2, zs), G=(xc, Y + 1, zs), chest=(xc, Y, zs), cmp=(xc + 1, Y + 2, zs), filter=flt))
+        C.sign(W, xc, Y + 4, zs + 2, [flt.split(":")[1].upper()[:15], "filter channel", "", ""], rot=0) if False else None
+        C.sign(W, xc, Y, zs + 4, [flt.split(":")[1].upper()[:15], "filter channel", "", ""], rot=0)
+    C.sign(W, xs - 1, Y, zs + 3, ["INPUT CHEST", "above the hopper", "overflow at east end", ""], rot=0)
+    # bulk storage aisles
+    for z in range(130, 250, 12):
+        for x in range(60, 230, 3):
+            for yy in (Y, Y + 1, Y + 2):
+                W.set(x, yy, z, M("barrel[facing=up,open=false]") if (x // 3 + z // 12) % 2 else M("chest[facing=south,type=single,waterlogged=false]"))
+        W.fill(60, Y + 3, z, 228, Y + 3, z, PBB)
+    for z in range(130, 250, 12):
+        C.sign(W, 56, Y, z + 1, ["BULK ROW", "%d" % ((z - 118) // 12), "", ""], rot=4)
+    b.sites["B2 bulk aisle"] = (58, Y, 125)
+    b.sites["B2"] = (160, Y, 264)
+
+
+# ------------------------------------------------------------------------------------------------ B3 production: furnace bank + crafter
+PR = {}
+
+
+def B3(b, Y, k):
+    W = b.W
+    room(W, 52, Y, 90, 110, 30, 9, wall_m=WC, door="south", door_w=5)
+    doorway_sign(b, 52, Y, 90, 110, 30, "south", ["B3 PRODUCTION", "furnace bank + crafter", "", ""])
+    b.sites["B3 production hall"] = (107, Y, 118)
+    xs, zs = 62, 100
+    n = 8
+    xe = xs + 2 * n
+    W.fill(xs - 3, Y - 1, zs - 1, xe + 2, Y - 1, zs + 4, PBB)
+    for x in range(xs - 1, xe + 1):
+        hopper_tile(W, x, Y + 3, zs, "east")                                         # ore line
+        hopper_tile(W, x, Y + 2, zs + 1, "east")                                     # fuel line
+        hopper_tile(W, x, Y, zs, "east")                                              # output line
+    cont(W, xs - 1, Y + 4, zs, "chest", facing="south")
+    cont(W, xs - 1, Y + 3, zs + 1, "chest", facing="south")
+    cont(W, xe, Y + 3, zs, "chest", facing="west"); cont(W, xe, Y + 2, zs + 1, "chest", facing="west"); cont(W, xe, Y, zs, "chest", facing="west")
+    W.set(xs - 1, Y + 2, zs + 1, PBB) if False else None
+    W.set(xs - 3, Y + 3, zs, PBB); W.set(xs - 4, Y + 3, zs, "minecraft:lever[face=wall,facing=west,powered=false]")
+    fur = []
+    for i in range(n):
+        x = xs + 2 * i
+        W.set(x, Y + 1, zs, "minecraft:furnace[facing=south,lit=false]")
+        hopper_tile(W, x, Y + 2, zs, "down")
+        hopper_tile(W, x, Y + 1, zs + 1, "north")
+        fur.append((x, Y + 1, zs))
+    PR.update(furnaces=fur, ore_in=(xs - 1, Y + 4, zs), fuel_in=(xs - 1, Y + 3, zs + 1), out=(xe, Y, zs), ore_over=(xe, Y + 3, zs), lever=(xs - 4, Y + 3, zs))
+    C.sign(W, xs, Y, zs + 5, ["FURNACE BANK", "8 furnaces, hopper fed", "iso lever west end", "(locks ore line)"], rot=0)
+    # crafter module: chest -> hopper -> crafter (3 enabled slots = 3 in a row) -> chest in front; button on the crafter
+    cx, cz = 62, 112
+    W.set(cx - 1, Y - 1, cz - 1, PBB) if False else None
+    W.fill(cx - 2, Y - 1, cz - 2, cx + 3, Y - 1, cz + 2, PBB)
+    cont(W, cx, Y + 4, cz, "chest", facing="south")
+    hopper_tile(W, cx, Y + 3, cz, "down")
+    W.set(cx, Y + 2, cz, "minecraft:crafter[crafting=false,orientation=north_up,triggered=false]")
+    W.tile(cx, Y + 2, cz, {"id": M("crafter"), "disabled_slots": IntArray([3, 4, 5, 6, 7, 8])})
+    cont(W, cx, Y + 2, cz - 1, "chest", facing="south")
+    W.set(cx, Y + 1, cz, PBB); W.set(cx, Y, cz, PBB)
+    W.set(cx + 1, Y + 2, cz, "minecraft:stone_button[face=wall,facing=east,powered=false]")
+    PR.update(crafter=(cx, Y + 2, cz), crafter_in=(cx, Y + 4, cz), crafter_out=(cx, Y + 2, cz - 1), button=(cx + 1, Y + 2, cz))
+    C.sign(W, cx + 2, Y, cz + 1, ["AUTOCRAFTER", "3 sugar cane -> 3 paper", "button on crafter", ""], rot=0)
+    # super smelter model: blast furnace line (static)
+    for i in range(6):
+        W.set(90 + 2 * i, Y, 130, "minecraft:blast_furnace[facing=south,lit=false]")
+    C.sign(W, 90, Y, 132, ["BLAST FURNACE ROW", "static, not hopper fed", "", ""], rot=0)
+    rm(b, 52, Y, 140, 40, 20, "production office", door="south", h=7, kind="office")
+    b.sites["B3 furnace bank"] = (xs, Y, zs + 6)
+    b.sites["B3"] = (160, Y, 264)
+
+
+# ------------------------------------------------------------------------------------------------ B4 railway maintenance depot (transit level)
+def B4(b, Y, k):
+    W = b.W
+    cx = b.cx
+    rx, ix = cx - 4, cx + 4
+    # hall around the lanes
+    room(W, 110, Y, 100, 100, 70, 9, wall_m=WC, door="south", door_w=7, lamp=True)
+    doorway_sign(b, 110, Y, 100, 100, 70, "south", ["B4 RAIL DEPOT", "maintenance", "", ""])
+    b.sites["B4 depot hall"] = (160, Y, 160)
+    for z in range(36, 284):                                                          # through rail lane + ice lane, N-S
+        W.set(rx, Y - 1, z, M("redstone_block") if z % 3 == 0 else M("stone_bricks"))
+        W.set(rx, Y, z, "minecraft:powered_rail[powered=true,shape=north_south,waterlogged=false]" if z % 3 == 0 else "minecraft:rail[shape=north_south,waterlogged=false]")
+        for d in (-1, 0, 1):
+            W.set(ix + d, Y - 1, z, M("blue_ice"))
+    for x in list(range(36, 150)) + list(range(168, 284)):                          # E-W lanes (dead-end inside; the lead connects the outside)
+        W.set(x, Y - 1, cx - 4, M("redstone_block") if x % 3 == 0 else M("stone_bricks"))
+        W.set(x, Y, cx - 4, "minecraft:powered_rail[powered=true,shape=east_west,waterlogged=false]" if x % 3 == 0 else "minecraft:rail[shape=east_west,waterlogged=false]")
+        for d in (-1, 0, 1):
+            W.set(x, Y - 1, cx + 4 + d, M("blue_ice"))
+    for x in (149, 168):
+        W.set(x, Y, cx - 4, PBB); W.set(x, Y + 1, cx - 4, PBB)
+    # clear the lanes inside the hall of walls (room() walls cross them) - keep the hall door/lanes open
+    W.fill(rx, Y, 100, rx, Y + 4, 100, AIR); W.fill(rx, Y, 169, rx, Y + 4, 169, AIR)
+    W.fill(rx - 1, Y, 100, rx + 1, Y + 3, 100, AIR); W.fill(rx - 1, Y, 169, rx + 1, Y + 3, 169, AIR)
+    W.fill(ix - 1, Y, 100, ix + 1, Y + 3, 100, AIR); W.fill(ix - 1, Y, 169, ix + 1, Y + 3, 169, AIR)
+    # platform + servicing bays beside the main rail lane
+    W.fill(rx + 2, Y, 110, rx + 2, Y, 160, QZ)
+    for z in range(112, 160, 12):
+        W.set(rx - 3, Y, z, M("anvil[facing=east]")); W.set(rx - 3, Y, z + 2, M("grindstone[face=floor,facing=east]"))
+        cont(W, rx - 4, Y, z + 4, "chest", {0: ("minecraft:minecart", 8), 1: ("minecraft:powered_rail", 32), 2: ("minecraft:rail", 64), 3: ("minecraft:oak_boat", 4)}, facing="east")
+    C.sign(W, rx + 2, Y + 1, 108, ["RAIL DEPOT B4", "rail lane x west", "ice-boat lane x east", "transit level y=101"], rot=0)
+    rm(b, 52, Y, 180, 50, 30, "track maintenance shop", door="south", h=7, kind="workshop")
+    rm(b, 120, Y, 180, 60, 30, "rolling stock store", door="south", h=7, kind="office")
+    rm(b, 190, Y, 180, 60, 30, "ice-boat dock office", door="south", h=7, kind="office")
+    b.sites["B4 rail lane"] = (rx, Y, 120)
+    b.sites["B4 ice lane"] = (ix, Y + 1, 120)
+    b.sites["B4"] = (160, Y, 264)
+
+
+def B5(b, Y, k):
+    W = b.W
+    rm(b, 52, Y, 90, 70, 40, "backup machinery store", door="south", h=8, kind="none")
+    sp = {0: ("minecraft:piston", 64), 1: ("minecraft:sticky_piston", 64), 2: ("minecraft:observer", 64), 3: ("minecraft:hopper", 64), 4: ("minecraft:repeater", 64),
+          5: ("minecraft:comparator", 64), 6: ("minecraft:redstone", 64), 7: ("minecraft:redstone_lamp", 64), 8: ("minecraft:crafter", 16), 9: ("minecraft:dispenser", 32)}
+    for i, x in enumerate(range(56, 118, 3)):
+        cont(W, x, Y, 94, "chest", dict(sp), facing="south")
+        cont(W, x, Y, 100, "chest", dict(sp), facing="north") if False else None
+    rm(b, 130, Y, 90, 70, 40, "emergency supplies", door="south", h=8, kind="none")
+    sup = {0: ("minecraft:iron_ingot", 64), 1: ("minecraft:coal", 64), 2: ("minecraft:cobblestone", 64), 3: ("minecraft:oak_planks", 64), 4: ("minecraft:glass", 64), 5: ("minecraft:torch", 64), 6: ("minecraft:bread", 64)}
+    for x in range(134, 196, 3):
+        cont(W, x, Y, 94, "chest", dict(sup), facing="south")
+    rm(b, 210, Y, 90, 50, 40, "backup control room", door="south", h=8, kind="office", lines=["BACKUP CONTROL", "restart checklist", "", ""])
+    C.sign(W, 215, Y + 1, 100, ["RESTART ORDER", "1 master lever OFF", "2 iso levers OFF", "3 master ON, then isolations"], rot=0)
+    b.sites["B5"] = (160, Y, 264)
+
+
+# ------------------------------------------------------------------------------------------------ build
+def build(out_dir):
+    b = Building(KEY)
+    b.terrain(); b.shell(); b.facade()
+    above = {1: F1, 2: F2, 3: F3, 4: F4, 5: F5, 6: F6, 7: F7, 8: F8, 9: F9, 10: F10}
+    below = {1: B1, 2: B2, 3: B3, 4: B4, 5: B5}
+    b.floors(above, below)
+    b.transit_stubs()
+    path = b.save(out_dir)
+    coords = dict(HD=HD, LC=LC, KIT=KIT, FARM=FARM, CT=CT, SO=SO, PR=PR, origin=[b.ox, b.oz])
+    json.dump(coords, open(os.path.join(out_dir, "wildcards_coords.json"), "w"), default=list, indent=1)
+    return path
+
+
+if __name__ == "__main__":
+    build(sys.argv[1] if len(sys.argv) > 1 else "/tmp/vg_wildcards")
