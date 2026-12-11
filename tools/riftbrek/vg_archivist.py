@@ -722,20 +722,22 @@ def build(out):
     ox, oz = b.ox, b.oz
     # block-update "nudge" list: a world written straight into region files gets no neighbour updates, so redstone state is stale until each component is re-placed
     # (a Litematica paste does not need this).  Order: dust, torches, comparators, repeaters.
-    cmds = {"wire": [], "torch": [], "comp": [], "rep": []}
+    cmds = {"wire": [], "torch": [], "comp": [], "rep": [], "hop": []}
     for idx, (nm, pr) in enumerate(b.W.palette):
-        kind = {"minecraft:redstone_wire": "wire", "minecraft:redstone_torch": "torch", "minecraft:comparator": "comp", "minecraft:repeater": "rep"}.get(nm)
+        kind = {"minecraft:hopper": "hop", "minecraft:redstone_wire": "wire", "minecraft:redstone_torch": "torch", "minecraft:comparator": "comp", "minecraft:repeater": "rep"}.get(nm)
         if not kind:
             continue
         st = nm + ("[" + ",".join("%s=%s" % kv for kv in pr.items() if kv[0] not in ("power", "east", "west", "north", "south") or kind != "wire") + "]" if pr else "")
         if kind == "wire":
             st = nm
         for (yy, zz, xx) in np.argwhere(b.W.a == idx):
+            if kind == "hop" and (int(xx), int(yy), int(zz)) in b.W.tile_pos:
+                continue                                                          # hoppers that hold filter tokens must not be broken
             X, Y, Z = int(xx) + ox, int(yy) - 64, int(zz) + oz
             cmds[kind].append("setblock %d %d %d minecraft:air" % (X, Y, Z))
             cmds[kind].append("setblock %d %d %d %s" % (X, Y, Z, st))
     with open(os.path.join(out, "nudge.txt"), "w") as f:
-        for kk in ("wire", "torch", "comp", "rep", "wire"):
+        for kk in ("wire", "torch", "comp", "rep", "wire", "hop"):
             f.write("\n".join(cmds[kk]) + "\n")
     def w(p):
         return [p[0] + ox, p[1] - 64, p[2] + oz]
