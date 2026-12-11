@@ -913,7 +913,7 @@ def B3(b, Y, k):
     cont(W, xs - 1, Y + 3, zs + 1, "chest", facing="south")
     cont(W, xe, Y + 3, zs, "chest", facing="west"); cont(W, xe, Y + 2, zs + 1, "chest", facing="west"); cont(W, xe, Y, zs, "chest", facing="west")
     W.set(xs - 1, Y + 2, zs + 1, PBB) if False else None
-    W.set(xs - 3, Y + 3, zs, PBB); W.set(xs - 4, Y + 3, zs, "minecraft:lever[face=wall,facing=west,powered=false]")
+    W.set(xs - 2, Y + 3, zs, PBB); W.set(xs - 3, Y + 3, zs, "minecraft:lever[face=wall,facing=west,powered=false]")
     fur = []
     for i in range(n):
         x = xs + 2 * i
@@ -921,7 +921,7 @@ def B3(b, Y, k):
         hopper_tile(W, x, Y + 2, zs, "down")
         hopper_tile(W, x, Y + 1, zs + 1, "north")
         fur.append((x, Y + 1, zs))
-    PR.update(furnaces=fur, ore_in=(xs - 1, Y + 4, zs), fuel_in=(xs - 1, Y + 3, zs + 1), out=(xe, Y, zs), ore_over=(xe, Y + 3, zs), lever=(xs - 4, Y + 3, zs))
+    PR.update(furnaces=fur, ore_in=(xs - 1, Y + 4, zs), fuel_in=(xs - 1, Y + 3, zs + 1), out=(xe, Y, zs), ore_over=(xe, Y + 3, zs), lever=(xs - 3, Y + 3, zs))
     C.sign(W, xs, Y, zs + 5, ["FURNACE BANK", "8 furnaces, hopper fed", "iso lever west end", "(locks ore line)"], rot=0)
     # crafter module: chest -> hopper -> crafter (3 enabled slots = 3 in a row) -> chest in front; button on the crafter
     cx, cz = 62, 112

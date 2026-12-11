@@ -285,6 +285,8 @@ def build_isle(god, out):
 
 def save(isle, out, god):
     os.makedirs(out, exist_ok=True)
+    from .hb_gaps import fix_stair_holes
+    fix_stair_holes(isle.W)
     from .hb_light import lightfix
     lightfix(isle.W, log=lambda m: print("  [%s] %s" % (god, m), flush=True))
     path = os.path.join(out, "RIFTBREK_ISLE_%s.litematic" % god.upper())

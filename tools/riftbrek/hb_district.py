@@ -608,6 +608,8 @@ def camp(isle, cabin_plots, S):
 
 def save(isle, out):
     os.makedirs(out, exist_ok=True)
+    from .hb_gaps import fix_stair_holes
+    fix_stair_holes(isle.W)
     from .hb_light import lightfix
     lightfix(isle.W, log=lambda m: print("  [district] %s" % m, flush=True))
     path = os.path.join(out, "RIFTBREK_HALF_BLOODS_DISTRICT.litematic")

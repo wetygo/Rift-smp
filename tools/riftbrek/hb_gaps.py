@@ -183,3 +183,19 @@ def ctf_midline(W, G, CX):
     W.fill(CX - 1, G, 560, CX + 1, G, 740, "minecraft:purple_concrete")
     for z in range(566, 740, 24):
         W.fill(CX, G + 1, z, CX, G + 3, z, "minecraft:oak_fence[east=false,north=false,south=false,waterlogged=false,west=false]"); W.set(CX, G + 4, z, CL.lantern(False))
+
+
+def fix_stair_holes(W, log=print):
+    """Every C.stairwell (shared framework) leaves the floor-slab hole of flight B starting one cell too late: the step under the slab edge cannot be climbed
+    (stepping up 0.5 raises the head 0.5 into the slab: found by the live stair walk).  Open one more slab cell (lanes x0+3, x0+4) for every stairwell built in this canvas."""
+    n = 0
+    for (x0, z0, y0, floors, fh) in C.STAIRS:
+        n1 = min(fh // 2 + 1, fh - 3); n2 = fh - n1
+        i0 = max(n2 - 4, 0)
+        z = z0 + n1 - 1 - i0
+        for f in range(floors - 1):
+            ys = y0 + f * fh + fh - 1
+            for x in (x0 + 3, x0 + 4):
+                W.set(x, ys, z, 0)
+            n += 1
+    log("stair slab holes widened by one cell: %d" % n)
