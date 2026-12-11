@@ -86,13 +86,13 @@ def quest_board(W, y, S):
 def b2_core(W, y, S):
     """B2: hopper chute (input chest -> 4 hoppers -> overflow chest) + dispenser kit pad.  NOT a per-item sorter (the comparator-locked filter prototype did not settle)."""
     x, z = 370, 310
-    W.set(x, y, z, CHEST % "east")
+    W.set(x + 1, y + 1, z, CHEST % "east")                       # input chest sits ON the first hopper (hoppers pull from the container above)
     for i in range(1, 5):
         W.set(x + i, y, z, "minecraft:hopper[facing=east,enabled=true]")
     W.set(x + 5, y, z, CHEST % "west")
     items = [("minecraft:iron_sword", 1), ("minecraft:shield", 1), ("minecraft:bow", 1), ("minecraft:arrow", 32), ("minecraft:cooked_beef", 16), ("minecraft:white_banner", 1)]
     dispenser(W, x + 9, y, z, "south", items)
-    sign(W, x + 2, y, z + 2, ["B2 HOPPER CHUTE", "input chest -> overflow", "(no item filter)", ""], rot=0)
+    sign(W, x + 2, y, z + 2, ["B2 HOPPER CHUTE", "chest on hopper 1 ->", "(no item filter)", ""], rot=0)
     sign(W, x + 9, y, z + 3, ["KIT PAD", "button: starter kit", "dispenser (6 slots)", ""], rot=0)
     S["B2 chute"] = (x + 2, y, z + 1)
     S["B2 kit pad"] = (x + 9, y, z + 2)
