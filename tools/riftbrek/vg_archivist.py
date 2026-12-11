@@ -253,20 +253,20 @@ def piston_door(W, dx, yb, wz, mat="minecraft:black_concrete", lever_side="south
     Sticky pistons at dx-2 (facing east) and dx+3 (facing west), two high each; retracted they hold the door blocks in the pockets dx-1 / dx+2, extended (powered) the heads push them into the doorway.
     Power: a lintel row (conductor blocks at yb+2) with a redstone-dust row on top (yb+3), powered by a redstone TORCH standing on the block at dx-3 (inverter);
     a lever on the south face of that block switches the torch off (= door opens).  The lower pistons are powered by Java quasi-connectivity from the lintel block above the upper pistons."""
-    W.fill(dx - 4, yb, wz, dx + 5, yb + 4, wz, mat)
+    W.fill(dx - 5, yb, wz, dx + 5, yb + 4, wz, mat)
     W.fill(dx, yb, wz, dx + 1, yb + 1, wz, 0)
     for y in (yb, yb + 1):
         W.set(dx - 2, y, wz, "minecraft:sticky_piston[extended=false,facing=east]")
         W.set(dx + 3, y, wz, "minecraft:sticky_piston[extended=false,facing=west]")
         W.set(dx - 1, y, wz, mat)
         W.set(dx + 2, y, wz, mat)
-    W.fill(dx - 2, yb + 2, wz, dx + 3, yb + 2, wz, SOLID)
-    for x in range(dx - 2, dx + 4):
+    W.fill(dx - 3, yb + 2, wz, dx + 3, yb + 2, wz, SOLID)
+    for x in range(dx - 3, dx + 4):
         dust(W, x, yb + 3, wz)
-    W.set(dx - 3, yb + 2, wz, SOLID)
-    W.set(dx - 3, yb + 3, wz, "minecraft:redstone_torch[lit=true]")
-    lever(W, dx - 3, yb + 2, wz + 1, face="wall", facing="south")
-    return dict(lever=(dx - 3, yb + 2, wz + 1), pistons=[(dx - 2, yb, wz), (dx - 2, yb + 1, wz), (dx + 3, yb, wz), (dx + 3, yb + 1, wz)], doorway=[(dx, yb, wz), (dx + 1, yb + 1, wz)], torch=(dx - 3, yb + 3, wz))
+    W.set(dx - 4, yb + 2, wz, SOLID)                                              # torch block: 2 cells from the pistons so the lever's strong power does not reach them (quasi-connectivity)
+    W.set(dx - 4, yb + 3, wz, "minecraft:redstone_torch[lit=true]")
+    lever(W, dx - 4, yb + 2, wz + 1, face="wall", facing="south")
+    return dict(lever=(dx - 4, yb + 2, wz + 1), pistons=[(dx - 2, yb, wz), (dx - 2, yb + 1, wz), (dx + 3, yb, wz), (dx + 3, yb + 1, wz)], doorway=[(dx, yb, wz), (dx + 1, yb + 1, wz)], torch=(dx - 4, yb + 3, wz))
 
 
 def lamp_wall(W, x0, y, zmid, length, front="south", mat=BRK):
@@ -290,28 +290,28 @@ KIT_ITEMS = [("minecraft:shield", 1), ("minecraft:iron_sword", 1), ("minecraft:i
 
 
 def kit_pad(W, x, y, z, items=KIT_ITEMS, stock=3):
-    """dispenser kit pad: 8 dispensers (one item type each, `stock` stacks of their item loaded) in a row at y+2 firing DOWN into hoppers (y+1) that flow east into the KIT TRAY chest.
-    One button pulse fires all 8 once = one kit.  Dust row on top of the dispensers (y+3), stone button on a pillar at the west end powers the dust."""
+    """kit pad: 8 DROPPERS (a dispenser would drop the items as entities instead of inserting them; found in the live test) (one item type each, `stock` slots loaded) in a row at y+2 firing SOUTH into a collector hopper line (y+2, z+1, flowing east) that ends in the
+    KIT TRAY chest.  (A hopper directly under a dispenser would suck it empty - found in the live test.)  One button pulse fires all 8 once = one kit.
+    Dust row on top of the dispensers (y+3), stone button on a pillar at the west end powers the dust."""
     n = len(items)
     for i, (it, c) in enumerate(items):
         dx = x + 2 * i
-        W.set(dx, y + 2, z, "minecraft:dispenser[facing=down,triggered=false]")
-        W.tile(dx, y + 2, z, {"id": "minecraft:dispenser", "Items": [{"Slot": Byte(s), "id": it, "count": c if c > 1 else 1} for s in range(stock)]})
-        hopper(W, dx, y + 1, z, facing="east")
-        hopper(W, dx + 1, y + 1, z, facing="east")
+        W.set(dx, y + 2, z, "minecraft:dropper[facing=south,triggered=false]")
+        W.tile(dx, y + 2, z, {"id": "minecraft:dropper", "Items": [{"Slot": Byte(s_), "id": it, "count": c} for s_ in range(stock)]})
         W.set(dx + 1, y + 2, z, SOLID)
+    ex = x + 2 * n
+    for dx in range(x, ex + 1):
+        hopper(W, dx, y + 2, z + 1, facing="east")
+    chest_items(W, ex + 1, y + 2, z + 1, facing="south")
     for dx in range(x, x + 2 * n):
         dust(W, dx, y + 3, z)
-    ex = x + 2 * n
-    hopper(W, ex, y + 1, z, facing="east")
-    chest_items(W, ex + 1, y + 1, z, facing="south")
-    fill_solid(W, x, y, z, ex + 1, y, z, BRK)
-    # button: pillar block west of the dust row, button on the south face, pillar top touches the dust row end
-    W.set(x - 1, y + 3, z, SOLID)
-    W.fill(x - 1, y + 1, z, x - 1, y + 2, z, SOLID)
-    W.set(x - 1, y + 3, z, "minecraft:stone_button[face=wall,facing=south,powered=false]") if False else None
+    fill_solid(W, x, y, z, ex + 1, y + 1, z + 1, BRK)
+    W.fill(x, y + 2, z + 1, ex, y + 2, z + 1, 0)
+    for dx in range(x, ex + 1):
+        hopper(W, dx, y + 2, z + 1, facing="east")
+    W.fill(x - 1, y + 1, z, x - 1, y + 3, z, SOLID)
     W.set(x - 1, y + 3, z + 1, "minecraft:stone_button[face=wall,facing=south,powered=false]")
-    return dict(button=(x - 1, y + 3, z + 1), dispensers=[(x + 2 * i, y + 2, z) for i in range(n)], tray=(ex + 1, y + 1, z), dust_start=(x, y + 3, z))
+    return dict(button=(x - 1, y + 3, z + 1), dispensers=[(x + 2 * i, y + 2, z) for i in range(n)], tray=(ex + 1, y + 2, z + 1), dust_start=(x, y + 3, z))
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ furniture helpers
@@ -394,7 +394,7 @@ def f1(b, y, k):
     label(W, 62, y + 1, 101, ["PNEUMATIC", "INTAKE TUBE", "F2 -> B1 sorter", ""], wall="south") if False else None
     label(W, 60, y + 1, 102, ["INTAKE TUBE", "F2 deposit ->", "B1 sorter", ""], wall="south") if False else None
     # lighting circuit: redstone-lamp wall
-    info = lamp_wall(W, 100, y + 3, 240, 24, front="south")
+    info = lamp_wall(W, 100, y + 3, 240, 14, front="south")
     label(W, 124, y + 2, 242, ["LIGHT WALL", "lever on the", "east end block", ""], wall="south") if False else None
     b.sites["F1 reception"] = (cx, y, 250)
     b.sites["F1 lamp wall lever"] = (info["lever"][0], y, info["lever"][2] + 1)
@@ -468,8 +468,8 @@ def f4(b, y, k):
     C.sign(W, 176, y, z + d + 3, ["VALUABLES VAULT", "hidden door:", "lever in the niche", "by the bookshelves"], rot=0)
     # bookshelf cladding with the lever niche between two stacks (concealed, not invisible)
     W.fill(b.cx - 15, y, z + d + 1, b.cx - 13, y + 4, z + d + 1, "minecraft:bookshelf") if False else None
-    W.fill(172, y, z + d + 1, 174, y + 4, z + d + 1, "minecraft:bookshelf")
-    W.fill(176, y, z + d + 1, 177, y + 4, z + d + 1, "minecraft:bookshelf")
+    W.fill(171, y, z + d + 1, 173, y + 4, z + d + 1, "minecraft:bookshelf")
+    W.fill(175, y, z + d + 1, 177, y + 4, z + d + 1, "minecraft:bookshelf")
     W.set(175, y + 2, z + d + 1, 0) if False else None
     b.door = door
     b.sites["F4 vault outside"] = (179, y, z + d + 4)
