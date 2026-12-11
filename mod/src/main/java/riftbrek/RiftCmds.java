@@ -20,7 +20,7 @@ import java.util.List;
 
 /** Every RIFTBREK action as a real slash command (wraps the data-pack functions that ship inside the mod). */
 public final class RiftCmds {
-    private static final List<String> FACTIONS = List.of("birds", "unstables", "abstracters", "veil", "archivist", "wildcards");
+    private static final List<String> FACTIONS = List.of("birds", "unstables", "abstracters", "veil", "archivist", "wildcards", "halfbloods", "nexus");
     private static final List<String> RANKS = List.of("visitor", "member", "leader", "royal");
 
     private static boolean admin(CommandSourceStack s) { return s.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER); }

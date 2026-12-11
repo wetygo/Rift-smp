@@ -30,6 +30,7 @@ FONT = {"T": ["11111", "00100", "00100", "00100", "00100"], "H": ["10001", "1000
         "N": ["10001", "11001", "10101", "10011", "10001"], " ": ["00000"] * 5}
 TEXT = "THE PIPELINE"
 PROBES = []
+EXTRA_GATES_W = []                 # additional west-wall gatehouses (local z in the W strip frame, like zg) - used by the Vanguard capital wall
 
 
 def configure(lx, lz):
@@ -188,7 +189,7 @@ def towers(R):
             R.W[side].fill(x - 8, TOP + 1, r0, x + 8, TOP + 3, r1, AIR)             # tunnel the rail line through the tower
     for side in ("W", "E"):
         cx = 8
-        zs = [x for x in range(150, LZ - 150, 144) if abs(x - gate_z_mid) > 45]
+        zs = [x for x in range(150, LZ - 150, 144) if abs(x - gate_z_mid) > 45 and not (side == "W" and any(abs(x - T - e) < 45 for e in EXTRA_GATES_W))]
         for gz in zs:
             lz = gz - T
             tower_round(R.W[side], cx, lz, 7, 100, 16)
@@ -239,6 +240,8 @@ def build():
     zg = LZ // 2 - 6 - T
     gate_ns(R.W["N"], "N", xg); gate_ns(R.W["S"], "S", xg)
     gate_we(R.W["W"], "W", zg); gate_we(R.W["E"], "E", zg)
+    for z2 in EXTRA_GATES_W:
+        gate_we(R.W["W"], "W", z2)
     log("4 gatehouses")
     letters(R.W["N"], "N", LX // 2); letters(R.W["S"], "S", LX // 2)
     letters(R.W["W"], "W", (LZ - 2 * T) // 2); letters(R.W["E"], "E", (LZ - 2 * T) // 2)

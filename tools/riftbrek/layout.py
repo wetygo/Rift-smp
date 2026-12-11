@@ -27,6 +27,8 @@ FACTIONS = {
     "veil":        ("Veil",              "VL", 4, "dark_purple",  "gray"),
     "archivist":   ("The Archivist",     "AR", 5, "white",        "white"),
     "wildcards":   ("Wildcards",         "WC", 6, "aqua",         "light_blue"),
+    "halfbloods":  ("The Half-Bloods",   "HB", 7, "gold",         "orange"),
+    "nexus":       ("The Nexus",         "NX", 8, "yellow",       "cyan"),
 }
 
 # ---- clearance ladder ----------------------------------------------------------------------

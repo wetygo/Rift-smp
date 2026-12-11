@@ -6,6 +6,8 @@ execute if entity @s[tag=rb_unstables,tag=!rb_veil] run data modify storage rift
 execute if entity @s[tag=rb_abstracters,tag=!rb_veil] run data modify storage riftbrek:msg last.from set value "Abstracters leadership"
 execute if entity @s[tag=rb_archivist,tag=!rb_veil] run data modify storage riftbrek:msg last.from set value "The Archivist leadership"
 execute if entity @s[tag=rb_wildcards,tag=!rb_veil] run data modify storage riftbrek:msg last.from set value "Wildcards leadership"
+execute if entity @s[tag=rb_halfbloods,tag=!rb_veil] run data modify storage riftbrek:msg last.from set value "The Half-Bloods leadership"
+execute if entity @s[tag=rb_nexus,tag=!rb_veil] run data modify storage riftbrek:msg last.from set value "The Nexus leadership"
 execute if entity @s[tag=rb_royal] run data modify storage riftbrek:msg last.from set value "The Crown"
 scoreboard players add #VER rb_msg 1
 scoreboard players set #NEW rb_msg 2

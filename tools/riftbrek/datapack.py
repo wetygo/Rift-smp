@@ -249,8 +249,8 @@ def build(root):
     # register: operator entry point (macro)
     P.fn("admin/register", [
         "# OP ONLY.  /function riftbrek:admin/register {mc:\"PlayerName\",discord:\"discord_handle\",faction:\"birds\"}",
-        "# faction = birds | unstables | abstracters | veil | archivist | wildcards.  Player must be ONLINE.",
-        '$execute unless data storage riftbrek:const factions.$(faction) run return run tellraw @s {"text":"RIFTBREK: unknown faction \'$(faction)\' - use birds, unstables, abstracters, veil, archivist or wildcards. Nothing was changed.","color":"red"}',
+        "# faction = birds | unstables | abstracters | veil | archivist | wildcards | halfbloods | nexus.  Player must be ONLINE.",
+        '$execute unless data storage riftbrek:const factions.$(faction) run return run tellraw @s {"text":"RIFTBREK: unknown faction \'$(faction)\' - use birds, unstables, abstracters, veil, archivist, wildcards, halfbloods or nexus. Nothing was changed.","color":"red"}',
         '$execute unless entity @a[name=$(mc)] run return run tellraw @s {"text":"RIFTBREK: $(mc) must be online to register.","color":"red"}',
         '$execute as $(mc) run function riftbrek:admin/register_apply {mc:"$(mc)",discord:"$(discord)",faction:"$(faction)"}',
     ])
@@ -528,6 +528,8 @@ def build(root):
         "veil": ["give @s minecraft:spyglass 1", "give @s minecraft:ender_pearl 16", 'give @s minecraft:potion[minecraft:potion_contents={potion:"minecraft:long_invisibility"}] 1'],
         "archivist": ["give @s minecraft:shulker_box 1", "give @s minecraft:ender_chest 1", "give @s minecraft:book 1", "give @s minecraft:netherite_pickaxe 1"],
         "wildcards": ["give @s minecraft:elytra 1", "give @s minecraft:firework_rocket 16", "give @s minecraft:netherite_pickaxe 1", "give @s minecraft:crafting_table 1"],
+        "halfbloods": ["give @s minecraft:elytra 1", "give @s minecraft:firework_rocket 16", "give @s minecraft:bow 1", "give @s minecraft:arrow 64", "give @s minecraft:golden_apple 4"],
+        "nexus": ["give @s minecraft:elytra 1", "give @s minecraft:firework_rocket 16", "give @s minecraft:spyglass 1", "give @s minecraft:filled_map 1" if False else "give @s minecraft:compass 1", "give @s minecraft:ender_pearl 16"],
     }
     P.fn("kit/_cooldown_check", [
         "# sets tag rb_kit_ok on @s when a kit may be issued (cooldown 12000 ticks = 10 min; Royal bypasses)",

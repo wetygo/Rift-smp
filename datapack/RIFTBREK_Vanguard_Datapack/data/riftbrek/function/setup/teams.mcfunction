@@ -10,4 +10,8 @@ team add rb_archivist
 team modify rb_archivist color white
 team add rb_wildcards
 team modify rb_wildcards color aqua
+team add rb_halfbloods
+team modify rb_halfbloods color gold
+team add rb_nexus
+team modify rb_nexus color yellow
 function riftbrek:setup/team_veil

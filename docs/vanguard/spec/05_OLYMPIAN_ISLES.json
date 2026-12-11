@@ -1,0 +1,206 @@
+[
+  {
+    "god": "Zeus",
+    "name": "Thunderpeak",
+    "facilities": "Sky temple, lightning motifs, council office, cloud gardens",
+    "proposed_footprint": [
+      64,
+      64
+    ],
+    "required_common_rooms": [
+      "private leader suite",
+      "temple",
+      "office",
+      "storage",
+      "arrival platform",
+      "maintenance access"
+    ]
+  },
+  {
+    "god": "Hera",
+    "name": "Crown of Olympus",
+    "facilities": "Marble palace, diplomatic hall, ceremonial gardens",
+    "proposed_footprint": [
+      64,
+      64
+    ],
+    "required_common_rooms": [
+      "private leader suite",
+      "temple",
+      "office",
+      "storage",
+      "arrival platform",
+      "maintenance access"
+    ]
+  },
+  {
+    "god": "Poseidon",
+    "name": "Tideheart",
+    "facilities": "Ocean temple, aquarium, canals, trident gallery",
+    "proposed_footprint": [
+      64,
+      64
+    ],
+    "required_common_rooms": [
+      "private leader suite",
+      "temple",
+      "office",
+      "storage",
+      "arrival platform",
+      "maintenance access"
+    ]
+  },
+  {
+    "god": "Demeter",
+    "name": "Golden Harvest",
+    "facilities": "Terraced farms, greenhouse, orchard, seed storage",
+    "proposed_footprint": [
+      64,
+      64
+    ],
+    "required_common_rooms": [
+      "private leader suite",
+      "temple",
+      "office",
+      "storage",
+      "arrival platform",
+      "maintenance access"
+    ]
+  },
+  {
+    "god": "Athena",
+    "name": "Wisdom’s Reach",
+    "facilities": "Library, cartography, strategy chamber, enchanting",
+    "proposed_footprint": [
+      64,
+      64
+    ],
+    "required_common_rooms": [
+      "private leader suite",
+      "temple",
+      "office",
+      "storage",
+      "arrival platform",
+      "maintenance access"
+    ]
+  },
+  {
+    "god": "Apollo",
+    "name": "Sunspire",
+    "facilities": "Note-block music hall, amphitheater, archery range",
+    "proposed_footprint": [
+      64,
+      64
+    ],
+    "required_common_rooms": [
+      "private leader suite",
+      "temple",
+      "office",
+      "storage",
+      "arrival platform",
+      "maintenance access"
+    ]
+  },
+  {
+    "god": "Artemis",
+    "name": "Moonwood",
+    "facilities": "Forest sanctuary, moon garden, exploration lodge",
+    "proposed_footprint": [
+      64,
+      64
+    ],
+    "required_common_rooms": [
+      "private leader suite",
+      "temple",
+      "office",
+      "storage",
+      "arrival platform",
+      "maintenance access"
+    ]
+  },
+  {
+    "god": "Ares",
+    "name": "Ironcrest",
+    "facilities": "Minecraft PvP practice arena, equipment room, spectator gallery",
+    "proposed_footprint": [
+      64,
+      64
+    ],
+    "required_common_rooms": [
+      "private leader suite",
+      "temple",
+      "office",
+      "storage",
+      "arrival platform",
+      "maintenance access"
+    ]
+  },
+  {
+    "god": "Hephaestus",
+    "name": "Forgeheart",
+    "facilities": "Smithing, smelting, autocrafting, redstone workshop",
+    "proposed_footprint": [
+      64,
+      64
+    ],
+    "required_common_rooms": [
+      "private leader suite",
+      "temple",
+      "office",
+      "storage",
+      "arrival platform",
+      "maintenance access"
+    ]
+  },
+  {
+    "god": "Aphrodite",
+    "name": "Roseglass",
+    "facilities": "Art gallery, fountains, flower gardens, community pavilion",
+    "proposed_footprint": [
+      64,
+      64
+    ],
+    "required_common_rooms": [
+      "private leader suite",
+      "temple",
+      "office",
+      "storage",
+      "arrival platform",
+      "maintenance access"
+    ]
+  },
+  {
+    "god": "Hermes",
+    "name": "Crossroads",
+    "facilities": "Trade hall, expedition supplies, transit interchange",
+    "proposed_footprint": [
+      64,
+      64
+    ],
+    "required_common_rooms": [
+      "private leader suite",
+      "temple",
+      "office",
+      "storage",
+      "arrival platform",
+      "maintenance access"
+    ]
+  },
+  {
+    "god": "Dionysus",
+    "name": "Festival Isle",
+    "facilities": "Theater, camp administration, event plaza, decorative vineyards",
+    "proposed_footprint": [
+      64,
+      64
+    ],
+    "required_common_rooms": [
+      "private leader suite",
+      "temple",
+      "office",
+      "storage",
+      "arrival platform",
+      "maintenance access"
+    ]
+  }
+]

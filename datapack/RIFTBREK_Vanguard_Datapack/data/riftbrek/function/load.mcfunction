@@ -33,7 +33,7 @@ scoreboard players set #100 rb_const 100
 scoreboard players set #2 rb_const 2
 scoreboard players set #600 rb_const 600
 execute unless data storage riftbrek:registry roster run data modify storage riftbrek:registry roster set value []
-data modify storage riftbrek:const factions set value {birds:1b,unstables:1b,abstracters:1b,veil:1b,archivist:1b,wildcards:1b}
+data modify storage riftbrek:const factions set value {birds:1b,unstables:1b,abstracters:1b,veil:1b,archivist:1b,wildcards:1b,halfbloods:1b,nexus:1b}
 execute unless data storage riftbrek:registry players run data modify storage riftbrek:registry players set value {}
 execute unless data storage riftbrek:log entries run data modify storage riftbrek:log entries set value []
 data modify storage riftbrek:const ranks set value {visitor:1,member:2,leader:4,royal:5}
