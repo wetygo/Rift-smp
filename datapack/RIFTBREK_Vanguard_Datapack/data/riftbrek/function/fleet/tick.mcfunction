@@ -6,4 +6,4 @@ execute if score #A_ship5 rb_fl matches 1 run function riftbrek:fleet/move_ship5
 execute if score #A_ship6 rb_fl matches 1 run function riftbrek:fleet/move_ship6
 execute if score #A_ship7 rb_fl matches 1 run function riftbrek:fleet/move_ship7
 execute if score #A_ship8 rb_fl matches 1 run function riftbrek:fleet/move_ship8
-execute if score #A_king rb_fl matches 1 run function riftbrek:fleet/move_king
+execute if score #A_queen rb_fl matches 1 run function riftbrek:fleet/move_queen

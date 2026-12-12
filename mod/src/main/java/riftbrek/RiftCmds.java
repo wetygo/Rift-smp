@@ -51,7 +51,7 @@ public final class RiftCmds {
         SuggestionProvider<CommandSourceStack> fac = (c, b) -> { FACTIONS.forEach(b::suggest); return b.buildFuture(); };
         SuggestionProvider<CommandSourceStack> rk = (c, b) -> { RANKS.forEach(b::suggest); return b.buildFuture(); };
 
-        // ---------- /rift  (operators = the king) ----------
+        // ---------- /rift  (operators = the queen) ----------
         LiteralArgumentBuilder<CommandSourceStack> rift = Commands.literal("rift").requires(RiftCmds::admin);
         rift.then(Commands.literal("register").then(Commands.argument("player", StringArgumentType.word()).then(Commands.argument("discord", StringArgumentType.word())
             .then(Commands.argument("faction", StringArgumentType.word()).suggests(fac).executes(c -> run(c.getSource(),
@@ -68,7 +68,7 @@ public final class RiftCmds {
         rift.then(onOff("lockdown", "admin/lockdown_on", "admin/lockdown_off"));
         rift.then(onOff("lava", "privacy/lava_all_on", "privacy/lava_all_off"));
         rift.then(Commands.literal("alarm").then(fn("all", "alarm/all")).then(fn("reset", "alarm/reset")));
-        rift.then(Commands.literal("king").then(fn("on", "admin/king_on")).then(fn("off", "admin/king_off")));
+        rift.then(Commands.literal("queen").then(fn("on", "admin/queen_on")).then(fn("off", "admin/queen_off")));
         LiteralArgumentBuilder<CommandSourceStack> fleet = Commands.literal("fleet").then(fn("on", "admin/fleet_on")).then(fn("off", "admin/fleet_off"))
             .then(fn("forceload", "admin/fleet_forceload")).then(fn("unload", "admin/fleet_forceload_off"));
         fleet.then(Commands.literal("ship").then(Commands.argument("n", IntegerArgumentType.integer(1, 8))
@@ -143,7 +143,7 @@ public final class RiftCmds {
         String[] lines = {
             "/rift register <player> <discord> <faction>   /rift leader|unleader|royal|unroyal|revoke|restore|visitor|incident <player>",
             "/rift idbook <player> <rank> [discord]   /rift whois <id>   /rift lockdown on|off   /rift lava on|off   /rift alarm all|reset",
-            "/rift fleet on|off|forceload|unload   /rift fleet ship <1-8> on|off   /rift king on|off   /rift forceload [off|mail]",
+            "/rift fleet on|off|forceload|unload   /rift fleet ship <1-8> on|off   /rift queen on|off   /rift forceload [off|mail]",
             "/rift origin <x> <z>   /rift verify   /rift board   /rift recover   /rift setup   /rift teams   /riftmap all|<city>",
             "everyone: /idbook /kit /roster /ledger /mystatus /idcheck /riftkits /radio <backup|allclear|intruder|meet|supplies|heading|medic|lockdown> /bookmsg <faction|all|leaders|announce> /history /lastannouncement" };
         for (String l : lines) s.sendSuccess(() -> Component.literal(l).withStyle(ChatFormatting.LIGHT_PURPLE), false);

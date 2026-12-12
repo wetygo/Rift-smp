@@ -43,7 +43,7 @@ Wall top / rail y 104. NW corner rail `-2728 104 -616`.
 | WARSHIP-4 AEGIS (warship, west side) tower with bubble elevator (landings Y 77, Y 181, Y 237) | `8501 77 8712` |
 | CARGO IN barrels (deck) | `CARGO-1 `8888 252 8298`, CARGO-2 `8888 252 8626`, CARGO-3 `8263 252 8298`, CARGO-4 `8263 252 8626`` |
 | Sorter A intake column the cargo buses feed | `8752 77 8665` |
-| Flying fleet: patrol ring (radius 250) and king loop (radius 60) round | `8575 300 8575` |
+| Flying fleet: patrol ring (radius 250) and queen loop (radius 60) round | `8575 300 8575` |
 | Mail posts (dispenser) | CARGO1 `8889 77 8301`, CARGO2 `8889 77 8629`, CARGO3 `8262 77 8301`, CARGO4 `8262 77 8629`, WARSHIP1 `8685 77 8421`, WARSHIP2 `8655 77 8713`, WARSHIP3 `8466 77 8421`, WARSHIP4 `8496 77 8713`, ARCHIVIST `8417 77 8475`, VEIL `8369 77 8600`, WILDCARDS `8385 77 8652`, UNSTABLES `8734 77 8459`, ABSTRACTERS `8742 77 8606`, CITADEL `8575 77 8570`, NEXUS `8722 77 8632`, SECURITY `8606 77 8830`, PLAZA `8575 77 8600` |
 | Full Dam pad | X 10304..10799, Z 9312..9679 (dam at X 10336, Z 9344), ground Y 76 |
 

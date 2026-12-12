@@ -3,20 +3,20 @@
 This file preserves the owner's list verbatim in structure. Where a later engineering decision changes a proposal it is recorded in `docs/vanguard/DECISIONS.md`, never silently here.
 
 ## 01 — General Information
-**Organization:** Server RIFT SMP · Organization RIFTBREK Vanguard · Supreme Leader King wetygo.wav · Primary colors purple, black, white.
+**Organization:** Server RIFT SMP · Organization RIFTBREK Vanguard · Supreme Leader Queen wetygo.wav · Primary colors purple, black, white.
 **Technical:** Minecraft Java 1.21.11 · Fabric · Litematica (.litematic) · proposed headquarters 1,536 × 1,536 blocks.
 **Statistics:** 8 factions · 9 main buildings · 87 aboveground floors · 70 underground floors · 157 combined floors · 12 Olympian islands · 14 Greek deity temple dedications · 32 creator-themed rooms · 8 Nexus departments.
 
-## 02 — King's Castle
-Owner King wetygo.wav · Royal Gothic, Fantasy, Futuristic · purple/black/white · proposed 320 × 320 · 10 aboveground / 16 underground / 26 total.
+## 02 — Queen's Castle
+Owner Queen wetygo.wav · Royal Gothic, Fantasy, Futuristic · purple/black/white · proposed 320 × 320 · 10 aboveground / 16 underground / 26 total.
 **Aboveground:** F10 royal penthouse, bedroom, lounge, balcony · F9 royal command center · F8 royal library and enchanting · F7 royal council chamber · F6 royal gardens · F5 guest suites · F4 royal banquet hall · F3 personal equipment and kit distribution · F2 grand throne room · F1 grand entrance and reception.
 **Underground:** B1 royal security · B2 personal automatic storage · B3 royal item sorting · B4 bulk storage · B5 shulker processing · B6 private royal vault · B7 personal equipment reserves · B8 autocrafting, smelting and brewing · B9 private railway station · B10 private ice-boat terminal · B11 private Nether portal · B12 functional End portal chamber · B13 private royal tunnels · B14 emergency operations · B15 backup storage · B16 royal sanctuary.
 **Special facilities:** private royal airship hangar · rooftop docking platform · secret piston doors · command-controlled security doors · private transportation network · private automatic storage · emergency controls · royal skybridge connecting Castle F10 to Biggest Birds F11.
 **Automatic storage:** Wildezz-inspired storage · Storage Tech Discord designs · personal item sorting · bulk storage · shulker processing · automatic equipment distribution · overflow protection.
 
 ## 03 — The Biggest Birds
-Acronym B.I.R.D.S. — Bureau of Imperial Rule, Diplomacy, and Sovereignty · leader King wetygo.wav · royalty, government, diplomacy · 224 × 224 · 11 aboveground / 5 underground.
-**Aboveground:** F11 King's exclusive private floor · F10 royal leadership offices · F9 Vanguard government chamber · F8 diplomatic hall and treaty room · F7 faction embassies · F6 royal administration · F5 equipment vault and kit distribution · F4 royal guard quarters · F3 member accommodation · F2 ceremonial meeting hall · F1 reception and entrance checkpoint.
+Acronym B.I.R.D.S. — Bureau of Imperial Rule, Diplomacy, and Sovereignty · leader Queen wetygo.wav · royalty, government, diplomacy · 224 × 224 · 11 aboveground / 5 underground.
+**Aboveground:** F11 Queen's exclusive private floor · F10 royal leadership offices · F9 Vanguard government chamber · F8 diplomatic hall and treaty room · F7 faction embassies · F6 royal administration · F5 equipment vault and kit distribution · F4 royal guard quarters · F3 member accommodation · F2 ceremonial meeting hall · F1 reception and entrance checkpoint.
 **Underground:** B1 credential verification · B2 automatic storage · B3 bulk storage and shulker handling · B4 railway and ice-boat station · B5 private royal connection tunnels.
 **Systems:** automatic storage · automatic kit distribution · hidden piston doors · redstone lighting · railway · ice-boat · airship docking · private royal skybridge.
 
@@ -75,7 +75,7 @@ N.E.X.U.S. — Network for Engineering, eXploration, Unified Systems · Nexus Di
 ## 12 — Automatic Storage
 References: Wildezz automatic storage · Storage Tech Discord · established technical Minecraft storage designs · verify original creators and version compatibility.
 Processing: central intake · pre-sorting · multi-item sorting · bulk storage · non-stackable handling · shulker loading/unloading/storage · automatic retrieval where practical. Production: autocrafting · super smelting · automatic brewing · industrial farms · equipment restocking. Reliability: overflow protection · backup storage · maintenance corridors · shutdown controls · performance monitoring · controlled chunk loading.
-Responsibilities: The Archivist central storage · King's Castle private royal storage · all factions local storage · Nexus infrastructure monitoring · Wildcards machinery maintenance.
+Responsibilities: The Archivist central storage · Queen's Castle private royal storage · all factions local storage · Nexus infrastructure monitoring · Wildcards machinery maintenance.
 
 ## 13 — Transportation
 Ground: pedestrian paths · central railway · freight railway · automatic railway dispatch · faction stations. Underground: ice-boat highways · pedestrian tunnels · private royal transport · restricted Veil transport · inter-faction service tunnels. Aviation: working Airlander-inspired blimp · airship docks · private royal airship · elytra launch/landing platforms · wind-charge transportation. Special: royal skybridge · Olympian island bridges · Nether portal transport · central Nexus interchange.
@@ -85,7 +85,7 @@ Responsibilities: Nexus coordination · Aether aviation · Wildcards maintenance
 Exterior: massive perimeter wall · corner towers · main entrance checkpoint · safe simulated Chunk Ban Square · central courtyard · public reception · royal district · eight faction districts. Interior: restricted faction areas · underground infrastructure · maintenance corridors · emergency exits · redstone lighting · automatic industrial farms. Central controls: machinery monitoring · emergency shutdown · backup controls · status indicators · maintenance isolation. **No actual chunk-banning or server-crashing mechanisms.**
 
 ## 15 — Security and Credentials
-Clearance CL-5 King · CL-4 faction leaders · CL-3 officers · CL-2 specialists · CL-1 members · CL-0 visitors. Zones A public · B Vanguard · C restricted · D leadership · E royal · V Veil.
+Clearance CL-5 Queen · CL-4 faction leaders · CL-3 officers · CL-2 specialists · CL-1 members · CL-0 visitors. Zones A public · B Vanguard · C restricted · D leadership · E royal · V Veil.
 Identity books: Royal · Leader · Member · Anonymous Veil · Visitor · Temporary. Standard credential data: Minecraft username, Discord username with consent, faction, rank, clearance, credential ID, issuer, status. Veil: anonymous operative ID, clearance, credential status, leader-only identity registry.
 Automation: command-controlled doors · hidden piston doors · credential verification · permission management · issuance · revocation · visitor management · emergency lockdown · incident logging · Veil invisibility management.
 
@@ -104,7 +104,7 @@ Primary: polished blackstone bricks, black concrete, obsidian, purple concrete, 
 Use real 1.21.11 mechanics; logic and common sense; experienced technical player/architect/redstone engineer/datapack developer; preserve requirements; verify; do not invent mechanics; ask only on genuine blockers; document decisions; distinguish proposals from verified implementations. Architecture: world height, chunk boundaries, realistic dimensions, no overlaps, every room accessible, aligned transport, stairs and elevators, machinery space, maintenance corridors, emergency exits. Redstone: functional machinery; signal strength; piston limits; hopper throughput; observer/repeater orientation; update order; chunk loading; overflow prevention; shutdown controls; test machines and integrated systems. Performance: control entities; avoid unnecessary clocks; minimise lag; avoid forced chunk loading; verify farm requirements; maintenance and recovery. Datapack: verify version, Fabric, format, commands, item components, function references; server-side permissions; document every admin command. Common sense: doors lead somewhere; stairs connect floors; bridges connect real destinations; rooms large enough; machinery has space; storage has usable inputs/outputs; accessible maintenance; airship clearance; underground within limits; practical entrances; usable emergency exits; architecture never interferes with machinery; **functional systems over decoration; never call decorative machinery functional.** Testing: every major redstone system, storage, transport, credentials, kits, arena resets, emergency controls, schematic placement, runtime; credit original creators; never falsely claim an untested system works; identify incomplete systems.
 
 ## 20 — Final Deliverables
-Minecraft files: one master Litematica schematic with all nine buildings, all eight faction HQs, King's Castle, twelve islands, integrated redstone, storage, transport, compatible datapack. Documentation: master architectural specification, command handbook, faction rulebook, leadership and acronym guide, identity and credential guide, storage / redstone / transportation operations guides, installation guide, material list, creator credits, testing and verification report. Acceptance: correct version, complete architecture, functional machinery, accessible rooms, connected transport, verified commands, acceptable performance, documented limitations, no false completion claims.
+Minecraft files: one master Litematica schematic with all nine buildings, all eight faction HQs, Queen's Castle, twelve islands, integrated redstone, storage, transport, compatible datapack. Documentation: master architectural specification, command handbook, faction rulebook, leadership and acronym guide, identity and credential guide, storage / redstone / transportation operations guides, installation guide, material list, creator credits, testing and verification report. Acceptance: correct version, complete architecture, functional machinery, accessible rooms, connected transport, verified commands, acceptable performance, documented limitations, no false completion claims.
 
 ## 21 — Master Package
 `RIFTBREK_VANGUARD_MASTER_PACKAGE_NO_LEGACY_BUILDS.zip` (43 files; START_HERE, PASTE_INTO_CLAUDE, 01–05 specs). Previous schematics, executable datapacks and build archives were removed; begin with a clean rebuild; current requirements override outdated ones.

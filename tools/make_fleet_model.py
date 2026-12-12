@@ -1,5 +1,5 @@
 """Flying fleet models: the (symmetric) Airlander 10 as merged block_display boxes, in two liveries.
-   ship : purple upper hull / black belly / light-blue bands (brand), king : purple + black only, scaled x2 at spawn time.
+   ship : purple upper hull / black belly / light-blue bands (brand), queen : purple + black only, scaled x2 at spawn time.
 usage: make_fleet_model.py   -> riftbrek/fleet_boxes.json"""
 import sys, os, json
 import numpy as np
@@ -13,7 +13,7 @@ CUBE_SUFFIX = ("_slab", "_stairs", "_wall", "_pane", "_bars", "_lantern", "light
 def paint(kind, short, y, z):
     if kind == "ship":
         return S.livery(short, {}, y, z)
-    # king: purple + black only
+    # queen: purple + black only
     if short == "white_concrete":
         band = (z // 12) % 2 == 0
         if y >= 12:
@@ -99,10 +99,10 @@ def rotate180(bx):
 
 
 if __name__ == "__main__":
-    res = {k: boxes(k) for k in ("ship", "king")}
+    res = {k: boxes(k) for k in ("ship", "queen")}
     res.update({k + "_rev": rotate180(v) for k, v in list(res.items())})
-    res["ship_rot"] = rotated(res["ship"]); res["king_rot"] = rotated(res["king"])
-    res["ship_back"] = turned(res["ship"]); res["king_back"] = turned(res["king"])
+    res["ship_rot"] = rotated(res["ship"]); res["queen_rot"] = rotated(res["queen"])
+    res["ship_back"] = turned(res["ship"]); res["queen_back"] = turned(res["queen"])
     json.dump(res, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "riftbrek", "fleet_boxes.json"), "w"), separators=(",", ":"))
     for k, v in res.items():
         print(k, len(v), "boxes")

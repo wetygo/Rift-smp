@@ -6,4 +6,4 @@ function riftbrek:fleet/despawn_ship5
 function riftbrek:fleet/despawn_ship6
 function riftbrek:fleet/despawn_ship7
 function riftbrek:fleet/despawn_ship8
-function riftbrek:fleet/despawn_king
+function riftbrek:fleet/despawn_queen

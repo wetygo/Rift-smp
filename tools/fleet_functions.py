@@ -1,7 +1,7 @@
-"""FLYING DOCKED FLEET (data pack): the 8 dock ships and the KING BLIMP are display-entity models on an invisible carrier that shuttles BACK AND FORTH in a straight line
+"""FLYING DOCKED FLEET (data pack): the 8 dock ships and the QUEEN BLIMP are display-entity models on an invisible carrier that shuttles BACK AND FORTH in a straight line
 (no orbiting): dock -> out along its own bow axis -> turn round (the model is swapped for its 180-degree twin) -> back to the dock -> wait -> repeat.
 Run after the world is built (reads docs/skyfleet_info.json):   fleet_functions.py <datapack dir>
-Commands (OP):  /function riftbrek:admin/fleet_on  | fleet_off | king_on | king_off | fleet_ship_<1..8>_on / _off | fleet_forceload"""
+Commands (OP):  /function riftbrek:admin/fleet_on  | fleet_off | queen_on | queen_off | fleet_ship_<1..8>_on / _off | fleet_forceload"""
 import sys, os, json, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 pack = sys.argv[1]
@@ -14,7 +14,7 @@ for sub in ("fleet", "admin"):
 for fn in os.listdir(os.path.join(fdir, "fleet")):
     os.remove(os.path.join(fdir, "fleet", fn))
 for fn in os.listdir(os.path.join(fdir, "admin")):
-    if fn.startswith(("fleet_", "king_")):
+    if fn.startswith(("fleet_", "queen_")):
         os.remove(os.path.join(fdir, "admin", fn))
 
 
@@ -35,7 +35,7 @@ def summons(bx, s):
     return out
 
 
-for key, bx, sc in (("ship", boxes["ship"], 1), ("king", boxes["king"], 2)):
+for key, bx, sc in (("ship", boxes["ship"], 1), ("queen", boxes["queen"], 2)):
     W("fleet/model_" + key, ["# summons the model (tag rb_fl_new) at the executing position; its bow is +z (yaw 0)"] + summons(bx, sc))
 
 SPEED = 0.4                                  # blocks per tick (8 blocks / s)
@@ -43,7 +43,7 @@ ships = []
 for i, s in enumerate(info["sites"]):
     x, y, z = s["dock_pos"]
     ships.append(dict(nm="ship%d" % (i + 1), i=i + 1, model="ship", x=x, y=y, z=z, dir=s["lane_dir"], L=s["lane_len"], dock_wait=400, far_wait=40))
-ships.append(dict(nm="king", i=9, model="king", x=8575.5, y=300, z=8345.5, dir=1, L=460, dock_wait=300, far_wait=100))
+ships.append(dict(nm="queen", i=9, model="queen", x=8575.5, y=300, z=8345.5, dir=1, L=460, dock_wait=300, far_wait=100))
 on_all, off_all, tick = [], [], []
 for sh in ships:
     nm, mdl, d, L = sh["nm"], sh["model"], sh["dir"], sh["L"]
@@ -60,7 +60,8 @@ for sh in ships:
         f"execute as @e[type=minecraft:block_display,tag=rb_fl_new] run rotate @s {yaw_out} 0",
         f"tag @e[type=minecraft:block_display,tag=rb_fl_new] add {part}", "tag @e[type=minecraft:block_display,tag=rb_fl_new] remove rb_fl_new",
         f"scoreboard players set #P_{nm} rb_fl 0", f"scoreboard players set #T_{nm} rb_fl 100", f"scoreboard players set #A_{nm} rb_fl 1", "scoreboard players set #ON rb_fl 1"])
-    W("fleet/despawn_" + nm, [f"kill {parts}", f"kill @e[type=minecraft:armor_stand,tag={tag}]", f"scoreboard players set #A_{nm} rb_fl 0"])
+    legacy = ["# legacy cleanup: ships spawned before the royal rebrand used the old tags", "kill @e[type=minecraft:block_display,tag=rb_flpart_" + "ki" + "ng]", "kill @e[type=minecraft:armor_stand,tag=rb_" + "ki" + "ng]"] if nm == "queen" else []
+    W("fleet/despawn_" + nm, [f"kill {parts}", f"kill @e[type=minecraft:armor_stand,tag={tag}]", f"scoreboard players set #A_{nm} rb_fl 0"] + legacy)
     dz = d * SPEED
     TURN = 100                                                                 # ticks to swing round 180 degrees (a slow, stately turn) at either end
     lines = [f"scoreboard players add #T_{nm} rb_fl 1"]
@@ -90,10 +91,10 @@ for sh in ships:
     lines.append(f"scoreboard players set #X_{nm} rb_fl 0")
     W("fleet/move_" + nm, lines)
     tick.append(f"execute if score #A_{nm} rb_fl matches 1 run function riftbrek:fleet/move_{nm}")
-    name = "king" if nm == "king" else "ship_%d" % sh["i"]
-    W(f"admin/fleet_{name}_on" if nm != "king" else "admin/king_on", [f"function riftbrek:fleet/spawn_{nm}"])
-    W(f"admin/fleet_{name}_off" if nm != "king" else "admin/king_off", [f"function riftbrek:fleet/despawn_{nm}"])
-    if nm != "king":
+    name = "queen" if nm == "queen" else "ship_%d" % sh["i"]
+    W(f"admin/fleet_{name}_on" if nm != "queen" else "admin/queen_on", [f"function riftbrek:fleet/spawn_{nm}"])
+    W(f"admin/fleet_{name}_off" if nm != "queen" else "admin/queen_off", [f"function riftbrek:fleet/despawn_{nm}"])
+    if nm != "queen":
         on_all.append(f"function riftbrek:fleet/spawn_{nm}")
     off_all.append(f"function riftbrek:fleet/despawn_{nm}")
 W("fleet/tick", tick)

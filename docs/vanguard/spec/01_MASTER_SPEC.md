@@ -1,8 +1,8 @@
 # Current master architectural specification
-Minecraft Java 1.21.11 Fabric. Purple, black, white throughout. King wetygo.wav. Eight factions plus independent castle. Proposed 1536 × 1536 chunk-aligned site (96 × 96 chunks); 87 aboveground + 70 underground = 157 levels. Proposed terrain Y=96; validate all floors against -64..319. Site arrangement: north row Half-Bloods / Birds / Unstables; middle Archivist / Castle / Abstracters; south Wildcards / Nexus / Veil. Main gate south. Dimensions and styles are proposed, not fixed user requirements.
+Minecraft Java 1.21.11 Fabric. Purple, black, white throughout. Queen wetygo.wav. Eight factions plus independent castle. Proposed 1536 × 1536 chunk-aligned site (96 × 96 chunks); 87 aboveground + 70 underground = 157 levels. Proposed terrain Y=96; validate all floors against -64..319. Site arrangement: north row Half-Bloods / Birds / Unstables; middle Archivist / Castle / Abstracters; south Wildcards / Nexus / Veil. Main gate south. Dimensions and styles are proposed, not fixed user requirements.
 All buildings: automatic storage, hidden piston doors, automatic kit distribution, redstone lighting, railway and ice-boat links. Airship links except Unstables and Archivist. Castle and Veil explicitly require command-controlled security doors; shared secure areas use server-side permissions. Castle explicitly requires emergency controls.
 
-## King’s Castle
+## Queen’s Castle
 320 × 320 proposed footprint; 10 aboveground / 16 underground. Gothic royal fantasy / futuristic.
 Private rooftop airship hangar; F10 bridge to Birds F11; private storage inspired by Wildezz and Storage Tech; all systems including command doors and emergency controls
 ### Aboveground
@@ -36,9 +36,9 @@ Private rooftop airship hangar; F10 bridge to Birds F11; private storage inspire
 
 ## The Biggest Birds
 224 × 224 proposed footprint; 11 aboveground / 5 underground. Royal governmental palace.
-F11 exclusively King; bridge to Castle F10; airship dock; Wildezz/Storage Tech storage
+F11 exclusively Queen; bridge to Castle F10; airship dock; Wildezz/Storage Tech storage
 ### Aboveground
-- F11: King’s exclusive floor: lounge, office, vault, castle bridge
+- F11: Queen’s exclusive floor: lounge, office, vault, castle bridge
 - F10: Executive offices
 - F9: Government chamber
 - F8: Diplomatic hall and treaties

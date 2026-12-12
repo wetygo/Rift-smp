@@ -354,7 +354,7 @@ def citadel(W):
     W.set(380, ty + 5, kz0 + 8, stairs("polished_blackstone_brick", "east")); W.set(387, ty + 5, kz0 + 8, stairs("polished_blackstone_brick", "west"))
     for k in range(1, 13):
         W.set(kx0 + 3 + 7 * k + 5, ty + 6, kz0 + 3, "minecraft:purple_wall_banner[facing=south]")
-    sign(W, 383, ty + 3, kz0 + 11, ["THRONE ROOM", "ROYAL FLOOR (3)", "King Echo", "(wetygo.wav)"], rot=0)
+    sign(W, 383, ty + 3, kz0 + 11, ["THRONE ROOM", "ROYAL FLOOR (3)", "Queen wetygo.wav", "(wetygo.wav)"], rot=0)
     # kit pad (Biggest Birds) + visible zone + lockdown siren, all in the grand hall
     cmdblock(W, 372, GROUND_TOP - 1, 340, "function riftbrek:zone/visible_wide")
     cmdblock(W, 400, GY + 20, 340, "function riftbrek:zone/lockdown_siren")

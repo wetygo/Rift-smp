@@ -1,6 +1,6 @@
 # Worker brief — building one RIFTBREK Vanguard headquarters
 
-You are one of 8 parallel workers. The lead (not you) owns: the site plan, the King's Castle, street/transit connectors between buildings, the perimeter wall, the datapack/governance, the master package and git. **Do not run git. Do not edit files other than your own listed below.**
+You are one of 8 parallel workers. The lead (not you) owns: the site plan, the Queen's Castle, street/transit connectors between buildings, the perimeter wall, the datapack/governance, the master package and git. **Do not run git. Do not edit files other than your own listed below.**
 
 ## Read first (in this order)
 1. `docs/vanguard/MASTER_SPEC_SECTIONS_01-22.md` (owner's spec, your section) and `docs/vanguard/spec/*` (01_MASTER_SPEC, 02_BUILDINGS.json, 03_MECHANICS_AND_ACCEPTANCE.md = **your contract**, 04_GOVERNANCE).

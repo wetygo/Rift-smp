@@ -10,7 +10,7 @@ import make_fleet_model as M
 boxes = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "riftbrek", "fleet_boxes.json")))
 a, pal = S.hull()
 ok = True
-for kind in ("ship", "king"):
+for kind in ("ship", "queen"):
     exp = {}
     for y, z, x in zip(*np.nonzero(a)):
         n, p = pal[a[y, z, x]]

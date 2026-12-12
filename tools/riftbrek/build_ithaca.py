@@ -384,7 +384,7 @@ def palace(W, rng):
         for yy in (GY + 6, GY + 12):
             W.set(bx, yy, z0 + 6, "minecraft:purple_wall_banner[facing=south]")
     W.set(cx - 6, GY, z0 + 12, QZ)
-    sign(W, cx - 6, GY + 1, z0 + 12, ["THRONE HALL", "King Echo", "Royal level", ""], rot=0)
+    sign(W, cx - 6, GY + 1, z0 + 12, ["THRONE HALL", "Queen wetygo.wav", "Royal level", ""], rot=0)
     # four corner round towers + great central spire
     for (tx, tz) in ((x0 - 6, z0 - 6), (x1 + 6, z0 - 6), (x0 - 6, z1 + 6), (x1 + 6, z1 + 6)):
         tower_round(W, tx, tz, 9, 110, 20)
@@ -479,7 +479,7 @@ def royal_vault(W, cx, z0):
 
 # --------------------------------------------------------------------------------------------- faction HQs / civic
 HQS = [  # key, label lines, tier, angle, glass, wall, trim, pad
-    ("birds", ["THE BIGGEST BIRDS", "Royal guard", "King Echo"], "birds", 300, PG, BRK, GLOW, "birds"),
+    ("birds", ["THE BIGGEST BIRDS", "Royal guard", "Queen wetygo.wav"], "birds", 300, PG, BRK, GLOW, "birds"),
     ("abstracters", ["ABSTRACTERS", "Combat Wing", "Training"], "abstracters", 30, "minecraft:gray_stained_glass", DB, GLOW, "abstracters"),
     ("wildcards", ["WILDCARDS", "Engineering", "Workshops"], "wildcards", 150, LG, BRK, GLOW, "wildcards"),
     ("veil", ["VEIL", "Covert Wing", "members only"], "veil", 210, "minecraft:black_stained_glass", BLK, "minecraft:blue_ice", "veil"),

@@ -15,7 +15,7 @@ w = L.append
 w("# Half-Bloods district, twelve Olympian isles and the Pipeline South Annex (spec 05_OLYMPIAN_ISLES)")
 w("")
 w("Source: `RIFTBREK_VANGUARD_MASTER_PACKAGE_NO_LEGACY_BUILDS.zip` (01_MASTER_SPEC, 03_MECHANICS_AND_ACCEPTANCE, 05_OLYMPIAN_ISLES). Scope chosen by the owner: **Pipeline expansion + twelve isles + the Half-Bloods district building**. "
-  "The rest of the 8-faction capital / King's Castle of that spec was NOT rebuilt in this stage (the existing HQ stays as it is).")
+  "The rest of the 8-faction capital / Queen's Castle of that spec was NOT rebuilt in this stage (the existing HQ stays as it is).")
 w("")
 w("**Status words (from the spec): not started / built / static checked / runtime passed / failed.** Everything below is *built + static checked* unless a row says *runtime passed*; "
   "no machine here is claimed to be functional beyond what the test report shows.")

@@ -748,8 +748,8 @@ Macro functions take a compound argument. Use exact Minecraft names; the player 
 | `riftbrek:admin/forceload_remove_do` | internal - do not call by hand |
 | `riftbrek:admin/gate_test` | public (player/OP) |
 | `riftbrek:admin/incident` | public (player/OP) |
-| `riftbrek:admin/king_off` | internal - do not call by hand |
-| `riftbrek:admin/king_on` | internal - do not call by hand |
+| `riftbrek:admin/queen_off` | internal - do not call by hand |
+| `riftbrek:admin/queen_on` | internal - do not call by hand |
 | `riftbrek:admin/leader` | public (player/OP) |
 | `riftbrek:admin/leader_apply` | internal - do not call by hand |
 | `riftbrek:admin/lockdown_off` | public (player/OP) |
@@ -861,7 +861,7 @@ Macro functions take a compound argument. Use exact Minecraft names; the player 
 | `riftbrek:door/wildcards` | command-block only |
 | `riftbrek:door/wildcards_w12` | command-block only |
 | `riftbrek:door/wildcards_w6` | command-block only |
-| `riftbrek:fleet/despawn_king` | internal - do not call by hand |
+| `riftbrek:fleet/despawn_queen` | internal - do not call by hand |
 | `riftbrek:fleet/despawn_ship1` | internal - do not call by hand |
 | `riftbrek:fleet/despawn_ship2` | internal - do not call by hand |
 | `riftbrek:fleet/despawn_ship3` | internal - do not call by hand |
@@ -870,9 +870,9 @@ Macro functions take a compound argument. Use exact Minecraft names; the player 
 | `riftbrek:fleet/despawn_ship6` | internal - do not call by hand |
 | `riftbrek:fleet/despawn_ship7` | internal - do not call by hand |
 | `riftbrek:fleet/despawn_ship8` | internal - do not call by hand |
-| `riftbrek:fleet/model_king` | internal - do not call by hand |
+| `riftbrek:fleet/model_queen` | internal - do not call by hand |
 | `riftbrek:fleet/model_ship` | internal - do not call by hand |
-| `riftbrek:fleet/move_king` | internal - do not call by hand |
+| `riftbrek:fleet/move_queen` | internal - do not call by hand |
 | `riftbrek:fleet/move_ship1` | internal - do not call by hand |
 | `riftbrek:fleet/move_ship2` | internal - do not call by hand |
 | `riftbrek:fleet/move_ship3` | internal - do not call by hand |
@@ -881,7 +881,7 @@ Macro functions take a compound argument. Use exact Minecraft names; the player 
 | `riftbrek:fleet/move_ship6` | internal - do not call by hand |
 | `riftbrek:fleet/move_ship7` | internal - do not call by hand |
 | `riftbrek:fleet/move_ship8` | internal - do not call by hand |
-| `riftbrek:fleet/spawn_king` | internal - do not call by hand |
+| `riftbrek:fleet/spawn_queen` | internal - do not call by hand |
 | `riftbrek:fleet/spawn_ship1` | internal - do not call by hand |
 | `riftbrek:fleet/spawn_ship2` | internal - do not call by hand |
 | `riftbrek:fleet/spawn_ship3` | internal - do not call by hand |

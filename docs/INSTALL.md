@@ -13,7 +13,7 @@ Minecraft Java 1.21.11. Back up your world first, and close it / stop the server
 3. Copy `RIFTBREK_Vanguard_Datapack.zip` (unzipped NOT) into `<world>/datapacks/`, then `/reload` (`/datapack list enabled` shows `file/RIFTBREK_Vanguard_Datapack.zip`).
 4. Servers: `enable-command-block=true` in `server.properties`, restart. Once: `/gamerule command_block_output false`.
 5. As OP, once: `/function riftbrek:admin/origin {x:8192,z:8192}`, `/function riftbrek:admin/forceload` (HQ machines + the cargo corridor), `/function riftbrek:mail/forceload` (mail posts).
-6. Look around: `/tp @s 8575 77 8962` (HQ gate), `/tp @s 8884 77 8300` (a sky-dock tower), docs/SKYFLEET.md for the fleet, flying ships (`/function riftbrek:admin/fleet_on` then `king_on`), mail posts, lava windows.
+6. Look around: `/tp @s 8575 77 8962` (HQ gate), `/tp @s 8884 77 8300` (a sky-dock tower), docs/SKYFLEET.md for the fleet, flying ships (`/function riftbrek:admin/fleet_on` then `queen_on`), mail posts, lava windows.
 Then continue with section 5 (first-run configuration) below.
 
 ---
@@ -58,7 +58,7 @@ Command blocks and hoppers only run in loaded chunks. Stand nearby or `/forceloa
 (`admin/forceload_off` undoes it.) Keeps sorters, industry, synthesis hall, checkpoint and the blimp lane running when nobody is close.
 
 ## 4c. Flying ships
-The old rideable blimp was removed. The flying fleet and the KING BLIMP are `/function riftbrek:admin/king_on`, `fleet_on`, `fleet_off` (see docs/SKYFLEET.md).
+The old rideable blimp was removed. The flying fleet and the QUEEN BLIMP are `/function riftbrek:admin/queen_on`, `fleet_on`, `fleet_off` (see docs/SKYFLEET.md).
 
 ## 5. First-run configuration (as OP)
 ```

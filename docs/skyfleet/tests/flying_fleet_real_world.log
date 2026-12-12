@@ -9,10 +9,10 @@ carrier z over time (phase 0 wait / 1 out / 2 turn / 3 back):
   8368.1 (phase 3, returning)  -> snaps back to the dock and repeats
 Straight line only: no orbit, no curve.
 
-ALL 9 together (fleet_forceload, fleet_on, king_on; server badly overloaded, so timing is slow but behaviour is what is checked)
+ALL 9 together (fleet_forceload, fleet_on, queen_on; server badly overloaded, so timing is slow but behaviour is what is checked)
 Carrier z at sample 1 -> sample 2 (x and y never changed = straight line):
   ship1 8309.7 -> 8280.5 (back at dock)   ship2 8647.3 -> 8608.5 (back at dock)
   ship3 8328.9 -> 8280.5 (dock)           ship4 8666.1 -> 8608.5 (dock)
   ship5 8468.1 -> 8400.5 (dock)           ship6 8769.7 -> 8692.5 (dock)
   ship7 8487.3 -> 8400.5 (dock)           ship8 8788.9 -> 8699.7 (returning)
-  king  8491.5 -> 8753.1 (outbound on its Y300 lane)
+  queen  8491.5 -> 8753.1 (outbound on its Y300 lane)

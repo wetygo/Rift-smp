@@ -1,0 +1,85 @@
+{
+  "schema": "riftbrek.royal_leadership_registry/1",
+  "edition": "Queen's Edition",
+  "supersedes": "all earlier identity statements",
+  "server": "RIFT SMP",
+  "organization": "RIFTBREK Vanguard",
+  "supreme_sovereign": {
+    "title": "Queen",
+    "username": "wetygo.wav",
+    "pronouns": "she/her",
+    "clearance": "CL-5",
+    "zone": "E",
+    "faction": "The Biggest Birds",
+    "faction_id": "birds",
+    "primary_ruler": true,
+    "owns": [
+      "Queen's Castle"
+    ],
+    "titles": [
+      "Supreme Sovereign of the RIFTBREK Vanguard",
+      "Ruler of the RIFT SMP",
+      "Leader of The Biggest Birds",
+      "Owner of Queen's Castle"
+    ],
+    "datapack": {
+      "tag": "rb_royal",
+      "scoreboard": {
+        "rb_clear": 5
+      },
+      "command": "/rift royal <player>"
+    },
+    "permissions": [
+      "queen_castle_ownership",
+      "queen_command_center",
+      "queen_private_floor_birds_f11",
+      "queen_private_storage",
+      "queen_royal_vault",
+      "queen_personal_equipment",
+      "queen_royal_transportation",
+      "queen_royal_airship",
+      "queen_royal_skybridge",
+      "queen_emergency_controls",
+      "queen_royal_identity_verification",
+      "queen_admin",
+      "queen_faction_oversight",
+      "queen_council_of_olympus_authority"
+    ],
+    "authorization": "server-side only (rb_royal tag, rb_clear score, operator status); books/titles/display names never grant admin"
+  },
+  "king": {
+    "title": "King",
+    "status": "vacant",
+    "username": "N/A",
+    "holder": null,
+    "clearance": null,
+    "tags": [],
+    "credentials": [],
+    "permissions": [],
+    "equipment": [],
+    "castle": null,
+    "floors": [],
+    "outranks_queen": false,
+    "inherits_queen_exclusive_permissions": false,
+    "appointment": "only by the Queen in writing (RVP-011/RVP-035); must be a new explicitly scoped role"
+  },
+  "royal_faction": "The Biggest Birds",
+  "royal_residence": "Queen's Castle",
+  "identifier_migration": {
+    "king_on": "queen_on",
+    "king_off": "queen_off",
+    "spawn_king": "spawn_queen",
+    "despawn_king": "despawn_queen",
+    "move_king": "move_queen",
+    "model_king": "model_queen",
+    "rb_king": "rb_queen",
+    "rb_flpart_king": "rb_flpart_queen",
+    "#A_king/#P_king/#T_king/#X_king": "#A_queen/#P_queen/#T_queen/#X_queen",
+    "/rift king": "/rift queen"
+  },
+  "preserved": [
+    "Kingdom (unchanged)",
+    "RIFT SMP name/branding",
+    "8 factions, 9 buildings, 157 floors, 12 isles, 14 temple dedications, 32 creator rooms, 8 Nexus departments"
+  ]
+}

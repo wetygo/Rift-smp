@@ -193,27 +193,27 @@ PASS door/public      Revoked         open=False expected=False
 PASS door/public      Visitor         open=True expected=True
 PASS door/public      VisitorExpired  open=False expected=False
 PASS door/public      M_birds         open=True expected=True
-PASS door/public      King            open=True expected=True
+PASS door/public      Queen            open=True expected=True
 PASS door/public      Suspended       open=False expected=False
 PASS door/member      Visitor         open=False expected=False
 PASS door/member      M_birds         open=True expected=True
-PASS door/member      King            open=True expected=True
+PASS door/member      Queen            open=True expected=True
 PASS door/leader      M_birds         open=False expected=False
 PASS door/leader      LeaderBirds     open=True expected=True
-PASS door/leader      King            open=True expected=True
+PASS door/leader      Queen            open=True expected=True
 PASS door/royal       LeaderBirds     open=False expected=False
 PASS door/royal       M_birds         open=False expected=False
-PASS door/royal       King            open=True expected=True
+PASS door/royal       Queen            open=True expected=True
 PASS door/royal       M_veil          open=False expected=False
 PASS door/birds       M_birds         open=True expected=True
 PASS door/birds       M_unstables     open=False expected=False
 PASS door/birds       M_veil          open=False expected=False
-PASS door/birds       King            open=True expected=True
+PASS door/birds       Queen            open=True expected=True
 PASS door/birds       Visitor         open=False expected=False
 PASS door/veil        M_veil          open=True expected=True
 PASS door/veil        M_birds         open=False expected=False
 PASS door/veil        LeaderBirds     open=False expected=False
-PASS door/veil        King            open=True expected=True
+PASS door/veil        Queen            open=True expected=True
 PASS door/veil        Stranger        open=False expected=False
 PASS door/archivist   M_archivist     open=True expected=True
 PASS door/archivist   M_wildcards     open=False expected=False
@@ -224,9 +224,9 @@ PASS LOCKDOWN door/member   M_birds      open=False expected=False
 PASS LOCKDOWN door/birds    M_birds      open=False expected=False
 PASS LOCKDOWN door/leader   LeaderBirds  open=False expected=False
 PASS LOCKDOWN door/veil     M_veil       open=False expected=False
-PASS LOCKDOWN door/royal    King         open=True expected=True
-PASS LOCKDOWN door/public   King         open=True expected=True
-PASS LOCKDOWN door/birds    King         open=True expected=True
+PASS LOCKDOWN door/royal    Queen         open=True expected=True
+PASS LOCKDOWN door/public   Queen         open=True expected=True
+PASS LOCKDOWN door/birds    Queen         open=True expected=True
 == 12-wide gate, one authorised + one stranger standing together (tailgating is possible by design: documented)
 PASS gate w12 opens for visitor
 PASS gate w12 stays shut for stranger

@@ -1,4 +1,4 @@
-"""KING'S CASTLE (spec section 02): 320 x 320, 10 aboveground floors (F1-F10) + 16 underground levels (B1-B16, 8 blocks each: stand y = 141 - 8 k), rooftop airship hangar + dock,
+"""QUEEN'S CASTLE (spec section 02): 320 x 320, 10 aboveground floors (F1-F10) + 16 underground levels (B1-B16, 8 blocks each: stand y = 141 - 8 k), rooftop airship hangar + dock,
 royal skybridge stub on F10 toward Birds F11, command-controlled security doors, emergency controls, functional End portal chamber (B12), Nether portal (B11).
 usage: python -m riftbrek.vg_castle <outdir>      Status of every system: docs/vanguard/buildings/castle.md"""
 import os, sys, math, json
@@ -38,7 +38,7 @@ def f1(b, y, k):
     for x in range(b.ix0 + 20, b.ix1 - 20, 16):
         W.fill(x, y, zc + 40, x + 6, y, zc + 40, "minecraft:quartz_block"); W.fill(x, y + 1, zc + 40, x + 6, y + 1, zc + 40, "minecraft:quartz_slab[type=bottom,waterlogged=false]")
         lectern(W, x + 3, y + 2, zc + 40)
-    sign(W, cx, y, zc + 30, ["KING'S CASTLE", "reception - credential desk", "checkpoint ahead", ""], rot=0)
+    sign(W, cx, y, zc + 30, ["QUEEN'S CASTLE", "reception - credential desk", "checkpoint ahead", ""], rot=0)
     b.sites["F1 reception"] = (cx, y, zc + 24)
     b.sites["F1 secured side"] = (cx, y, zc - 10)
     b.sites["F1 stair A"] = (b.wells["A"][0] + 1, y, b.wells["A"][1] - 2)
@@ -79,7 +79,7 @@ def f2(b, y, k):
             W.set(bx + (9 if side < 0 else 0), y + 6, z, "minecraft:polished_blackstone_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]")
         for kk in range(5):                                                                       # balcony stairs: 5 steps rising toward the wall
             W.set(bx + (kk if side < 0 else 9 - kk), y + kk, z0 + 20 - 1 if False else z0 + 19, stairs("polished_blackstone_brick", "east" if side < 0 else "west"))
-    sign(W, cx - 4, y, b.iz1 - 24, ["GRAND THRONE ROOM", "King wetygo.wav", "", ""], rot=0)
+    sign(W, cx - 4, y, b.iz1 - 24, ["GRAND THRONE ROOM", "Queen wetygo.wav", "", ""], rot=0)
     b.sites["F2 nave"] = (cx, y, z0 + 40)
     b.sites["F2 throne front"] = (cx, y, z0 + 18)
 
@@ -90,7 +90,7 @@ def f3(b, y, k):
     room(W, cx - 70, y, b.iz0 + 20, 140, 60, 9, WHITE, "south", door_w=7)
     for x in range(cx - 66, cx + 66, 6):                                                          # armory racks: chests as lockers + display cases (glass + wool)
         chest(W, x, y, b.iz0 + 22); W.fill(x, y, b.iz0 + 58, x + 2, y + 2, b.iz0 + 58, "minecraft:tinted_glass")
-    # kit distribution pad (standard Birds kit via the existing datapack function; the King's personal royal kit has no datapack function yet - requested in the doc)
+    # kit distribution pad (standard Birds kit via the existing datapack function; the Queen's personal royal kit has no datapack function yet - requested in the doc)
     px, pz = cx, b.iz0 + 90
     W.set(px, y - 1, pz, "minecraft:purple_glazed_terracotta[facing=north]") if False else None
     C.cmdblock(W, px, y - 2, pz, "function riftbrek:kit/pad_birds")
@@ -244,7 +244,7 @@ def f10(b, y, k):
     for xx in (cx - 24, cx + 24):
         W.fill(xx, y - 13, b.iz1 + 11, xx, y - 2, b.iz1 + 11, "minecraft:polished_blackstone_bricks")
     W.fill(cx - 3, y, b.z1 - 4, cx + 3, y + 3, b.z1, 0)                                            # balcony door (through the 3 thick outer wall)
-    sign(W, cx, y, b.iz0 + 12, ["ROYAL PENTHOUSE", "King wetygo.wav", "", ""], rot=0)
+    sign(W, cx, y, b.iz0 + 12, ["ROYAL PENTHOUSE", "Queen wetygo.wav", "", ""], rot=0)
     b.sites["F10 penthouse"] = (cx, y, b.iz0 + 60)
     b.sites["F10 balcony"] = (cx, y, b.iz1 + 6)
     # skybridge stub on the NORTH wall (toward Birds F11): a glass-roofed corridor from the north wall to the canvas edge at stand y = F10

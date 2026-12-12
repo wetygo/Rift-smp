@@ -1,6 +1,6 @@
 # The Biggest Birds (B.I.R.D.S.) - Vanguard HQ, spec section 03
 
-Leader: King wetygo.wav. Generator `tools/riftbrek/vg_birds.py` (`PYTHONPATH=tools python3 -m riftbrek.vg_birds <outdir>`), outputs in `$SP/vg/birds/` (`RIFTBREK_VG_BIRDS.litematic`, `.sites.json`, `camp_walk.log`, `audit_mechanics.log`, `*_live*.log`).
+Leader: Queen wetygo.wav. Generator `tools/riftbrek/vg_birds.py` (`PYTHONPATH=tools python3 -m riftbrek.vg_birds <outdir>`), outputs in `$SP/vg/birds/` (`RIFTBREK_VG_BIRDS.litematic`, `.sites.json`, `camp_walk.log`, `audit_mechanics.log`, `*_live*.log`).
 
 ## Coordinates
 * Canvas 288 x 384 x 288, origin world (X 7824, Z 13936), footprint 224 x 224 (canvas 32..255), cell centre (7968, 14080). Local y = world y + 64.
@@ -21,7 +21,7 @@ Leader: King wetygo.wav. Generator `tools/riftbrek/vg_birds.py` (`PYTHONPATH=too
 | F8 | diplomatic hall (conference table, lecterns), treaty room with five vault chests | |
 | F9 | government chamber: tiered semicircular seating, podium, concealed redstone lighting | |
 | F10 | executive offices, boardroom | |
-| F11 | King's floor: royal lounge, office, bedroom suite, vault behind hidden bookcase door, iron-door gates on both stair lobbies, royal security door (tier royal) before the skybridge, roof stair | |
+| F11 | Queen's floor: royal lounge, office, bedroom suite, vault behind hidden bookcase door, iron-door gates on both stair lobbies, royal security door (tier royal) before the skybridge, roof stair | |
 | B1 | credential verification hall, desks, security door (tier birds), maintenance locker bays | |
 | B2 | automatic sorter core + archive pods | |
 | B3 | bulk storage aisles (barrels, chests), shulker bench | MODEL only |

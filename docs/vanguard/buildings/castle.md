@@ -1,4 +1,4 @@
-# King's Castle (spec section 02) — built by the lead
+# Queen's Castle (spec section 02) — built by the lead
 
 World: canvas X 7776..8159, Z 14400..14783 (cell centre 7968 / 14592); footprint 320×320 = X 7808..8127, Z 14432..14751. 10 floors above (stand y world = 77 + 13(F-1); F10 = 194, roof 207), 16 below (stand y world = 77 - 8k; B16 = -51). Main entrance south (z 14751). Code: `tools/riftbrek/vg_castle.py`, framework `vg_common.py`.
 
@@ -6,7 +6,7 @@ World: canvas X 7776..8159, Z 14400..14783 (cell centre 7968 / 14592); footprint
 |---|---|---|
 | F1 | reception desks, credential checkpoint wall with a command-controlled 12-wide security door (`door/member_w12`), one-way emergency exit button door | built; walk-checked; **door function not yet live-tested** |
 | F2 | grand throne room: throne on a 3-step dais, nave 29 wide kept empty, columns only along the sides, balconies | built; walk-checked (throne front reachable, nave clear by construction) |
-| F3 | armory lockers, display cases, kit pad (`kit/pad_birds`; the King's personal royal kit has no datapack function yet - requested) | built; pad function exists, not live-tested here |
+| F3 | armory lockers, display cases, kit pad (`kit/pad_birds`; the Queen's personal royal kit has no datapack function yet - requested) | built; pad function exists, not live-tested here |
 | F4 | kitchen (smokers/furnaces/barrels), banquet tables, stage | built |
 | F5 | 8 guest suites (bed, chest, lounge, dining) | built, 8/8 reachable |
 | F6 | royal gardens: flower beds, four sealed fountains, cherry trees | built |
@@ -14,7 +14,7 @@ World: canvas X 7776..8159, Z 14400..14783 (cell centre 7968 / 14592); footprint
 | F8 | library (shelf aisles, 9-wide nave), enchanting stations (2-high shelf ring with an air gap) | built |
 | F9 | command: map wall, communications desks, **emergency controls** (buttons → `lockdown/console_on/off`, `alarm/all`, `alarm/reset`) | built; consoles are the proven map-room pattern; lockdown functions exist |
 | F10 | penthouse: bedroom, lounge, dressing, displays, balcony; skybridge stub toward Birds F11; roof ladder | built, walk-checked |
-| roof | open-front airship hangar 120×70, clear height 34, dock platform with sign | built (static). The *working* royal blimp = the display-entity king ship of the sky fleet; a castle-specific flight is NOT wired |
+| roof | open-front airship hangar 120×70, clear height 34, dock platform with sign | built (static). The *working* royal blimp = the display-entity queen ship of the sky fleet; a castle-specific flight is NOT wired |
 | B1 | security & credentials: verification cells, royal security door (`door/royal_w6`) | built, not live-tested |
 | B2–B5, B15 | personal storage intake / sorting / bulk / shulker / backup | **models** (chests, hoppers, barrels in rows). No sorter logic tested here; the generic sorter core is documented in the Archivist doc |
 | B6 | royal vault | built |

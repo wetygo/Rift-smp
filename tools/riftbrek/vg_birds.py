@@ -523,7 +523,7 @@ def F10(b, y, k):
 
 
 def F11(b, y, k):
-    """King's exclusive floor: lounge (hall), office, bedroom suite, vault with a hidden bookcase door, skybridge corridor through the south wall to the canvas edge (flat at F11 stand y; the lead's connector continues), roof-access stair."""
+    """Queen's exclusive floor: lounge (hall), office, bedroom suite, vault with a hidden bookcase door, skybridge corridor through the south wall to the canvas edge (flat at F11 stand y; the lead's connector continues), roof-access stair."""
     W = b.W
     hall(W, y, 12, doors="ns")
     aisle_carpet(W, y)
@@ -532,7 +532,7 @@ def F11(b, y, k):
         for dz in (-6, 0, 6):
             W.set(cx + dx, y, 150 + dz, V.stairs("quartz", "east" if dx < 0 else "west"))
     W.fill(cx - 3, y, 130, cx + 3, y, 132, "minecraft:polished_blackstone_slab[type=top,waterlogged=false]")
-    C.sign(W, cx, y, 124, ["ROYAL LOUNGE", "King wetygo.wav", "private floor", ""], rot=0)
+    C.sign(W, cx, y, 124, ["ROYAL LOUNGE", "Queen wetygo.wav", "private floor", ""], rot=0)
     for (xa, xb) in ((35, 68), (220, 252)):                              # the two stair lobbies are gated with iron doors
         W.fill(xa, y, 220, xb, y + 4, 220, WH)
         xs = xb if xa == 35 else xa
@@ -540,7 +540,7 @@ def F11(b, y, k):
         gx = (xa + xb) // 2
         V.door_block(W, gx, y, 220, "south", "right" if False else "left") if False else None
         V.door_block(W, gx, y, 220, "south"); V.door_block(W, gx + 1, y, 220, "south")
-        C.sign(W, gx + 3, y, 222, ["KING'S FLOOR", "authorised only", "", ""], rot=0)
+        C.sign(W, gx + 3, y, 222, ["QUEEN'S FLOOR", "authorised only", "", ""], rot=0)
     c11 = cellr(1, 1)
     rbox(W, c11, y, 8, doors=("e",))
     pod_office(W, (c11[0] + 3, c11[1] + 3, c11[2] - 3, c11[3] - 3), y, "e")
@@ -564,7 +564,7 @@ def F11(b, y, k):
         V.chest(W, 192 + i * 3, y, 80, "south")
     V.chest(W, 192, y, 90, "north")
     W.set(200, y, 96, "minecraft:ender_chest[facing=south,waterlogged=false]")
-    C.sign(W, 198, y, 92, ["ROYAL VAULT", "King only", "", ""], rot=0)
+    C.sign(W, 198, y, 92, ["ROYAL VAULT", "Queen only", "", ""], rot=0)
     fill_cells(b, y, 7, "lounge", skip=((0, 5), (5, 5), (1, 1), (1, 4), (4, 1), (4, 2)))
     z1 = b.z1                                                            # skybridge
     for x in range(141, 148):
@@ -585,7 +585,7 @@ def F11(b, y, k):
         for x in (cx - 4, cx + 4):
             for yy in range(V.G + 1, y - 1):
                 W.set(x, yy, z, BRK)
-    C.sign(W, cx + 2, y, z1 + 4, ["ROYAL SKYBRIDGE", "to the King's Castle F10", "(private)", ""], rot=0)
+    C.sign(W, cx + 2, y, z1 + 4, ["ROYAL SKYBRIDGE", "to the Queen's Castle F10", "(private)", ""], rot=0)
     b.sites["F11 skybridge end"] = (cx, y, b.sz - 2)
     b.sites["F11 royal gate"] = (cx, y, 224)
     b.notes.append("skybridge end: canvas (%d,%d,%d) = world (%d,%d,%d); flat at F11 stand, 7 wide (x %d..%d), glass roof y+4" % (cx, y, b.sz - 1, b.ox + cx, y - 64, b.oz + b.sz - 1, b.ox + cx - 3, b.ox + cx + 3))
@@ -689,7 +689,7 @@ def B5(b, y, k):
         W.set(cx - 12, y + 5, z, LAMP); W.set(cx + 12, y + 5, z, LAMP)
     for lx in range(cx - 12, cx + 13, 6):
         W.set(lx, y + 5, cz - 12, LAMP); W.set(lx, y + 5, cz + 12, LAMP)
-    C.sign(W, cx, y, cz + 6, ["ROYAL TUNNELS", "south: King's Castle", "N / E / W reserved", ""], rot=0)
+    C.sign(W, cx, y, cz + 6, ["ROYAL TUNNELS", "south: Queen's Castle", "N / E / W reserved", ""], rot=0)
     C.sign(W, cx + 2, y, b.sz - 6, ["TO THE CASTLE", "private royal tunnel", "", ""], rot=0)
     fill_cells(b, y, 6, "locker", skip=((0, 0),) + CENTRE_CROSS)
     b.sites["B5"] = (cx, y, cz + 8)

@@ -3,7 +3,7 @@
 **Books:** Royal · Leader · Member · Anonymous Veil · Visitor · Temporary. A book is a *receipt*. **Doors, kits and registries check the player's server-side tags and scores, never the item** (RVP-002).
 Fields: Minecraft username · Discord username *with consent* · faction · rank · clearance · credential ID · issuer · status. Veil: anonymous operative ID, clearance, status; the name↔ID map is a leader-only registry.
 
-## Operator (King / leaders)
+## Operator (Queen / leaders)
 * `/rift register <player> <discord> <faction>` — factions: birds, unstables, abstracters, veil, archivist, wildcards, **halfbloods, nexus**.
 * `/rift leader|unleader|royal|unroyal|revoke|restore|visitor|incident <player>` · `/rift whois <id>`
 * `/rift idbook <player> <rank> [discord]` — rank visitor/member/leader/royal. Same player = same ID.

@@ -7,7 +7,7 @@ Reference implementation: `dist/RIFTBREK_Vanguard_Datapack.zip` (763 functions, 
 Server-side "operating system" for the RIFTBREK Vanguard headquarters (a huge base with six factions): identity/credentials, access-controlled doors, kits, anonymity for one faction (Veil), messaging, lockdown, item sorting and farms, a moving blimp, and a member-quarters system (alarms, mail, privacy, launchers). The base itself is a schematic; the pack drives it through command blocks, entities and storage.
 
 Factions (key / name / code / team colour): `birds` The Biggest Birds BB light_purple · `unstables` The Unstables UN blue · `abstracters` Abstracters AB dark_gray · `veil` Veil VL dark_purple · `archivist` The Archivist AR white · `wildcards` Wildcards WC aqua.
-Clearance ladder (`rb_clear`): 1 visitor · 2 member · 4 leader · 5 royal. The King / owner ("wetygo") is Royal.
+Clearance ladder (`rb_clear`): 1 visitor · 2 member · 4 leader · 5 royal. The Queen / owner ("wetygo") is Royal.
 
 ## 2. State
 Scoreboards (all `dummy` except the trigger): `rb_cred` credential id (0 = none/suspended) · `rb_clear` clearance · `rb_role` faction number 1–6 · `rb_id` (+ fake player `#NEXT` = next id, starts 1000) · `rb_visitor` guest minutes/ticks left · `rb_kit`, `rb_lastkit` kit cooldown · `rb_issued`, `rb_denied`, `rb_incident` counters · `rb_lock` (`#GLOBAL` = lockdown flag) · `rb_msg` (`#VER` bulletin version, `#NEW`/`#INT` timers) · `rb_msgcd` message rate limit (2 s) · `rb_cbs` chunk-ban cooldown · `rb_bl` blimp (`#ON`, `#SPAWNED`, `#PH`, `#T`) · `rb_const` constants (#20 #200 #100 #2 #600) · **`rb_req` = `trigger`** (re-`enable`d for every player every tick).

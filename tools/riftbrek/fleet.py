@@ -1,17 +1,17 @@
 """FLYING FLEET (data pack): the symmetric Airlander 10 as block_display models riding an invisible carrier that is moved along a closed path.
-  * 8 patrol ships (brand livery: purple / light blue / black) on a ring of radius 250 round the HQ centre, KING BLIMP (2x size, purple + black) on a slow inner loop,
+  * 8 patrol ships (brand livery: purple / light blue / black) on a ring of radius 250 round the HQ centre, QUEEN BLIMP (2x size, purple + black) on a slow inner loop,
     all at Y 300 (above the 298 spire and above the docks).  The ships fly NOSE-FIRST and bank round the curves: the carrier follows 192 short straight segments per lap and every segment re-aims the whole model (entity yaw).
-  * ~2,300 display entities per ship: start with the king and 1-2 patrol ships and watch TPS.   Absolute coordinates: HQ origin = world X/Z 8192.
-Commands (OP):  /function riftbrek:admin/king_on  | king_off | fleet_on (2 ships) | fleet_all_on (8) | fleet_off | fleet_ship_<1..8>_on | fleet_ship_<1..8>_off | fleet_forceload
+  * ~2,300 display entities per ship: start with the queen and 1-2 patrol ships and watch TPS.   Absolute coordinates: HQ origin = world X/Z 8192.
+Commands (OP):  /function riftbrek:admin/queen_on  | queen_off | fleet_on (2 ships) | fleet_all_on (8) | fleet_off | fleet_ship_<1..8>_on | fleet_ship_<1..8>_off | fleet_forceload
 """
 import json, math, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CX, CZ, Y = 8575, 8575, 300
 SEG = 192                        # straight segments per lap (a segment is 1-2 degrees of the circle, so the ships turn smoothly)
-# (radius, direction +1 clockwise / -1 anticlockwise, ticks per segment) per ship: two rings flown in opposite directions, king on the inside loop
+# (radius, direction +1 clockwise / -1 anticlockwise, ticks per segment) per ship: two rings flown in opposite directions, queen on the inside loop
 RINGS = [(260, 1, 20), (340, -1, 26)]
-KING = (100, 1, 20)
+QUEEN = (100, 1, 20)
 def _summons(boxes, s):
     out = []
     for (nm, props, x, y, z, sx, sy, sz) in boxes:
@@ -39,12 +39,12 @@ def yaw(dx, dz):
 def add(P):
     boxes = json.load(open(os.path.join(HERE, "fleet_boxes.json")))
     P.fn("fleet/model_ship", ["# summons the patrol-ship model (tag rb_fl_new) at the executing position"] + _summons(boxes["ship"], 1))
-    P.fn("fleet/model_king", ["# summons the KING BLIMP model, 2x size (tag rb_fl_new) at the executing position"] + _summons(boxes["king"], 2))
+    P.fn("fleet/model_queen", ["# summons the QUEEN BLIMP model, 2x size (tag rb_fl_new) at the executing position"] + _summons(boxes["queen"], 2))
     ships = []
     for k in range(8):                                                   # odd ships on the outer ring (anticlockwise), even on the inner ring (clockwise), 4 per ring
         R, d, T = RINGS[k % 2]
         ships.append(dict(i=k + 1, R=R, d=d, T=T, n=4, k=k // 2, model="ship", name="ship%d" % (k + 1)))
-    ships.append(dict(i=9, R=KING[0], d=KING[1], T=KING[2], n=1, k=0, model="king", name="king"))
+    ships.append(dict(i=9, R=QUEEN[0], d=QUEEN[1], T=QUEEN[2], n=1, k=0, model="queen", name="queen"))
     P.fn("fleet/init", ["scoreboard objectives add rb_fl dummy"])
     tick_lines, on_all, off_all = [], [], []
     for sh in ships:
@@ -78,22 +78,22 @@ def add(P):
         lines.append(f"execute if score #T_{nm} rb_fl matches {SEG * T}.. run scoreboard players set #T_{nm} rb_fl 0")
         P.fn("fleet/move_" + nm, lines)
         tick_lines.append(f"execute if score #A_{nm} rb_fl matches 1 run function riftbrek:fleet/move_{nm}")
-        P.fn(f"admin/fleet_{'king' if nm == 'king' else 'ship_%d' % sh['i']}_on", [f"function riftbrek:fleet/spawn_{nm}"])
-        P.fn(f"admin/fleet_{'king' if nm == 'king' else 'ship_%d' % sh['i']}_off", [f"function riftbrek:fleet/despawn_{nm}"])
+        P.fn(f"admin/fleet_{'queen' if nm == 'queen' else 'ship_%d' % sh['i']}_on", [f"function riftbrek:fleet/spawn_{nm}"])
+        P.fn(f"admin/fleet_{'queen' if nm == 'queen' else 'ship_%d' % sh['i']}_off", [f"function riftbrek:fleet/despawn_{nm}"])
         (off_all if True else None).append(f"function riftbrek:fleet/despawn_{nm}")
-        if nm != "king":
+        if nm != "queen":
             on_all.append(f"function riftbrek:fleet/spawn_{nm}")
     P.fn("fleet/tick", tick_lines)
-    P.fn("admin/king_on", ["# OP ONLY. The KING BLIMP (2x, purple + black), ~2,100 display entities, inner loop at Y 300.", "function riftbrek:fleet/spawn_king"])
-    P.fn("admin/king_off", ["function riftbrek:fleet/despawn_king"])
-    P.fn("admin/fleet_on", ["# OP ONLY. A squadron of 2 patrol ships on opposite sides of the ring (~4,600 display entities). Add admin/king_on for the king."] +
+    P.fn("admin/queen_on", ["# OP ONLY. The QUEEN BLIMP (2x, purple + black), ~2,100 display entities, inner loop at Y 300.", "function riftbrek:fleet/spawn_queen"])
+    P.fn("admin/queen_off", ["function riftbrek:fleet/despawn_queen"])
+    P.fn("admin/fleet_on", ["# OP ONLY. A squadron of 2 patrol ships on opposite sides of the ring (~4,600 display entities). Add admin/queen_on for the queen."] +
          ["function riftbrek:fleet/spawn_ship1", "function riftbrek:fleet/spawn_ship5"])
-    P.fn("admin/fleet_all_on", ["# OP ONLY. EVERY blimp flying: 8 patrol ships + the KING (~20,000 display entities, about 7 TPS on a test server!). Prefer admin/fleet_on + admin/king_on."] +
-         on_all + ["function riftbrek:fleet/spawn_king"])
+    P.fn("admin/fleet_all_on", ["# OP ONLY. EVERY blimp flying: 8 patrol ships + the QUEEN (~20,000 display entities, about 7 TPS on a test server!). Prefer admin/fleet_on + admin/queen_on."] +
+         on_all + ["function riftbrek:fleet/spawn_queen"])
     P.fn("admin/fleet_off", off_all)
     # chunks along both paths stay loaded (a ship only moves while its carrier's chunk is loaded)
     chunks = set()
-    for R in (RINGS[0][0], RINGS[1][0], KING[0]):
+    for R in (RINGS[0][0], RINGS[1][0], QUEEN[0]):
         for i in range(SEG * 2):
             a = 2 * math.pi * i / (SEG * 2)
             for dx in (-16, 0, 16):

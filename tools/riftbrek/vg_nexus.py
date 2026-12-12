@@ -537,7 +537,7 @@ def F7(b, Y, k):
                 ("R", 0): ("F7 Liaison Archivist", ["lect", "book", "chest"], ["LIAISON", "ARCHIVIST", "", ""]),
                 ("R", 1): ("F7 Liaison Wildcards", ["lect", "book", "chest"], ["LIAISON", "WILDCARDS", "", ""]),
                 ("R", 2): ("F7 Liaison Half-Bloods", ["lect", "book", "chest"], ["LIAISON", "HALF-BLOODS", "", ""])})
-    for (x, nm, lines) in ((110, "F7 Liaison Veil", ["LIAISON", "VEIL", "", ""]), (190, "F7 Liaison Castle", ["LIAISON", "KING'S CASTLE", "", ""])):
+    for (x, nm, lines) in ((110, "F7 Liaison Veil", ["LIAISON", "VEIL", "", ""]), (190, "F7 Liaison Castle", ["LIAISON", "QUEEN'S CASTLE", "", ""])):
         rm(b, Y, x, 44, 28, 30, nm, "south", ["lect", "book", "chest"], lines=lines)
     # coordination table: ring of quartz with 12 chairs, project boards (lecterns) behind
     cx, cz = 160, 150
@@ -1022,7 +1022,7 @@ def B8(b, Y, k):
     W.fill(120, Y - 1, 120, 200, Y - 1, 200, PBB)
     for x in range(124, 197, 12):
         W.set(x, Y, 160, M("sea_lantern")) if False else None
-    for lbl, pos, rot in (("N -> KING'S CASTLE", (156, 40), 0), ("W -> WILDCARDS", (45, 156), 4), ("E -> VEIL", (275, 156), 12), ("S -> APRON / ENTRANCE", (156, 275), 8)):
+    for lbl, pos, rot in (("N -> QUEEN'S CASTLE", (156, 40), 0), ("W -> WILDCARDS", (45, 156), 4), ("E -> VEIL", (275, 156), 12), ("S -> APRON / ENTRANCE", (156, 275), 8)):
         C.sign(W, pos[0], Y, pos[1], ["SERVICE TUNNEL", lbl, "stub to canvas edge", "lead connects"], rot=rot)
     for x in range(124, 197, 12):
         C.sign(W, x, Y, 121, ["SERVICE TUNNEL", "inter-faction", "", ""], rot=0)

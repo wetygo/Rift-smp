@@ -1,6 +1,6 @@
 [
   {
-    "name": "King’s Castle",
+    "name": "Queen’s Castle",
     "proposed_footprint": [
       320,
       320
@@ -50,7 +50,7 @@
       224
     ],
     "aboveground": {
-      "F11": "King’s exclusive floor: lounge, office, vault, castle bridge",
+      "F11": "Queen’s exclusive floor: lounge, office, vault, castle bridge",
       "F10": "Executive offices",
       "F9": "Government chamber",
       "F8": "Diplomatic hall and treaties",
@@ -70,7 +70,7 @@
       "B5": "Royal tunnels"
     },
     "proposed_style": "Royal governmental palace",
-    "special": "F11 exclusively King; bridge to Castle F10; airship dock; Wildezz/Storage Tech storage",
+    "special": "F11 exclusively Queen; bridge to Castle F10; airship dock; Wildezz/Storage Tech storage",
     "colors": [
       "purple",
       "black",

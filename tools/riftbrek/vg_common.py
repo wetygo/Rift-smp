@@ -31,7 +31,7 @@ FH = 13
 TRANSIT_Y = 101
 SPEC = {
     # key: (title, cell (c, r), footprint (w, d), above, below, below_floor_height)
-    "castle":     ("King's Castle", (1, 1), (320, 320), 10, 16, 8),
+    "castle":     ("Queen's Castle", (1, 1), (320, 320), 10, 16, 8),
     "birds":      ("The Biggest Birds", (1, 0), (224, 224), 11, 5, 10),
     "unstables":  ("The Unstables", (2, 0), (224, 224), 10, 5, 10),
     "abstracters": ("Abstracters", (2, 1), (256, 256), 10, 5, 10),
