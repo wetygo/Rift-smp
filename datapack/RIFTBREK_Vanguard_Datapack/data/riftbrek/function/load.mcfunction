@@ -6,6 +6,7 @@ scoreboard objectives add rb_id dummy
 scoreboard objectives add rb_visitor dummy
 scoreboard objectives add rb_kit dummy
 scoreboard objectives add rb_lastkit dummy
+scoreboard objectives add rb_qkit dummy
 scoreboard objectives add rb_issued dummy
 scoreboard objectives add rb_denied dummy
 scoreboard objectives add rb_incident dummy
@@ -36,7 +37,7 @@ execute unless data storage riftbrek:registry roster run data modify storage rif
 data modify storage riftbrek:const factions set value {birds:1b,unstables:1b,abstracters:1b,veil:1b,archivist:1b,wildcards:1b,halfbloods:1b,nexus:1b}
 execute unless data storage riftbrek:registry players run data modify storage riftbrek:registry players set value {}
 execute unless data storage riftbrek:log entries run data modify storage riftbrek:log entries set value []
-data modify storage riftbrek:const ranks set value {visitor:1,member:2,leader:4,royal:5}
+data modify storage riftbrek:const ranks set value {visitor:0,member:1,specialist:2,officer:3,leader:4,royal:5}
 execute unless data storage riftbrek:ids players run data modify storage riftbrek:ids players set value {}
 execute unless data storage riftbrek:ids by_id run data modify storage riftbrek:ids by_id set value {}
 function riftbrek:setup/teams

@@ -6,8 +6,9 @@ scripted player states and checks the outcomes.  This tests the logic of the fil
 import re, sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 import validate
+from riftbrek import layout
 
-PACK = sys.argv[1] if len(sys.argv) > 1 else "../datapack/RIFTBREK_Vanguard_Datapack"
+PACK = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "../datapack/RIFTBREK_Vanguard_Datapack")
 IDS, TEXTS = validate.functions(PACK)
 
 
@@ -226,20 +227,20 @@ def door(tier, player, lock=0, w=1, others=()):
     return world.slot == "redstone_block"
 
 
-def member(f, extra=(), clr=2):
+def member(f, extra=(), clr=layout.CLR_MEMBER):
     return P("M_" + f, {"rb_member", "rb_" + f, *extra}, rb_clear=clr, rb_cred=1)
 
 
 stranger = P("Stranger")                                                              # has a stolen book only (no server state)
 stolen = P("BookThief", set(), rb_issued=0)                                           # same: books are never read
 revoked = P("Revoked", {"rb_revoked"}, rb_clear=0, rb_cred=0)
-visitor = P("Visitor", {"rb_guest"}, rb_clear=1, rb_cred=1, rb_visitor=12000)
+visitor = P("Visitor", {"rb_guest"}, rb_clear=layout.CLR_VISITOR, rb_cred=1, rb_visitor=12000)
 visitor_x = P("VisitorExpired", set(), rb_clear=0, rb_cred=0)
 royal = P("Queen", {"rb_member", "rb_royal"}, rb_clear=5, rb_cred=1)
 leader_b = P("LeaderBirds", {"rb_member", "rb_birds", "rb_leader", "rb_leader_birds"}, rb_clear=4, rb_cred=1)
 veil = member("veil")
 birds = member("birds")
-susp = P("Suspended", {"rb_member", "rb_birds"}, rb_clear=2, rb_cred=0)
+susp = P("Suspended", {"rb_member", "rb_birds"}, rb_clear=layout.CLR_MEMBER, rb_cred=0)
 
 print("== door matrix (open? expected)")
 for tier, who, exp in [
@@ -273,14 +274,14 @@ check("after revoke: public door shut", not door("public", b))
 check("after revoke: faction door shut", not door("birds", b))
 check("after revoke: leader door shut", not door("leader", b))
 check("after revoke: kit denied (no give)", (run_fn(ctx, "riftbrek:kit/birds") or True) and not any(l.startswith("give") for l in b.log))
-v = P("Vis", {"rb_guest"}, rb_clear=1, rb_cred=1, rb_visitor=1)
+v = P("Vis", {"rb_guest"}, rb_clear=layout.CLR_VISITOR, rb_cred=1, rb_visitor=1)
 ctxv = Ctx(w, [v], v)
 check("visitor with 1 tick left still passes", door("public", v))
 v.s["rb_visitor"] = 0
 run_fn(ctxv, "riftbrek:tick")
 check("tick expires visitor (guest tag removed, cred 0)", "rb_guest" not in v.tags and v.s["rb_cred"] == 0)
 check("expired visitor is denied", not door("public", v))
-sp = P("Susp", {"rb_member", "rb_birds"}, rb_clear=2, rb_cred=1)
+sp = P("Susp", {"rb_member", "rb_birds"}, rb_clear=layout.CLR_MEMBER, rb_cred=1)
 run_fn(Ctx(w, [sp], sp), "riftbrek:admin/suspend_apply", {"status": "suspended"})
 check("suspend: credential 0, member door shut", sp.s["rb_cred"] == 0 and not door("birds", sp))
 run_fn(Ctx(w, [sp], sp), "riftbrek:admin/restore_apply", {})
@@ -288,21 +289,21 @@ check("restore: credential back, door opens again", sp.s["rb_cred"] == 1 and doo
 rv = P("StillRevoked", {"rb_revoked"}, rb_clear=0, rb_cred=0)
 run_fn(Ctx(w, [rv], rv), "riftbrek:admin/restore_apply", {})
 check("restore does NOT resurrect a revoked player", rv.s["rb_cred"] == 0 and not door("public", rv))
-m = P("Promo", {"rb_member", "rb_wildcards"}, rb_clear=2, rb_cred=1)
+m = P("Promo", {"rb_member", "rb_wildcards"}, rb_clear=layout.CLR_MEMBER, rb_cred=1)
 check("member cannot pass leader door", not door("leader", m))
 run_fn(Ctx(w, [m], m), "riftbrek:admin/leader_apply", {})
 check("leader grant -> clearance 4, leader door opens", m.s["rb_clear"] == 4 and door("leader", m))
 run_fn(Ctx(w, [m], m), "riftbrek:admin/unleader_apply", {})
-check("leader removal -> back to member, leader door shut", m.s["rb_clear"] == 2 and not door("leader", m))
+check("leader removal -> back to member, leader door shut", m.s["rb_clear"] == layout.CLR_MEMBER and not door("leader", m))
 run_fn(Ctx(w, [m], m), "riftbrek:admin/royal_apply", {})
 check("royal grant opens royal door and survives lockdown", door("royal", m, lock=1))
-kb = P("KitBirds", {"rb_member", "rb_birds"}, rb_clear=2, rb_cred=1)
+kb = P("KitBirds", {"rb_member", "rb_birds"}, rb_clear=layout.CLR_MEMBER, rb_cred=1)
 run_fn(Ctx(w, [kb], kb), "riftbrek:kit/birds")
 check("active Birds member receives the Birds kit (give lines run, rb_kit=1)", any(l.startswith("give") for l in kb.log) and kb.s.get("rb_kit") == 1)
-ku = P("KitWrongFaction", {"rb_member", "rb_unstables"}, rb_clear=2, rb_cred=1)
+ku = P("KitWrongFaction", {"rb_member", "rb_unstables"}, rb_clear=layout.CLR_MEMBER, rb_cred=1)
 run_fn(Ctx(w, [ku], ku), "riftbrek:kit/birds")
 check("Unstables member cannot pull the Birds kit", not any(l.startswith("give") for l in ku.log))
-kv = P("KitVisitor", {"rb_guest"}, rb_clear=1, rb_cred=1, rb_visitor=500)
+kv = P("KitVisitor", {"rb_guest"}, rb_clear=layout.CLR_VISITOR, rb_cred=1, rb_visitor=500)
 run_fn(Ctx(w, [kv], kv), "riftbrek:kit/creator_flame")
 check("visitor cannot pull a creator kit", not any(l.startswith("give") for l in kv.log))
 print("== Veil privacy")
@@ -312,7 +313,11 @@ pub = TEXTS["riftbrek:registry/public"]
 check("public roster function never prints a name selector for Veil", "rb_veil" not in pub and "veil" not in pub.replace("Veil: CLASSIFIED", ""))
 vf = TEXTS["riftbrek:registry/fetch_show"]
 check("public roster fetch filters Veil by record key", 'unless data storage riftbrek:tmp rec{key:"veil"}' in vf)
-check("Veil ledger is leader-gated (clear >= 4)", "rb_clear=4.." in TEXTS["riftbrek:registry/leader_private"])
+check("Veil ledger calls the explicit authorization check",
+      "registry/can_read_veil" in TEXTS["riftbrek:registry/leader_private"])
+check("Veil ledger requires a delegated leader or the Queen",
+      "tag=rb_veil_reader" in TEXTS["riftbrek:registry/can_read_veil"]
+      and "registry/is_queen" in TEXTS["riftbrek:registry/can_read_veil"])
 bk = TEXTS["riftbrek:book/give_veil"]
 check("Veil book contains no $(mc) / $(discord)", "$(mc)" not in bk and "$(discord)" not in bk)
 bm = TEXTS["riftbrek:book/give_member"]
@@ -326,13 +331,13 @@ print("== launch pads (1000 blocks up, elytra required)")
 def launch(player):
     w6 = World(); run_fn(Ctx(w6, [player], None, near=[player]), "riftbrek:launch/pad")
     return any(l.startswith("tp @s") for l in player.log)
-pa = P("Wing", {"rb_member", "rb_birds"}, rb_clear=2, rb_cred=1); pa.inv = {"armor.chest": "minecraft:elytra"}
+pa = P("Wing", {"rb_member", "rb_birds"}, rb_clear=layout.CLR_MEMBER, rb_cred=1); pa.inv = {"armor.chest": "minecraft:elytra"}
 check("member wearing an elytra is launched", launch(pa))
-pb = P("NoWing", {"rb_member", "rb_birds"}, rb_clear=2, rb_cred=1); pb.inv = {}
+pb = P("NoWing", {"rb_member", "rb_birds"}, rb_clear=layout.CLR_MEMBER, rb_cred=1); pb.inv = {}
 check("member without elytra is NOT launched", not launch(pb))
 pc = P("RevWing", {"rb_revoked"}, rb_clear=0, rb_cred=0); pc.inv = {"armor.chest": "minecraft:elytra"}
 check("revoked player with elytra is NOT launched", not launch(pc))
-pd = P("VisWing", {"rb_guest"}, rb_clear=1, rb_cred=1, rb_visitor=100); pd.inv = {"armor.chest": "minecraft:elytra"}
+pd = P("VisWing", {"rb_guest"}, rb_clear=layout.CLR_VISITOR, rb_cred=1, rb_visitor=100); pd.inv = {"armor.chest": "minecraft:elytra"}
 check("visitor with elytra is NOT launched", not launch(pd))
 check("launch height is 1000 blocks", "tp @s ~ ~1000 ~" in TEXTS["riftbrek:launch/go"])
 print("== message system")
@@ -340,14 +345,14 @@ def sent(player, fn):
     w2 = World(); pl = [player]
     run_fn(Ctx(w2, pl, player), "riftbrek:msg/" + fn)
     return player.s.get("rb_msgcd") == 40
-mem = P("Msgr", {"rb_member", "rb_birds"}, rb_clear=2, rb_cred=1)
+mem = P("Msgr", {"rb_member", "rb_birds"}, rb_clear=layout.CLR_MEMBER, rb_cred=1)
 check("active member can send a quick radio call", sent(mem, "quick_0"))
-mem2 = P("Msgr2", {"rb_member", "rb_birds"}, rb_clear=2, rb_cred=1, rb_msgcd=10)
+mem2 = P("Msgr2", {"rb_member", "rb_birds"}, rb_clear=layout.CLR_MEMBER, rb_cred=1, rb_msgcd=10)
 check("rate limit: a second message within 2 s is blocked", not sent(mem2, "quick_1"))
 check("stranger cannot send", not sent(P("Stranger2"), "quick_2"))
 check("revoked cannot send", not sent(P("Rv2", {"rb_revoked"}, rb_clear=0, rb_cred=0), "quick_2"))
-check("visitor cannot send", not sent(P("Vis2", {"rb_guest"}, rb_clear=1, rb_cred=1, rb_visitor=500), "quick_3"))
-vm = P("VeilMsg", {"rb_member", "rb_veil"}, rb_clear=2, rb_cred=1, rb_id=1007)
+check("visitor cannot send", not sent(P("Vis2", {"rb_guest"}, rb_clear=layout.CLR_VISITOR, rb_cred=1, rb_visitor=500), "quick_3"))
+vm = P("VeilMsg", {"rb_member", "rb_veil"}, rb_clear=layout.CLR_MEMBER, rb_cred=1, rb_id=1007)
 check("Veil member can send (anonymised by operative code in the text)", sent(vm, "quick_4"))
 for fn in ("do_faction", "do_all", "do_leaders"):
     t = TEXTS["riftbrek:msg/" + fn]

@@ -1,5 +1,7 @@
 # Project status (spec section 22) — updated by the lead
 
+Version 1.2.1 ships the Queen’s Identity Book, personal armoury kit, clearance migration, Veil ledger delegation and server-side lockdown checks. The capital's remaining construction work is listed below.
+
 | item | status |
 |---|---|
 | Planning (8 factions, castle, floors, rooms, isles, storage, transport, engineering, docs) | done |

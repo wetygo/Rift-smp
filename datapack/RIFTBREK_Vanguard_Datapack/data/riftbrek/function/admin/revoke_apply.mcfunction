@@ -18,6 +18,9 @@ tag @s remove rb_member
 tag @s remove rb_leader
 tag @s remove rb_guest
 tag @s remove rb_royal
+tag @s remove rb_specialist
+tag @s remove rb_officer
+tag @s remove rb_veil_reader
 tag @s add rb_revoked
 scoreboard players set @s rb_clear 0
 scoreboard players set @s rb_cred 0

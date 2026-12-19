@@ -32,7 +32,7 @@ FACTIONS = {
 }
 
 # ---- clearance ladder ----------------------------------------------------------------------
-CLR_VISITOR, CLR_MEMBER, CLR_LEADER, CLR_ROYAL = 1, 2, 4, 5
+CLR_VISITOR, CLR_MEMBER, CLR_SPECIALIST, CLR_OFFICER, CLR_LEADER, CLR_ROYAL = range(6)
 
 # ---- door tiers: name -> list of selector-argument strings (union) -------------------------
 def _sel(extra, clr):

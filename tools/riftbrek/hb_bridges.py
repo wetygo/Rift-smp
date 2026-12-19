@@ -57,7 +57,7 @@ def inside(boxes, x, z):
 
 def draw(W, ox, oz, cells, piers):
     """write the bridge cells that fall inside the canvas W (world origin ox, oz)"""
-    qd = W.B("minecraft:smooth_quartz"); qb = W.B("minecraft:quartz_bricks"); wl = W.B("minecraft:quartz_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]")
+    qd = W.B("minecraft:smooth_quartz"); qb = W.B("minecraft:quartz_bricks"); wl = W.B("minecraft:diorite_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]")
     lt = W.B("minecraft:lantern[hanging=false,waterlogged=false]")
     for (x, z), code in cells.items():
         lx, lz = x - ox, z - oz
@@ -122,7 +122,7 @@ def build_approach(out):
         for x in (10, 41):
             W.a[140, z, x] = W.B("minecraft:stone_bricks")
             if z % 24 == 8:
-                W.a[141:144, z, x] = W.B("minecraft:quartz_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]"); W.a[144, z, x] = W.B("minecraft:lantern[hanging=false,waterlogged=false]")
+                W.a[141:144, z, x] = W.B("minecraft:diorite_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]"); W.a[144, z, x] = W.B("minecraft:lantern[hanging=false,waterlogged=false]")
     prep = dict(arr=W.a, pal=W.palette, size=(48, SY, ln), tiles=[], ents=[])
     path = os.path.join(out, "RIFTBREK_HB_APPROACH.litematic")
     annex.write_litematic(path, {"approach boulevard": annex.pack_region(prep, position=(0, 0, 0))}, "Approach boulevard", "RIFTBREK Design", "gate of the Pipeline South Annex to the Half-Bloods district",

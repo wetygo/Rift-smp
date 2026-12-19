@@ -6,7 +6,7 @@ World: canvas X 7776..8159, Z 14400..14783 (cell centre 7968 / 14592); footprint
 |---|---|---|
 | F1 | reception desks, credential checkpoint wall with a command-controlled 12-wide security door (`door/member_w12`), one-way emergency exit button door | built; walk-checked; **door function not yet live-tested** |
 | F2 | grand throne room: throne on a 3-step dais, nave 29 wide kept empty, columns only along the sides, balconies | built; walk-checked (throne front reachable, nave clear by construction) |
-| F3 | armory lockers, display cases, kit pad (`kit/pad_birds`; the Queen's personal royal kit has no datapack function yet - requested) | built; pad function exists, not live-tested here |
+| F3 | armory lockers, display cases, Queen’s personal kit pad | 1.2.1 routes the marked armoury pad to the active sovereign’s kit |
 | F4 | kitchen (smokers/furnaces/barrels), banquet tables, stage | built |
 | F5 | 8 guest suites (bed, chest, lounge, dining) | built, 8/8 reachable |
 | F6 | royal gardens: flower beds, four sealed fountains, cherry trees | built |
@@ -28,4 +28,4 @@ World: canvas X 7776..8159, Z 14400..14783 (cell centre 7968 / 14592); footprint
 | B16 | royal sanctuary + stair C to the surface (emergency exit, no permission) | built, walk-checked |
 
 Static checks: `camp_walk.py` PASS (all floors, stairs, balcony, roof, portals, sanctuary), `audit_mechanics.py` 0 findings. Skybridge: Castle F10 (y 258) ↔ Birds F11 (y 271): glass corridor with a 13-step stair run, built in the connector strips (`vg_connect.py`); the Birds end must meet it at world (7968, 14223).
-Datapack requests: royal personal-kit function; castle-specific airship entry (optional).
+Open datapack request: castle-specific airship entry.

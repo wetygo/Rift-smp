@@ -1,3 +1,2 @@
-# Leader/Royal only, output to the caller only. NEVER paste this output publicly.
-execute unless entity @s[tag=!rb_revoked,scores={rb_cred=1..,rb_clear=4..}] run tellraw @s {"text":"DENIED: leader authorization required.","color":"red"}
-execute if entity @s[tag=!rb_revoked,scores={rb_cred=1..,rb_clear=4..}] run function riftbrek:registry/veil_list
+execute unless function riftbrek:registry/can_read_veil run return run tellraw @s {"text":"DENIED: Veil registry delegation required.","color":"red"}
+function riftbrek:registry/veil_list
