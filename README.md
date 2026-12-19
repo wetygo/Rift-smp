@@ -2,6 +2,10 @@
 
 Minecraft Java **1.21.11**, Fabric + Litematica. Built to the concept render in `docs/concept/RIFTBREK_concept.png`.
 
+## Queen’s Edition 1.2.1
+
+The current capital has eight faction headquarters and Queen’s Castle. Get the [1.2.1 SMP update ZIP](dist/RIFTBREK_VANGUARD_SMP_UPDATE.zip) for the Queen’s Identity Book, royal armoury and credential fixes. The [credentials guide](docs/vanguard/CREDENTIALS_GUIDE.md) covers installation and commands. Use the [Vanguard master schematic](dist/RIFTBREK_VANGUARD_MASTER.litematic) or the [Vanguard world region files](dist/RIFTBREK_VANGUARD_WORLD_FILES.zip) for the capital itself. The rest of this README describes the earlier headquarters.
+
 | deliverable | file |
 |---|---|
 | ONE master schematic: 768 × 384 × 768 HQ + east annex quarter with 27 imported builds (29 regions) | `dist/RIFTBREK_Vanguard_Headquarters_MASTER.litematic` |

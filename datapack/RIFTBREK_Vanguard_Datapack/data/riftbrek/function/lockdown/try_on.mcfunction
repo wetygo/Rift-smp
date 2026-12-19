@@ -1,4 +1,2 @@
-function riftbrek:id/check
-execute unless score @s rb_idrank matches 4.. run return run tellraw @s {"text":"LOCKDOWN CONSOLE: hold a LEADER or ROYAL RIFT ID book in your main hand.","color":"red"}
-tag @s add rb_staff
+execute unless entity @s[tag=!rb_revoked,scores={rb_clear=4..,rb_cred=1..}] run return run tellraw @s {"text":"LOCKDOWN CONSOLE: active leadership or royal clearance required.","color":"red"}
 function riftbrek:lockdown/on

@@ -3,43 +3,55 @@
  "minecraft": "1.21.11",
  "loader": "fabric 0.19.5",
  "fabric_api": "0.141.6+1.21.11",
- "mod": "riftbrek-vanguard 1.2.0",
+ "mod": "riftbrek-vanguard 1.2.1",
  "origin_world_xz": [
   -2736,
   11520
  ],
  "files": {
   "dist/RIFTBREK_VANGUARD_MASTER.litematic": {
-   "sha256": "27ffdb1986ec39d96308bd972f6383602a260c0ee9398428c7926b4eb2e89a0c",
-   "bytes": 26184556
+   "sha256": "37846776e01232826ff988c209f8e16f35235c5e28f2eb58658b7a90c0b9cefb",
+   "bytes": 26188278
   },
   "dist/RIFTBREK_VANGUARD_WORLD_FILES.zip": {
-   "sha256": "a1097580b2ef8e1992ebc8192b1401be54cf74bf12c9f34bdf885aa239089fe8",
-   "bytes": 28170973
+   "sha256": "b96e9be0a4304fee43c1930528df9b74414d8c71e55bdc827150139f48d543ca",
+   "bytes": 28148220
   },
   "dist/RIFTBREK_MOD_PACKAGE.zip": {
-   "sha256": "e3e927969755e74168eb4c6da6da8670a62429f8db8876623cf7c75b32a56359",
-   "bytes": 3317711
+   "sha256": "b56cc83972526edb8bbd9f5e8ec556f8663a91bb1b63f1022723f201042a1a2a",
+   "bytes": 3318233
   },
   "dist/riftbrek-vanguard-1.2.0.jar": {
-   "sha256": "0ccf096b43efa037b481175171e487050ca414409a711f104bfc49328db731e4",
-   "bytes": 974400
+   "sha256": "f3755da5f27e91a86eff5421027bb0af8260fb86d9bb78b98757c45c48a3b06d",
+   "bytes": 974489
   },
   "dist/RIFTBREK_Vanguard_Datapack.zip": {
-   "sha256": "6272763f358f2ee1386b568c306351ac9b5db5644a554cfe7be4d86f3856f0f4",
-   "bytes": 790651
+   "sha256": "e3cee6d9d7dcace12c2d6672e6a94e1373340939ceeda11ea3f70c189424143b",
+   "bytes": 796927
   },
   "docs/vanguard/TEST_REPORT.md": {
-   "sha256": "7683e6bf408a3fcd320007d771fb8a6d4290dacaa55af2372ba2546e6c464d30",
-   "bytes": 4437
+   "sha256": "44ad43d6572459bf28cc2b291d1a6173f4961ea836bb165b5df9e89234038fa4",
+   "bytes": 5966
   },
   "docs/vanguard/MATERIALS.csv": {
-   "sha256": "7f99c262d68d072115a8058a5f28b000a947381ced08c94e807d90c44ed20fa2",
-   "bytes": 8152
+   "sha256": "bb3da04e9e0fc01f35d82ba9d3741115f44fca281b83165787a3ebc3cf218be1",
+   "bytes": 8156
   },
   "docs/vanguard/STATUS.md": {
-   "sha256": "04d6e1f9052f544abbfb34685e511a88c569c4fcd5cb4b2282630c8ceacdbd9d",
-   "bytes": 1309
+   "sha256": "9f058f6cc288b3b145380a3b74ed07989ebe9fc26af6bd1852c689e0b0eff856",
+   "bytes": 1518
+  },
+  "dist/RIFTBREK_VANGUARD_SMP_UPDATE.zip": {
+   "sha256": "f9013cf83e93b26b40dbce9591b864d9d8b9c88c7f1eb592ed9703eb06349523",
+   "bytes": 1091579
+  },
+  "dist/riftbrek-vanguard-1.2.1.jar": {
+   "sha256": "a9197910b20b29f8d1cee7e0593760ef65a733164967ba365d6db3dc7d86f7db",
+   "bytes": 981384
+  },
+  "dist/RIFTBREK_WHOLE_WORLD_FILES.zip": {
+   "sha256": "c5d8fac35e54a88a8accbf7aabfe28b7e8c9bca54cabf3b14ef9eef58463f721",
+   "bytes": 87523122
   }
  }
 }

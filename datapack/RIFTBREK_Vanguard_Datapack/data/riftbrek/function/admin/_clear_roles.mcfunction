@@ -10,6 +10,9 @@ tag @s remove rb_leader
 tag @s remove rb_royal
 tag @s remove rb_guest
 tag @s remove rb_revoked
+tag @s remove rb_specialist
+tag @s remove rb_officer
+tag @s remove rb_veil_reader
 tag @s remove rb_leader_birds
 tag @s remove rb_leader_unstables
 tag @s remove rb_leader_abstracters

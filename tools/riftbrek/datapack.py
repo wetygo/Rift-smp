@@ -136,7 +136,7 @@ def build(root):
     P.raw("data/minecraft/tags/function/tick.json", json.dumps({"values": [f"{NS}:tick"]}) + "\n")
 
     # ------------------------------------------------------------------ load / tick
-    objs = ["rb_clear", "rb_cred", "rb_role", "rb_id", "rb_visitor", "rb_kit", "rb_lastkit", "rb_issued",
+    objs = ["rb_clear", "rb_cred", "rb_role", "rb_id", "rb_visitor", "rb_kit", "rb_lastkit", "rb_qkit", "rb_issued",
             "rb_denied", "rb_incident", "rb_lock", "rb_tmp", "rb_const", "rb_msgcd", "rb_cbs", "rb_p", "rb_msg", "rb_seen", "rb_idrank", "rb_lt", "rb_fl"]
     load = ["# Runs on every /reload and world start. NOTHING here may reset persistent player data."]
     load += [f"scoreboard objectives add {o} dummy" for o in objs]
@@ -157,7 +157,7 @@ def build(root):
         "data modify storage riftbrek:const factions set value {" + ",".join(f"{k}:1b" for k in fac) + "}",
         "execute unless data storage riftbrek:registry players run data modify storage riftbrek:registry players set value {}",
         "execute unless data storage riftbrek:log entries run data modify storage riftbrek:log entries set value []",
-        "data modify storage riftbrek:const ranks set value {visitor:1,member:2,leader:4,royal:5}",
+        "data modify storage riftbrek:const ranks set value {visitor:0,member:1,specialist:2,officer:3,leader:4,royal:5}",
         "execute unless data storage riftbrek:ids players run data modify storage riftbrek:ids players set value {}",
         "execute unless data storage riftbrek:ids by_id run data modify storage riftbrek:ids by_id set value {}",
         "function riftbrek:setup/teams",
@@ -182,6 +182,7 @@ def build(root):
     tick = [
         "execute if score #NEW rb_msg matches 1.. run scoreboard players remove #NEW rb_msg 1",
         "execute if score #INT rb_msg matches 1.. run scoreboard players remove #INT rb_msg 1",
+        "execute as @a[tag=!rb_clear_v2,scores={rb_id=1..}] run function riftbrek:admin/migrate_clearance",
         "scoreboard players enable @a rb_req",
         "execute as @a[scores={rb_req=1..}] run function riftbrek:req/dispatch",
         "# Veil operatives are kept invisible everywhere (zone/visible overrides this for non-Veil only).",
@@ -207,6 +208,7 @@ def build(root):
         "execute if score @s rb_req matches 4 run function riftbrek:registry/leader_private",
         "execute if score @s rb_req matches 5 run function riftbrek:registry/self",
         "execute if score @s rb_req matches 6 run function riftbrek:id/verify_self",
+        "execute if score @s rb_req matches 7 run function riftbrek:kit/queen",
         "execute if score @s rb_req matches 9 run function riftbrek:req/help",
     ]
     creators = ["flame", "wemmbu", "theobald", "parrot", "manepear", "spoke"]
@@ -225,11 +227,12 @@ def build(root):
     P.fn("req/dispatch", disp)
     msg_system(P, QUICK)
     P.fn("req/help", [
-        tellraw("@s", "RIFTBREK commands: /trigger rb_req set N  |  1 ID book | 2 faction kit | 3 public roster | 4 leader registry | 5 my status | 11-16 creator kits | 9 help", "light_purple")])
+        tellraw("@s", "RIFTBREK commands: /trigger rb_req set N  |  1 ID book | 2 faction kit | 3 public roster | 4 Veil registry | 5 my status | 6 check book | 7 Queen's kit | 11-16 creator kits | 9 help", "light_purple")])
 
     # ------------------------------------------------------------------ admin: faction helpers
     P.fn("admin/_clear_roles", [f"tag @s remove rb_{f}" for f in fac] + [
-        "tag @s remove rb_leader", "tag @s remove rb_royal", "tag @s remove rb_guest", "tag @s remove rb_revoked"] +
+        "tag @s remove rb_leader", "tag @s remove rb_royal", "tag @s remove rb_guest", "tag @s remove rb_revoked",
+        "tag @s remove rb_specialist", "tag @s remove rb_officer", "tag @s remove rb_veil_reader"] +
         [f"tag @s remove rb_leader_{f}" for f in fac] + [f"team leave @s"])
     P.fn("admin/_newid", [
         "scoreboard players operation @s rb_id = #NEXT rb_id",
@@ -303,8 +306,7 @@ def build(root):
     la = ["tag @s add rb_leader"]
     for f in fac:
         la.append(f"execute if entity @s[tag=rb_{f}] run tag @s add rb_leader_{f}")
-    la += [f"scoreboard players set @s rb_clear {L.CLR_LEADER}",
-           'function riftbrek:admin/_setrank {rank:"Leader"}',
+    la += ["function riftbrek:admin/sync_rank",
            "function riftbrek:log/entry_leader",
            tellraw("@s", "RIFTBREK: leadership role active. Request your Leader ID book with /trigger rb_req set 1.", "gold")]
     P.fn("admin/leader_apply", la)
@@ -312,17 +314,15 @@ def build(root):
         "# OP ONLY. /function riftbrek:admin/unleader {mc:\"PlayerName\"}",
         '$execute as $(mc) run function riftbrek:admin/unleader_apply'])
     P.fn("admin/unleader_apply", ["tag @s remove rb_leader"] + [f"tag @s remove rb_leader_{f}" for f in fac] + [
-        f"execute if entity @s[tag=rb_member,tag=!rb_royal] run scoreboard players set @s rb_clear {L.CLR_MEMBER}",
-        'execute if entity @s[tag=!rb_royal] run function riftbrek:admin/_setrank {rank:"Member"}',
+        "tag @s remove rb_veil_reader",
+        "execute if entity @s[tag=rb_member,tag=!rb_revoked] run function riftbrek:admin/sync_rank",
         tellraw("@s", "RIFTBREK: leadership role removed.", "yellow")])
     P.fn("admin/royal", [
         "# OP ONLY. /function riftbrek:admin/royal {mc:\"PlayerName\"}",
-        '$execute as $(mc) run function riftbrek:admin/royal_apply'])
+        '$execute as $(mc) if entity @s[tag=rb_member,tag=!rb_revoked,scores={rb_cred=1..}] run function riftbrek:admin/royal_apply'])
     P.fn("admin/royal_apply", [
-        "tag @s remove rb_revoked", "tag @s add rb_royal", "tag @s add rb_member",
-        f"scoreboard players set @s rb_clear {L.CLR_ROYAL}", "scoreboard players set @s rb_cred 1",
-        "execute unless score @s rb_id matches 1.. run function riftbrek:admin/_newid",
-        'function riftbrek:admin/_setrank {rank:"Royal"}',
+        "tag @s add rb_royal",
+        "function riftbrek:admin/sync_rank",
         "function riftbrek:log/entry_royal",
         tellraw("@s", "RIFTBREK: Royal clearance assigned.", "gold")])
     P.fn("admin/unroyal", [
@@ -330,15 +330,60 @@ def build(root):
         '$execute as $(mc) run function riftbrek:admin/unroyal_apply'])
     P.fn("admin/unroyal_apply", [
         "tag @s remove rb_royal",
-        f"scoreboard players set @s rb_clear {L.CLR_MEMBER}",
-        "execute if entity @s[tag=rb_leader] run scoreboard players set @s rb_clear 4",
-        'function riftbrek:admin/_setrank {rank:"Member"}',
+        "execute if entity @s[tag=rb_member,tag=!rb_revoked] run function riftbrek:admin/sync_rank",
         tellraw("@s", "RIFTBREK: Royal clearance removed.", "yellow")])
+    P.fn("admin/sync_rank", [
+        "tag @s add rb_clear_v2",
+        f"scoreboard players set @s rb_clear {L.CLR_MEMBER}",
+        f"execute if entity @s[tag=rb_specialist] run scoreboard players set @s rb_clear {L.CLR_SPECIALIST}",
+        f"execute if entity @s[tag=rb_officer] run scoreboard players set @s rb_clear {L.CLR_OFFICER}",
+        f"execute if entity @s[tag=rb_leader] run scoreboard players set @s rb_clear {L.CLR_LEADER}",
+        f"execute if entity @s[tag=rb_royal] run scoreboard players set @s rb_clear {L.CLR_ROYAL}",
+        'execute if score @s rb_clear matches 1 run function riftbrek:admin/_setrank {rank:"Member"}',
+        'execute if score @s rb_clear matches 2 run function riftbrek:admin/_setrank {rank:"Specialist"}',
+        'execute if score @s rb_clear matches 3 run function riftbrek:admin/_setrank {rank:"Officer"}',
+        'execute if score @s rb_clear matches 4 run function riftbrek:admin/_setrank {rank:"Leader"}',
+        'execute if score @s rb_clear matches 5 run function riftbrek:admin/_setrank {rank:"Royal"}',
+        'execute if entity @s[tag=rb_sovereign,tag=rb_royal] if score @s rb_id = #QUEEN rb_id run function riftbrek:admin/_setrank {rank:"Queen"}',
+    ])
+    P.fn("admin/migrate_clearance", [
+        "tag @s add rb_clear_v2",
+        "execute if entity @s[tag=rb_member,tag=!rb_revoked] run return run function riftbrek:admin/sync_rank",
+        f"scoreboard players set @s rb_clear {L.CLR_VISITOR}",
+    ])
+    for rank in ("member", "specialist", "officer"):
+        P.fn(f"admin/rank_{rank}", [
+            f'$execute as $(mc) if entity @s[tag=rb_member,tag=!rb_revoked,scores={{rb_cred=1..}}] run function riftbrek:admin/set_base_rank {{rank:"{rank}"}}',
+        ])
+    P.fn("admin/set_base_rank", [
+        "tag @s remove rb_specialist",
+        "tag @s remove rb_officer",
+        '$execute if data storage riftbrek:const ranks{$(rank):2} run tag @s add rb_specialist',
+        '$execute if data storage riftbrek:const ranks{$(rank):3} run tag @s add rb_officer',
+        "function riftbrek:admin/sync_rank",
+        tellraw("@s", "RIFTBREK: base faction rank updated.", "aqua"),
+    ])
+    P.fn("admin/queen_bind", [
+        '$execute unless entity @a[name="$(mc)",tag=rb_member,tag=rb_birds,tag=!rb_revoked,scores={rb_cred=1..,rb_id=1..}] run return fail',
+        '$execute as @a[name="$(mc)",limit=1] run function riftbrek:admin/queen_bind_apply',
+    ])
+    P.fn("admin/queen_bind_apply", [
+        'execute if score #QUEEN rb_id matches 1.. unless score @s rb_id = #QUEEN rb_id run return run tellraw @s {"text":"A Queen account is already bound.","color":"red"}',
+        "scoreboard players operation #QUEEN rb_id = @s rb_id",
+        "tag @s add rb_sovereign",
+        "function riftbrek:admin/royal_apply",
+        "function riftbrek:book/issue",
+    ])
+    P.fn("admin/veil_reader_grant", [
+        '$execute as $(mc) if entity @s[tag=rb_leader,tag=!rb_revoked,scores={rb_cred=1..,rb_clear=4..}] run tag @s add rb_veil_reader',
+    ])
+    P.fn("admin/veil_reader_revoke", ['$tag $(mc) remove rb_veil_reader'])
     P.fn("admin/revoke", [
         "# OP ONLY. Revokes EVERYTHING: tags, clearance, credential. /function riftbrek:admin/revoke {mc:\"PlayerName\"}",
         '$execute as $(mc) run function riftbrek:admin/revoke_apply'])
     P.fn("admin/revoke_apply", [f"tag @s remove rb_{f}" for f in fac] + [f"tag @s remove rb_leader_{f}" for f in fac] + [
         "tag @s remove rb_member", "tag @s remove rb_leader", "tag @s remove rb_guest", "tag @s remove rb_royal",
+        "tag @s remove rb_specialist", "tag @s remove rb_officer", "tag @s remove rb_veil_reader",
         "tag @s add rb_revoked",
         "scoreboard players set @s rb_clear 0", "scoreboard players set @s rb_cred 0",
         "scoreboard players set @s rb_role 0", "scoreboard players set @s rb_visitor 0",
@@ -405,8 +450,11 @@ def build(root):
         '$execute as $(mc) run scoreboard players add @s rb_incident 1',
         '$tellraw @s {"text":"Incident counter incremented for $(mc). Document in the Archivist log.","color":"yellow"}'])
     P.fn("admin/whois", [
-        "# OP ONLY - shows full record INCLUDING Veil. Output goes to the operator only. {id:1001}",
+        "# Output is private. Veil records require a delegated player or the server console.",
+        "data modify storage riftbrek:tmp rec set value {}",
         '$data modify storage riftbrek:tmp rec set from storage riftbrek:registry players."$(id)"',
+        "execute unless data storage riftbrek:tmp rec.id run return fail",
+        'execute if data storage riftbrek:tmp rec{key:"veil"} if entity @s unless function riftbrek:registry/can_read_veil run return run ' + tellraw("@s", "DENIED: Veil registry delegation required.", "red"),
         "function riftbrek:registry/show_full with storage riftbrek:tmp rec"])
     P.fn("admin/recover", [
         "# OP ONLY - admin recovery: re-creates objectives/teams/storage WITHOUT touching any player data.",
@@ -417,8 +465,8 @@ def build(root):
         "scoreboard players set @s rb_kit 0", "scoreboard players set @s rb_lastkit 0"])
     P.fn("admin/gate_test", [
         "# run AS a player to see which tiers they would pass",
-        "execute if entity @s[tag=!rb_revoked,scores={rb_cred=1..,rb_clear=1..}] run " + tellraw("@s", "public tier: PASS", "green"),
-        "execute if entity @s[tag=!rb_revoked,scores={rb_cred=1..,rb_clear=2..}] run " + tellraw("@s", "member tier: PASS", "green"),
+        f"execute if entity @s[tag=!rb_revoked,scores={{rb_cred=1..,rb_clear={L.CLR_VISITOR}..}}] run " + tellraw("@s", "public tier: PASS", "green"),
+        f"execute if entity @s[tag=!rb_revoked,scores={{rb_cred=1..,rb_clear={L.CLR_MEMBER}..}}] run " + tellraw("@s", "member tier: PASS", "green"),
         "execute if entity @s[tag=!rb_revoked,scores={rb_cred=1..,rb_clear=4..}] run " + tellraw("@s", "leader tier: PASS", "green"),
         "execute if entity @s[tag=rb_royal,tag=!rb_revoked,scores={rb_cred=1..,rb_clear=5..}] run " + tellraw("@s", "royal tier: PASS", "gold"),
         "execute if score #GLOBAL rb_lock matches 1 run " + tellraw("@s", "LOCKDOWN ACTIVE: only royal doors open", "red")])
@@ -475,9 +523,17 @@ def build(root):
         "data remove storage riftbrek:tmp iter[0]",
         "execute if data storage riftbrek:tmp iter[0] run function riftbrek:registry/iter"])
     P.fn("registry/leader_private", [
-        "# Leader/Royal only, output to the caller only. NEVER paste this output publicly.",
-        "execute unless entity @s[tag=!rb_revoked,scores={rb_cred=1..,rb_clear=4..}] run " + tellraw("@s", "DENIED: leader authorization required.", "red"),
-        "execute if entity @s[tag=!rb_revoked,scores={rb_cred=1..,rb_clear=4..}] run function riftbrek:registry/veil_list"])
+        "execute unless function riftbrek:registry/can_read_veil run return run " + tellraw("@s", "DENIED: Veil registry delegation required.", "red"),
+        "function riftbrek:registry/veil_list"])
+    P.fn("registry/can_read_veil", [
+        "execute if function riftbrek:registry/is_queen run return 1",
+        "execute if entity @s[tag=rb_leader,tag=rb_veil_reader,tag=!rb_revoked,scores={rb_cred=1..,rb_clear=4..}] run return 1",
+        "return 0",
+    ])
+    P.fn("registry/is_queen", [
+        "execute if entity @s[tag=rb_sovereign,tag=rb_royal,tag=rb_birds,tag=!rb_revoked,scores={rb_cred=1..,rb_clear=5,rb_id=1..}] if score @s rb_id = #QUEEN rb_id run return 1",
+        "return 0",
+    ])
     P.fn("registry/veil_list", [
         'tellraw @s {"text":"=== VEIL LEDGER (restricted) ===","color":"dark_purple"}',
         "data modify storage riftbrek:tmp iter set from storage riftbrek:registry roster",
@@ -489,30 +545,40 @@ def build(root):
 
     # ------------------------------------------------------------------ identity books (data from registry, never trusted)
     P.fn("book/issue", [
-        "# Books are informational only. Doors/kits NEVER read books - only server-side tags & scores.",
-        "execute unless score @s rb_id matches 1.. run " + tellraw("@s", "Book denied: you are not registered.", "red"),
-        "execute if entity @s[tag=rb_revoked] run " + tellraw("@s", "Book denied: credential revoked.", "red"),
+        "# The book is a printable copy of the active registry record.",
+        "execute unless entity @s[tag=!rb_revoked,scores={rb_cred=1..,rb_id=1..}] run return run " + tellraw("@s", "Book denied: active credentials required.", "red"),
         "data modify storage riftbrek:tmp q set value {}",
         "execute store result storage riftbrek:tmp q.id int 1 run scoreboard players get @s rb_id",
-        "execute if score @s rb_id matches 1.. unless entity @s[tag=rb_revoked] run function riftbrek:book/fetch with storage riftbrek:tmp q"])
+        "function riftbrek:book/fetch with storage riftbrek:tmp q"])
     P.fn("book/fetch", [
+        "data modify storage riftbrek:tmp rec set value {}",
         '$data modify storage riftbrek:tmp rec set from storage riftbrek:registry players."$(id)"',
+        'execute unless data storage riftbrek:tmp rec{status:"active"} run return fail',
         "execute store result storage riftbrek:tmp rec.clear int 1 run scoreboard players get @s rb_clear",
-        "execute if entity @s[tag=rb_veil] run function riftbrek:book/give_veil with storage riftbrek:tmp rec",
-        "execute if entity @s[tag=rb_guest] run function riftbrek:book/give_visitor with storage riftbrek:tmp rec",
-        "execute if entity @s[tag=!rb_veil,tag=!rb_guest,tag=rb_member] run function riftbrek:book/give_member with storage riftbrek:tmp rec",
-        "scoreboard players add @s rb_issued 1"])
+        "scoreboard players add @s rb_issued 1",
+        "execute if function riftbrek:registry/is_queen run return run function riftbrek:book/give_queen with storage riftbrek:tmp rec",
+        "execute if entity @s[tag=rb_veil] run return run function riftbrek:book/give_veil with storage riftbrek:tmp rec",
+        "execute if entity @s[tag=rb_guest] run return run function riftbrek:book/give_visitor with storage riftbrek:tmp rec",
+        "execute if entity @s[tag=rb_member] run function riftbrek:book/give_member with storage riftbrek:tmp rec"])
     hdr = "RIFTBREK VANGUARD\\n"
-    note = "\\n\\nThis book is NOT access. Doors check the server registry."
+    note = "\\n\\nAccess is verified by the server registry."
+    book_id = ',minecraft:custom_data={riftbrek_credential:{id:$(id),clear:$(clear)}}'
+    P.fn("book/give_queen", [
+        '$give @s minecraft:written_book[minecraft:written_book_content={title:"Queen\'s Identity Book",author:"RIFTBREK Security",pages:['
+        '"RIFTBREK VANGUARD\\n\\nQueen wetygo.wav\\n\\nSupreme Sovereign\\nRuler of the RIFT SMP\\nLeader of The Biggest Birds\\nOwner of Queen\'s Castle",'
+        '"ROYAL CREDENTIAL\\n\\nMinecraft: $(mc)\\nDiscord: $(discord)\\nRank: Queen\\nClearance: CL-$(clear)\\nZone: E (Royal)\\nID: RB-$(fcode)-$(id)\\nIssuer: RIFTBREK Security\\nStatus: Active",'
+        '"ROYAL REGISTER\\n\\nKing: Vacant\\n\\nThis credential records the Queen\'s in-game office. The server verifies access."'
+        ']}'+ book_id + ']',
+    ])
     P.fn("book/give_member", [
         '$give @s minecraft:written_book[minecraft:written_book_content={title:"Vanguard $(rank) ID",author:"RIFTBREK",pages:["' + hdr +
-        'Minecraft: $(mc)\\nDiscord: $(discord)\\nFaction: $(faction)\\nRank: $(rank)\\nClearance: $(clear)\\nCredential: RB-$(fcode)-$(id)' + note + '"]}]'])
+        'Minecraft: $(mc)\\nDiscord: $(discord)\\nFaction: $(faction)\\nRank: $(rank)\\nClearance: CL-$(clear)\\nCredential: RB-$(fcode)-$(id)","Issuer: RIFTBREK\\nStatus: Active' + note + '"]}' + book_id + ']'])
     P.fn("book/give_veil", [
         '$give @s minecraft:written_book[minecraft:written_book_content={title:"Veil Anonymous ID",author:"RIFTBREK",pages:["' + hdr +
-        'VEIL OPERATIVE\\nIdentity: CLASSIFIED\\nRank: $(rank)\\nClearance: $(clear)\\nOperative code: RB-VL-$(id)\\n\\nLeaders verify privately.' + note + '"]}]'])
+        'VEIL OPERATIVE\\nIdentity: CLASSIFIED\\nRank: $(rank)\\nClearance: CL-$(clear)\\nOperative code: RB-VL-$(id)\\nStatus: Active","Authorized leaders verify privately.' + note + '"]}' + book_id + ']'])
     P.fn("book/give_visitor", [
         '$give @s minecraft:written_book[minecraft:written_book_content={title:"Visitor Access ID",author:"RIFTBREK",pages:["' + hdr +
-        'VISITOR\\nMinecraft: $(mc)\\nClearance: $(clear)\\nPass: RB-VS-$(id)\\n\\nTemporary access expires automatically.' + note + '"]}]'])
+        'VISITOR\\nMinecraft: $(mc)\\nClearance: CL-$(clear)\\nPass: RB-VS-$(id)\\nIssuer: RIFTBREK\\nStatus: Active","Temporary access expires automatically.' + note + '"]}' + book_id + ']'])
 
     # ------------------------------------------------------------------ kits
     def armor(e):
@@ -547,6 +613,46 @@ def build(root):
         "scoreboard players operation @s rb_lastkit = #now rb_tmp",
         "function riftbrek:log/entry_kit",
         tellraw("@s", "Kit issued and logged in the Archivist ledger.", "green")])
+    royal_kit = [
+        "execute unless function riftbrek:registry/is_queen run return run " +
+        tellraw("@s", "Queen's kit denied: active sovereign credential required.", "red"),
+        "execute store result score #now rb_tmp run time query gametime",
+        "scoreboard players operation #diff rb_tmp = #now rb_tmp",
+        "scoreboard players operation #diff rb_tmp -= @s rb_qkit",
+        "execute if score @s rb_qkit matches 1.. if score #diff rb_tmp matches 0..11999 run return fail",
+        "scoreboard players operation @s rb_qkit = #now rb_tmp",
+    ]
+    durability = {"unbreaking": 3, "mending": 1}
+    def royal_item(item, enchants, trim=None):
+        components = ["minecraft:enchantments=" + json.dumps(
+            {f"minecraft:{key}": level for key, level in (durability | enchants).items()}, separators=(",", ":")
+        )]
+        if trim:
+            components.append(f'minecraft:trim={{material:"minecraft:amethyst",pattern:"minecraft:{trim}"}}')
+        return f"give @s minecraft:{item}[{','.join(components)}] 1"
+
+    royal_kit += [
+        royal_item("netherite_helmet", {"protection": 4, "respiration": 3, "aqua_affinity": 1, "thorns": 3}, "flow"),
+        royal_item("netherite_chestplate", {"protection": 4, "thorns": 3}, "flow"),
+        royal_item("netherite_leggings", {"protection": 4, "swift_sneak": 3, "thorns": 3}, "flow"),
+        royal_item("netherite_boots", {"protection": 4, "feather_falling": 4, "depth_strider": 3, "soul_speed": 3, "thorns": 3}, "flow"),
+        royal_item("netherite_chestplate", {"protection": 4, "thorns": 3}, "eye"),
+        royal_item("mace", {"breach": 4, "wind_burst": 3, "fire_aspect": 2}),
+        royal_item("mace", {"density": 5, "wind_burst": 3, "fire_aspect": 2}),
+        royal_item("trident", {"impaling": 5, "loyalty": 3, "channeling": 1}),
+        royal_item("trident", {"impaling": 5, "riptide": 3}),
+    ]
+    for tool in ("pickaxe", "axe", "shovel"):
+        for enchant, level in (("fortune", 3), ("silk_touch", 1)):
+            enchants = {"efficiency": 5, enchant: level}
+            if tool == "axe":
+                enchants["sharpness"] = 5
+            royal_kit.append(royal_item(f"netherite_{tool}", enchants))
+    royal_kit.append("function riftbrek:kit/_done")
+    P.fn("kit/queen", royal_kit)
+    P.fn("kit/pad_queen", [
+        "execute as @a[distance=..2.5,tag=rb_sovereign,tag=!rb_revoked,scores={rb_cred=1..,rb_clear=5}] run function riftbrek:kit/queen",
+    ])
     for f, (name, code, role, color, banner) in fac.items():
         lines = ["clear @s minecraft:shield 0",
                  f'give @s minecraft:shield[minecraft:base_color="{banner}"] 1'] + armor(ENCH_ARMOR) + [sword(ENCH_SWORD),
@@ -558,8 +664,14 @@ def build(root):
             f"execute if entity @s[tag=rb_{f},tag=!rb_revoked,tag=rb_kit_ok,scores={{rb_cred=1..}}] run function riftbrek:kit/internal_{f}",
         ])
         # physical kit pad (command block under a pad): only authorised faction members trigger it
-        P.fn(f"kit/pad_{f}", [
-            f"execute as @a[distance=..2.5,tag=rb_{f},tag=!rb_revoked,scores={{rb_cred=1..}}] run function riftbrek:kit/{f}"])
+        pad = []
+        if f == "birds":
+            pad += [
+                "# The shipped Castle armoury pad is marked with purple glazed terracotta.",
+                "execute if block ~ ~1 ~ minecraft:purple_glazed_terracotta[facing=north] run return run function riftbrek:kit/pad_queen",
+            ]
+        pad.append(f"execute as @a[distance=..2.5,tag=rb_{f},tag=!rb_revoked,scores={{rb_cred=1..}}] run function riftbrek:kit/{f}")
+        P.fn(f"kit/pad_{f}", pad)
     req = ["# trigger 2: issue the kit of the caller's own faction"]
     for f in fac:
         req.append(f"execute if entity @s[tag=rb_{f}] run function riftbrek:kit/{f}")
@@ -599,6 +711,11 @@ def build(root):
                 setb = lambda b, w=w: f"fill ~ ~-1 ~ ~{w - 1} ~-1 ~ minecraft:{b}"
                 rad = w // 2 + 3
             lines = [f"# door tier '{tier}' width {w}: runs AT the command block; the power slot is the cell directly BELOW it (door lintel). Open = redstone_block, closed = iron_bars"]
+            if tier in ("leader", "royal", "veil"):
+                lines.append(
+                    f"execute {pos_in}run function riftbrek:zone/visible" if pos_in
+                    else "function riftbrek:zone/visible"
+                )
             for s in allsel:
                 is_royal = (s == L.ROYAL_SEL)
                 lockc = "" if (is_royal or exempt) else " unless score #GLOBAL rb_lock matches 1"
@@ -612,9 +729,9 @@ def build(root):
 
     # ------------------------------------------------------------------ zones (run by command blocks)
     P.fn("zone/visible", [
-        "# invisibility is allowed for every player everywhere (the old forced-visible zone was removed on request); nothing to do."])
+        "execute as @a[distance=..8,tag=!rb_veil] run effect clear @s minecraft:invisibility"])
     P.fn("zone/visible_wide", [
-        "# invisibility is allowed for every player everywhere (the old forced-visible zone was removed on request); nothing to do."])
+        "execute as @a[distance=..16,tag=!rb_veil] run effect clear @s minecraft:invisibility"])
     P.fn("zone/chunkban", [
         "# SAFE SIMULATED 'chunk ban square' - no chunk is touched. Unauthorised players are slowed, warned, then ejected.",
         "# square is 48x48; the command block sits at its centre, 1 block below the paving",

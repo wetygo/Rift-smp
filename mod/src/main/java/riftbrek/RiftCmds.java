@@ -8,6 +8,7 @@ import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 
 import com.google.gson.JsonArray;
@@ -21,7 +22,7 @@ import java.util.List;
 /** Every RIFTBREK action as a real slash command (wraps the data-pack functions that ship inside the mod). */
 public final class RiftCmds {
     private static final List<String> FACTIONS = List.of("birds", "unstables", "abstracters", "veil", "archivist", "wildcards", "halfbloods", "nexus");
-    private static final List<String> RANKS = List.of("visitor", "member", "leader", "royal");
+    private static final List<String> RANKS = List.of("visitor", "member", "specialist", "officer", "leader", "royal");
 
     private static boolean admin(CommandSourceStack s) { return s.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER); }
 
@@ -51,7 +52,7 @@ public final class RiftCmds {
         SuggestionProvider<CommandSourceStack> fac = (c, b) -> { FACTIONS.forEach(b::suggest); return b.buildFuture(); };
         SuggestionProvider<CommandSourceStack> rk = (c, b) -> { RANKS.forEach(b::suggest); return b.buildFuture(); };
 
-        // ---------- /rift  (operators = the queen) ----------
+        // ---------- operator commands ----------
         LiteralArgumentBuilder<CommandSourceStack> rift = Commands.literal("rift").requires(RiftCmds::admin);
         rift.then(Commands.literal("register").then(Commands.argument("player", StringArgumentType.word()).then(Commands.argument("discord", StringArgumentType.word())
             .then(Commands.argument("faction", StringArgumentType.word()).suggests(fac).executes(c -> run(c.getSource(),
@@ -59,6 +60,13 @@ public final class RiftCmds {
         rift.then(byPlayer("leader", "admin/leader")).then(byPlayer("unleader", "admin/unleader")).then(byPlayer("royal", "admin/royal")).then(byPlayer("unroyal", "admin/unroyal"));
         rift.then(byPlayer("revoke", "admin/revoke")).then(byPlayer("revokecredential", "admin/revoke_credential")).then(byPlayer("restore", "admin/restore"));
         rift.then(byPlayer("visitor", "admin/visitor")).then(byPlayer("incident", "admin/incident"));
+        rift.then(Commands.literal("rank")
+            .then(byPlayer("member", "admin/rank_member"))
+            .then(byPlayer("specialist", "admin/rank_specialist"))
+            .then(byPlayer("officer", "admin/rank_officer")));
+        rift.then(Commands.literal("veil-ledger")
+            .then(byPlayer("grant", "admin/veil_reader_grant"))
+            .then(byPlayer("revoke", "admin/veil_reader_revoke")));
         rift.then(Commands.literal("whois").then(Commands.argument("id", StringArgumentType.word()).executes(c -> run(c.getSource(), "function riftbrek:admin/whois {id:" + q(arg(c, "id")) + "}"))));
         // ID book for any player: /rift idbook <player> <rank> [discord]
         rift.then(Commands.literal("idbook").then(Commands.argument("player", StringArgumentType.word()).then(Commands.argument("rank", StringArgumentType.word()).suggests(rk)
@@ -68,7 +76,11 @@ public final class RiftCmds {
         rift.then(onOff("lockdown", "admin/lockdown_on", "admin/lockdown_off"));
         rift.then(onOff("lava", "privacy/lava_all_on", "privacy/lava_all_off"));
         rift.then(Commands.literal("alarm").then(fn("all", "alarm/all")).then(fn("reset", "alarm/reset")));
-        rift.then(Commands.literal("queen").then(fn("on", "admin/queen_on")).then(fn("off", "admin/queen_off")));
+        rift.then(Commands.literal("queen").then(fn("on", "admin/queen_on")).then(fn("off", "admin/queen_off"))
+            .then(Commands.literal("bind").then(Commands.argument("player", EntityArgument.player()).executes(c -> {
+                String name = EntityArgument.getPlayer(c, "player").getGameProfile().name();
+                return run(c.getSource(), "function riftbrek:admin/queen_bind {mc:" + q(name) + "}");
+            }))));
         LiteralArgumentBuilder<CommandSourceStack> fleet = Commands.literal("fleet").then(fn("on", "admin/fleet_on")).then(fn("off", "admin/fleet_off"))
             .then(fn("forceload", "admin/fleet_forceload")).then(fn("unload", "admin/fleet_forceload_off"));
         fleet.then(Commands.literal("ship").then(Commands.argument("n", IntegerArgumentType.integer(1, 8))
@@ -86,7 +98,7 @@ public final class RiftCmds {
 
         // ---------- player commands (everyone) ----------
         d.register(trig("idbook", 1)); d.register(trig("kit", 2)); d.register(trig("roster", 3)); d.register(trig("ledger", 4));
-        d.register(trig("mystatus", 5)); d.register(trig("idcheck", 6)); d.register(trig("riftkits", 9));
+        d.register(trig("mystatus", 5)); d.register(trig("idcheck", 6)); d.register(trig("queenkit", 7)); d.register(trig("riftkits", 9));
         d.register(trig("kit-flame", 11)); d.register(trig("kit-wemmbu", 12)); d.register(trig("kit-theobald", 13)); d.register(trig("kit-parrot", 14)); d.register(trig("kit-manepear", 15)); d.register(trig("kit-spoke", 16));
         d.register(trig("lastannouncement", 45)); d.register(trig("history", 44));
         d.register(Commands.literal("radio")
@@ -143,6 +155,7 @@ public final class RiftCmds {
         String[] lines = {
             "/rift register <player> <discord> <faction>   /rift leader|unleader|royal|unroyal|revoke|restore|visitor|incident <player>",
             "/rift idbook <player> <rank> [discord]   /rift whois <id>   /rift lockdown on|off   /rift lava on|off   /rift alarm all|reset",
+            "/rift queen bind <player>   /rift rank member|specialist|officer <player>   /rift veil-ledger grant|revoke <leader>",
             "/rift fleet on|off|forceload|unload   /rift fleet ship <1-8> on|off   /rift queen on|off   /rift forceload [off|mail]",
             "/rift origin <x> <z>   /rift verify   /rift board   /rift recover   /rift setup   /rift teams   /riftmap all|<city>",
             "everyone: /idbook /kit /roster /ledger /mystatus /idcheck /riftkits /radio <backup|allclear|intruder|meet|supplies|heading|medic|lockdown> /bookmsg <faction|all|leaders|announce> /history /lastannouncement" };

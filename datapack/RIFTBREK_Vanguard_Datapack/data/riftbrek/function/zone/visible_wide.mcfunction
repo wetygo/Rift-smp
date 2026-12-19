@@ -1,1 +1,1 @@
-# invisibility is allowed for every player everywhere (the old forced-visible zone was removed on request); nothing to do.
+execute as @a[distance=..16,tag=!rb_veil] run effect clear @s minecraft:invisibility

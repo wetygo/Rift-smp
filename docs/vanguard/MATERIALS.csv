@@ -29,7 +29,7 @@ minecraft:purpur_block,50408
 minecraft:sand,49755
 minecraft:water,41346
 minecraft:rail,39579
-minecraft:quartz_wall,38132
+minecraft:diorite_wall,38132
 minecraft:smooth_sandstone,37594
 minecraft:polished_deepslate,35573
 minecraft:stone_brick_stairs,33058
@@ -79,7 +79,7 @@ minecraft:gold_block,7330
 minecraft:cherry_stairs,6554
 minecraft:red_bed,6328
 minecraft:glass_pane,6227
-minecraft:cut_sandstone_stairs,5544
+minecraft:smooth_sandstone_stairs,5544
 minecraft:nether_brick_stairs,5544
 minecraft:cobblestone,5246
 minecraft:green_concrete,5225

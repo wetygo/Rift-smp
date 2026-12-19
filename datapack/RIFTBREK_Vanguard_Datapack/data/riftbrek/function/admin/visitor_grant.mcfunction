@@ -2,7 +2,7 @@ tag @s remove rb_revoked
 tag @s add rb_guest
 execute unless score @s rb_id matches 1.. run function riftbrek:admin/_newid
 scoreboard players set @s rb_visitor 12000
-scoreboard players set @s rb_clear 1
+scoreboard players set @s rb_clear 0
 scoreboard players set @s rb_cred 1
 data modify storage riftbrek:tmp q set value {}
 execute store result storage riftbrek:tmp q.id int 1 run scoreboard players get @s rb_id

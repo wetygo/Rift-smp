@@ -8,7 +8,7 @@
 | D-04 | Footprints adopted as proposed except Half-Bloods tower 192² and isles 320² (not 64²) | owner asked for gigantic isles; tower reduced for buildability | documented |
 | D-05 | Shared transit at local y 101 (= world 37) for rail + ice lanes; buildings whose native terminal is elsewhere (Castle B9/B10, Veil B12/B13, Nexus B1/B2) need a lift/ramp — see each building doc | different basement depths in the spec | partly built |
 | D-06 | Machines are only called functional where a live test was recorded in the building doc; all else "model" | owner contract §19 | rule |
-| D-07 | Invisibility is allowed for every player everywhere (owner request, 2026-12-07) — this overrides "everyone visible except Veil" in secure areas | owner decision | in force |
-| D-08 | Datapack ships inside the Fabric mod (riftbrek-vanguard 1.2.0); factions are now 8 (halfbloods, nexus added) | owner: "not a data pack anymore, a mod" | built |
+| D-07 | 1.2.1 restores visibility for non-Veil players at marked secure-area controllers | latest Queen’s Edition specification | controllers restored, placement coverage needs walkthrough |
+| D-08 | The Fabric mod carries the datapack and all eight factions | Fabric and standalone datapack installations | built |
 | D-09 | Wildezz / Storage Tech designs were NOT available to the builders: nothing copied, nothing claimed; storage cores are generic hopper-filter sorters written from scratch | contract §03 | rule |
 | D-10 | Airlander-inspired blimps are display-entity ships (shuttle back and forth), not a rigid vanilla flying machine | vanilla piston limit 12 | built, tested |

@@ -6,7 +6,7 @@ All authority in this document applies **only inside Minecraft and the RIFT SMP 
 1. Follow RIFT SMP server rules. 2. Respect the chain of command (Queen → faction leaders → officers → specialists → members → visitors). 3. Keep your credential valid. 4. Respect faction jurisdiction. 5. Never impersonate a member or leader. 6. No stealing, no griefing. 7. Never misuse permissions or tools. 8. No exploits of server vulnerabilities — report them instead. 9. Respect member privacy. 10. Report broken infrastructure. 11. Keep records accurate. 12. Authority applies only to the game and its community.
 
 ## Secure-area rules
-* Everyone inside a secure area is visible, **except Veil**, who stay invisible and use anonymous credentials. (Server option: invisibility is currently allowed everywhere — see DECISIONS.md D-07.)
+* Veil stay invisible and use anonymous credentials in secure areas. Other players stay visible. Marked visibility controllers enforce this rule at their locations.
 * Only authorised leaders may read Veil identity records.
 * **Possessing a book never authorises access.** Doors check the player's tags/scores server-side (the datapack), not the item.
 * Clearance: CL-5 Queen · CL-4 faction leaders · CL-3 officers · CL-2 specialists · CL-1 members · CL-0 visitors. Zones: A public · B Vanguard · C restricted · D leadership · E royal · V Veil.
@@ -37,7 +37,7 @@ Format: **RVP-nnn Title** — *Owner / clearance* — what happens, in order —
 * **RVP-018 Leadership Meetings** — Queen / CL-4 — monthly council on Castle F7 or Olympus F15; agenda posted via `/bookmsg announce`.
 * **RVP-019 Kit Restocking** — Archivist / CL-2 — weekly check of pad stocks; shortfalls to Wildcards for crafting.
 * **RVP-020 Membership Changes** — faction leader / CL-4 — joins, rank changes, transfers recorded in the registry the same day.
-* **RVP-021 Credential Issuance** — Archivist / CL-3 — `/rift idbook <player> <rank>`; one active credential per player.
+* **RVP-021 Credential Issuance** — Archivist / CL-3 — active players use `/idbook` to get a copy of their current credential.
 * **RVP-022 Credential Renewal** — Archivist / CL-3 — yearly confirmation of Discord consent and clearance.
 * **RVP-023 Credential Revocation** — leader or Sentinels / CL-4 — `/rift revoke`; tags removed, doors close, kits stop, book becomes void; `restore` reverses.
 * **RVP-024 Visitor Escort** — host member — visitors stay with their host in Zones B+; the host is responsible.

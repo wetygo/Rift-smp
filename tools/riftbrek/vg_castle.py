@@ -74,7 +74,6 @@ def f2(b, y, k):
     for side in (-1, 1):                                                                         # balconies along the side walls (reached by stairs from the floor)
         bx = b.ix0 + 2 if side < 0 else b.ix1 - 12
         W.fill(bx, y + 5, z0 + 20, bx + 9, y + 5, z0 + 120, "minecraft:polished_blackstone_bricks")
-        W.fill(bx, y + 6, z0 + 20, bx + (9 if side < 0 else 0), y + 6, z0 + 120, "minecraft:quartz_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]") if False else None
         for z in range(z0 + 20, z0 + 121):
             W.set(bx + (9 if side < 0 else 0), y + 6, z, "minecraft:polished_blackstone_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]")
         for kk in range(5):                                                                       # balcony stairs: 5 steps rising toward the wall
@@ -90,14 +89,13 @@ def f3(b, y, k):
     room(W, cx - 70, y, b.iz0 + 20, 140, 60, 9, WHITE, "south", door_w=7)
     for x in range(cx - 66, cx + 66, 6):                                                          # armory racks: chests as lockers + display cases (glass + wool)
         chest(W, x, y, b.iz0 + 22); W.fill(x, y, b.iz0 + 58, x + 2, y + 2, b.iz0 + 58, "minecraft:tinted_glass")
-    # kit distribution pad (standard Birds kit via the existing datapack function; the Queen's personal royal kit has no datapack function yet - requested in the doc)
+    # The Castle armoury issues the sovereign kit. Birds retain their own faction pad.
     px, pz = cx, b.iz0 + 90
-    W.set(px, y - 1, pz, "minecraft:purple_glazed_terracotta[facing=north]") if False else None
-    C.cmdblock(W, px, y - 2, pz, "function riftbrek:kit/pad_birds")
+    C.cmdblock(W, px, y - 2, pz, "function riftbrek:kit/pad_queen")
     W.set(px, y - 1, pz, "minecraft:purple_glazed_terracotta[facing=north]")
     for dx, dz in ((-1, 0), (1, 0), (0, -1), (0, 1)):
         W.set(px + dx, y - 1, pz + dz, "minecraft:crying_obsidian")
-    sign(W, px, y, pz + 3, ["KIT PAD", "step on the pad", "10 min cooldown", ""], rot=0)
+    sign(W, px, y, pz + 3, ["QUEEN'S KIT", "step on the pad", "10 min cooldown", ""], rot=0)
     b.sites["F3 kit pad"] = (px, y, pz + 2)
     b.sites["F3 armory"] = (cx, y, b.iz0 + 40)
 
@@ -273,7 +271,7 @@ def roof(b):
         for z in range(hz0 + 10, hz1 - 6, 16): W.set(x, y + 34, z, "minecraft:sea_lantern")
     W.fill(hx0 + 1, y + 1, hz1 - 1, hx1 - 1, y + 1, hz1 + 30, "minecraft:quartz_block")             # dock platform in front of the open south side
     for x in range(hx0 + 1, hx1):
-        W.set(x, y + 2, hz1 + 30, "minecraft:quartz_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]")
+        W.set(x, y + 2, hz1 + 30, "minecraft:diorite_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]")
     sign(W, cx, y + 2, hz1 + 10, ["ROYAL AIRSHIP DOCK", "the working royal blimp docks here", "(see doc: needs the fleet datapack entry)", ""], rot=0)
     # roof stair house: the stairwell A top is F10; a short flight from F10 up through the roof slab at the south-west corner
     wx, wz = b.wells["A"]
